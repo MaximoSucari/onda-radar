@@ -107,6 +107,8 @@ async function pool(list, job, n) {
 const products = ids.flatMap((id) => [0, 1].map((i) => '/demo-assets/' + id + '/' + i + '.png'))
 const paths = [
   ...products,
+  ...cases.map((c) => '/photos/' + c.slug + '.webp'),
+  '/photos/fan-bag-detail.webp',
   ...cases.map((c) => '/concepts/' + c.slug + '.svg'),
   '/relay.png',
   '/relay-life.png',
@@ -227,15 +229,15 @@ try {
         }
         await check(p, '.sf-hero')
         const image = p.locator('.sf-hero img')
-        const vector = cases.some((c) => c.id === id)
+        const listing = cases.find((c) => c.id === id)
         const first = await image.getAttribute('src')
-        if (vector) assert(first?.startsWith('data:image/svg+xml,'))
+        if (listing) assert.equal(first, '/photos/' + listing.slug + '.webp')
         else assert.equal(first, '/demo-assets/' + id + '/0.png')
         await p.locator('.sf-thumbs button').nth(1).click()
         await check(p, '.sf-hero')
         const second = await image.getAttribute('src')
         assert.notEqual(first, second)
-        if (vector) assert(second?.startsWith('data:image/svg+xml,'))
+        if (listing?.slug === 'fan-bag') assert.equal(second, '/photos/fan-bag-detail.webp')
         else assert.equal(second, '/demo-assets/' + id + '/1.png')
         stores++
       } finally {

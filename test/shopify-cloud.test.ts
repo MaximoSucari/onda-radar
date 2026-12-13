@@ -44,7 +44,7 @@ test('La ficha de producción se aprueba por sesión y no se duplica, publica ni
     },
   }
   t.mock.method(globalThis, 'fetch', async (url: string | URL | Request, opts?: RequestInit) => {
-    if (String(url) === origin + '/demo-assets/' + id + '/0.png')
+    if ([0, 1].some((i) => String(url) === origin + '/demo-assets/' + id + '/' + i + '.png'))
       return new Response(Buffer.from('89504e470d0a1a0a' + bytes, 'hex'), {
         headers: { 'Content-Type': 'image/png' },
       })
@@ -75,6 +75,7 @@ test('La ficha de producción se aprueba por sesión y no se duplica, publica ni
       assert.equal(i.variants[0].inventoryPolicy, 'DENY')
       assert.equal(i.variants[0].inventoryQuantities[0].quantity, 0)
       assert.equal(i.files[0].originalSource, origin + '/demo-assets/' + id + '/0.png')
+      assert.equal(i.files[1].originalSource, origin + '/demo-assets/' + id + '/1.png')
       writes++
       return data({ productSet: { product: saved, userErrors: [] } })
     }
@@ -83,7 +84,9 @@ test('La ficha de producción se aprueba por sesión y no se duplica, publica ni
         product: {
           ...saved,
           publishedAt: null,
-          media: { nodes: [{ id: 'img', status: 'READY', mediaContentType: 'IMAGE' }] },
+          media: {
+            nodes: ['front', 'life'].map((id) => ({ id, status: 'READY', mediaContentType: 'IMAGE' })),
+          },
         },
       })
     throw Error()

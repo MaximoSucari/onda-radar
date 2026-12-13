@@ -320,7 +320,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
                 <div className="sx-images">
                   {review.inventory.images.map((image, i) => {
                     const src = hosted
-                      ? '/demo-assets/' + review.inventory!.ideaId + '/' + i + '.png'
+                      ? '/demo-assets/' + review.inventory!.ideaId + '/' + i + '.png?v=' + image.hash
                       : endpoint + '/image/' + review.inventory!.ideaId + '/' + i + '/' + image.hash
                     return (
                       <a href={src} key={i} target="_blank" rel="noreferrer">

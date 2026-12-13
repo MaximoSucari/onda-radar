@@ -2,7 +2,7 @@ import { Sun } from 'lucide-react'
 import { useState } from 'react'
 import current from '../data/ultimo-informe.json' with { type: 'json' }
 import archive from '../data/archivo-usa.json' with { type: 'json' }
-import { conceptUrl } from './campaign.ts'
+import { MarketPhoto } from './market-photo.tsx'
 import { marketEntry } from './markets.ts'
 import { Sector } from './ui.tsx'
 import type { Opportunity } from './research.ts'
@@ -19,12 +19,20 @@ type CatalogImageProps = {
 }
 
 // The PNGs in a hosted or Vendure catalog can lag behind a cached listing.
-// A market illustration is already in the application bundle. For the older
-// products, fall back to the same local art used by the campaign editor.
+// Fall back to the same local art used by the campaign editor.
 export function CatalogImage({ ideaId, src, detail = false, alt, o, placement }: CatalogImageProps) {
   const entry = marketEntry(ideaId)
-  const source = entry ? conceptUrl(entry.slug, detail) : src
+  const source = src
   const [failed, setFailed] = useState('')
+  if (entry)
+    return (
+      <MarketPhoto
+        item={entry}
+        alt={alt}
+        detail={detail}
+        className={placement === 'store' ? 'pf-art' : undefined}
+      />
+    )
   if (source && failed !== source)
     return (
       <img

@@ -658,7 +658,10 @@ function App() {
             {page === 'Radar' && (
               <div className="usa">
                 <a href="/">← Ver oportunidades con evidencia de precio</a>
-                <p>Ideas exploratorias de redes sociales. Los precios de este laboratorio son hipótesis.</p>
+                <p>
+                  Ideas surgidas de redes sociales. Las imágenes son conceptuales y los precios están por
+                  validar.
+                </p>
                 <div className="page-head">
                   <div>
                     <h1>Laboratorio de productos</h1>

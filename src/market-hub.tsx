@@ -1,4 +1,4 @@
-import { conceptUrl } from './campaign.ts'
+import { MarketPhoto } from './market-photo.tsx'
 import { Loading } from './loading.tsx'
 import { Discovery } from './discovery.tsx'
 import { Photo as ProductPhotoView } from './launch.tsx'
@@ -60,7 +60,6 @@ const date = (d: string) =>
   })
 const external = (url: string) => new URL(url).hostname.replace('www.', '')
 const label = (item: Entry) => (item.kind === 'sales' ? 'compras' : 'apoyos')
-const image = (c: Entry) => conceptUrl(c.slug)
 const checkKey = 'onda:markets:' + collected
 function lastChecks(): CheckIndex {
   try {
@@ -110,9 +109,10 @@ function EvidenceCard({ c, status }: { c: Entry; status?: CheckIndex[string] }) 
   const [more, setMore] = useState(false)
   return (
     <article className="mk-card">
-      <div className="mk-cover" style={{ backgroundImage: 'url(' + image(c) + ')' }}>
-        <img src={image(c)} alt={'Ilustración conceptual de ' + c.title} />
-        <span>Ilustración conceptual</span>
+      <div className="mk-cover">
+        <MarketPhoto item={c} fetchPriority="high" />
+        {c.slug === 'fan-bag' && <MarketPhoto item={c} detail alt={c.title + ' en uso'} />}
+        <span>Imágenes conceptuales · IA</span>
       </div>
       <div className="mk-body">
         <div className="mk-route">
@@ -246,7 +246,7 @@ function Radar({ select }: { select: (id: string) => void }) {
           <p>
             {showMode
               ? 'Elegí un negocio y seguí el recorrido hasta la primera venta simulada.'
-              : 'Qué se reservó en otros mercados, a qué precio y en qué ciudad probarlo.'}
+              : 'Preventas reales, precios de origen y ciudades donde probar cada producto.'}
           </p>
         </div>
         <div className="mk-tools">
@@ -305,7 +305,7 @@ function Radar({ select }: { select: (id: string) => void }) {
               aria-pressed={item.id === c?.id}
               onClick={() => {
                 pick(item.id)
-                history.replaceState(null, '', '/?case=' + item.id)
+                history.replaceState(null, '', '/?case=' + item.id + (showMode ? '&show=1' : ''))
                 if (matchMedia('(max-width: 900px)').matches) {
                   toggle(true)
                   window.scrollTo(0, 0)
@@ -313,7 +313,7 @@ function Radar({ select }: { select: (id: string) => void }) {
               }}
             >
               <span className="mk-n">{String(i + 1).padStart(2, '0')}</span>
-              <img src={image(item)} alt="" />
+              <MarketPhoto item={item} alt="" />
               <span className="mk-details">
                 <strong>{item.title}</strong>
                 <small>
@@ -554,7 +554,14 @@ function Merchant({ id }: { id: string }) {
         <section className="mk-card">
           <div className="mk-preview">
             {entry ? (
-              <img src={image(entry)} alt={entry.title} />
+              entry.slug === 'fan-bag' ? (
+                <div className="mk-cover">
+                  <MarketPhoto item={entry} fetchPriority="high" />
+                  <MarketPhoto item={entry} detail alt={entry.title + ' en uso'} />
+                </div>
+              ) : (
+                <MarketPhoto item={entry} fetchPriority="high" />
+              )
             ) : id === '8bad003c3674' ? (
               <img src="/relay.png" alt="Relay" />
             ) : (
@@ -562,7 +569,7 @@ function Merchant({ id }: { id: string }) {
             )}
           </div>
           <div className="mk-body">
-            <small>{entry ? 'Ilustración conceptual' : 'Imagen conceptual'} · Ficha en inglés</small>
+            <small>Imagen conceptual · IA · Ficha en inglés</small>
             <h2>{p?.title || draft.title}</h2>
             <p>{p?.description || draft.description}</p>
             {!p && <b>{money(draft.price)} · Precio propuesto</b>}

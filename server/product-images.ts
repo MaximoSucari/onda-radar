@@ -1,4 +1,4 @@
-import { marketEntry } from '../src/markets.ts'
+import { marketEntry, photoFiles } from '../src/markets.ts'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,7 +10,7 @@ export type ProductImage = { name: string; bytes: Buffer; mime: 'image/png' }
 const assets = () => join(process.cwd(), 'public')
 
 // Hosted demo galleries have two views. Keep zooms out of Shopify's upload
-// list, where the illustrated products have only one original image.
+// list, where only the original views are uploaded.
 export async function hostedImages(ideaId: string): Promise<ProductImage[]> {
   const files = await productImages(ideaId)
   if (files.length === 1 && marketEntry(ideaId)) {
@@ -48,11 +48,16 @@ export async function productImages(ideaId: string): Promise<ProductImage[]> {
   if (!o) throw new Error('Idea sin ficha.')
   const entry = marketEntry(ideaId)
   if (entry && /^[a-z-]+$/.test(entry.slug)) {
-    const bytes = await sharp(join(assets(), 'concepts', entry.slug + '.svg'), { density: 180 })
-      .resize(1200, 1200)
-      .png()
-      .toBuffer()
-    return [{ name: ideaId + '-concept.png', mime: 'image/png', bytes }]
+    return Promise.all(
+      photoFiles(entry).map(async (file, index) => ({
+        name: ideaId + (index ? '-concept-detail.png' : '-concept.png'),
+        mime: 'image/png' as const,
+        bytes: await sharp(join(assets(), 'photos', file))
+          .resize(1200, 1200)
+          .png()
+          .toBuffer(),
+      })),
+    )
   }
   const main = marketPhoto(o.en)
   const detail = marketPhoto(o.en, true)

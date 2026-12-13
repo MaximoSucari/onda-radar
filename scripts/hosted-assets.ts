@@ -17,7 +17,7 @@ for (const id of ids) {
   for (const [i, file] of files.entries()) {
     const preview = await sharp(file.bytes)
       .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
-      .png({ palette: true, quality: 95, effort: 2 })
+      .png(id === '2b2c18e1b4da' ? { compressionLevel: 8 } : { palette: true, quality: 95, effort: 2 })
       .toBuffer()
     await writeFile(join(folder, i + '.png'), preview)
   }

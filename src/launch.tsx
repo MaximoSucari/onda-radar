@@ -1,4 +1,5 @@
 import { Loading } from './loading.tsx'
+import { MarketPhoto } from './market-photo.tsx'
 import { marketEntry } from './markets.ts'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
@@ -32,7 +33,6 @@ import {
   angles,
   asMarkdown,
   campaign,
-  conceptUrl,
   currentBrief,
   day,
   marketBackdrop,
@@ -83,12 +83,12 @@ export function Photo({
 }) {
   const original = marketEntry(o.id)
   const [failed, setFailed] = useState('')
-  if (original && failed !== original.id)
+  if (original)
     return (
-      <img
-        src={conceptUrl(original.slug, detail)}
-        onError={() => setFailed(original.id)}
-        alt={original.title + ' · Ilustración conceptual'}
+      <MarketPhoto
+        item={original}
+        detail={detail}
+        alt={original.title + ' · Imagen conceptual'}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }}
       />
     )

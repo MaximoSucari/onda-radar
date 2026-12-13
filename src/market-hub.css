@@ -245,21 +245,26 @@
 }
 .mk-cover {
   position: relative;
-  background: #f0f4fc;
-  isolation: isolate;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  background: #f1efe9;
 }
 .mk-cover img {
-  width: 100%;
-  height: 184px;
-  object-fit: contain;
+  min-width: 0;
+  flex: 1 1 50%;
+  width: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
   display: block;
 }
-.mk-cover::before {
-  position: absolute;
-  inset: 0;
-  background: var(--mk-bg);
-  content: '';
-  z-index: -1;
+.mk-cover img:only-of-type {
+  width: 100%;
+  aspect-ratio: 1.48;
+  max-height: 310px;
+}
+.mk-cover img + img {
+  border-left: 2px solid white;
 }
 .mk-cover span {
   position: absolute;
@@ -634,31 +639,6 @@ body:has(.mk) {
 }
 .mk-proof button svg {
   vertical-align: middle;
-}
-.mk-cover {
-  background-size: 100% 100%;
-  background-position: center;
-  position: relative;
-  overflow: hidden;
-}
-.mk-cover::before {
-  inset: -80px;
-  z-index: 0;
-  background-image: inherit;
-  background-size: 100% 100%;
-  filter: blur(74px);
-  opacity: 0.95;
-}
-.mk-cover img {
-  position: relative;
-  height: 150px;
-  z-index: 1;
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-  width: 150px;
-  margin: 0 auto;
-}
-.mk-cover span {
-  z-index: 2;
 }
 .mk-heading {
   display: grid;

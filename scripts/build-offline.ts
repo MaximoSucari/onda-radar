@@ -8,6 +8,7 @@ const allowed = [
   /^index\.html$/,
   /^(?:onda\.svg|(?:campanas|coleccion|estampas|market|relay|relay-life|rubros)\.png)$/,
   /^assets\/[A-Za-z0-9_.-]+\.(?:css|js|woff2|svg|png|webp|jpe?g|avif)$/,
+  /^photos\/[a-z-]+\.webp$/,
   /^concepts\/[a-z0-9-]+\.svg$/,
   /^demo-assets\/[a-f0-9]{12}\/\d+\.png$/,
   /^products\/[a-z0-9-]+\/(?:index\.html|[A-Za-z0-9_-]+\.(?:svg|png|webp|jpe?g|avif|css|js))$/,

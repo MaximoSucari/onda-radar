@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import sharp from 'sharp'
 import { hostedImages, productImages } from '../server/product-images.ts'
-import { catalog } from '../src/markets.ts'
+import { catalog, photoFiles } from '../src/markets.ts'
 import { marketPhoto, marketTile } from '../src/campaign.ts'
 import type { ResearchRun } from '../src/research.ts'
 
@@ -50,21 +50,22 @@ test('Cada producto conserva la misma imagen conceptual y el mismo detalle en ra
   assert.equal(marketPhoto('Unrelated product'), undefined)
 })
 
-test('La galería de cada caso internacional muestra el vector y un detalle, sin duplicar la carga a Shopify', async () => {
+test('El catálogo usa las fotos originales y solo sube a Shopify encuadres distintos', async () => {
   for (const entry of catalog) {
-    const uploaded = await productImages(entry.id)
-    assert.equal(uploaded.length, 1)
-    const [product, detail] = await hostedImages(entry.id)
-    const expected = await sharp('public/concepts/' + entry.slug + '.svg', { density: 180 })
-      .resize(1200, 1200)
-      .png()
-      .toBuffer()
-    assert.ok(product.bytes.equals(expected), entry.slug)
-    const crop = await sharp(expected)
-      .extract({ left: 200, top: 200, width: 800, height: 800 })
-      .png()
-      .toBuffer()
-    assert.ok(detail.bytes.equals(crop), entry.slug)
+    const files = photoFiles(entry)
+    const uploads = await productImages(entry.id)
+    const gallery = await hostedImages(entry.id)
+    assert.equal(uploads.length, entry.slug === 'fan-bag' ? 2 : 1)
+    assert.equal(gallery.length, 2)
+    assert(!gallery[0].bytes.equals(gallery[1].bytes))
+    for (const [index, file] of files.entries()) {
+      const expected = await sharp('public/photos/' + file)
+        .resize(1200, 1200)
+        .png()
+        .toBuffer()
+      assert.ok(uploads[index].bytes.equals(expected), file)
+      assert.ok(gallery[index].bytes.equals(expected), file)
+    }
   }
 })
 

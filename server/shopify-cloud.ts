@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import current from '../data/ultimo-informe.json' with { type: 'json' }
 import archived from '../data/archivo-usa.json' with { type: 'json' }
-import { marketEntry, toIdea } from '../src/markets.ts'
+import { marketEntry, toIdea, photoFiles } from '../src/markets.ts'
 import { storeCopy } from '../src/store-copy.ts'
 import type { Opportunity } from '../src/research.ts'
 import { origin, ideaId, seal, unseal } from './cloud-session.ts'
@@ -42,7 +42,7 @@ function known(value: unknown) {
     description: [copy.description, copy.includes, entry ? '' : 'Concept images. Coming soon.']
       .join(' ')
       .trim(),
-    count: entry ? 1 : 2,
+    count: entry ? photoFiles(entry).length : 2,
   }
 }
 

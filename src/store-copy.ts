@@ -302,7 +302,7 @@ export function storeCopy(o: Opportunity): StoreCopy {
         title: entry.en,
         tagline: entry.en,
         description: entry.copy,
-        includes: 'Concept illustration. Coming soon.',
+        includes: 'AI-generated concept images. Coming soon.',
         benefits: ['New collection', 'Coming soon', 'Product details pending'],
         category: 'Collection',
       }

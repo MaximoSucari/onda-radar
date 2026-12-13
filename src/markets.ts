@@ -60,3 +60,7 @@ export function toIdea(c: Entry): Opportunity {
 }
 export const marketEntry = (id: string) => catalog.find((c) => c.id === id)
 export const merchantPath = (id: string) => '/?sell=' + encodeURIComponent(id)
+
+export function photoFiles(item: Pick<Entry, 'slug'>) {
+  return item.slug === 'fan-bag' ? ['fan-bag.webp', 'fan-bag-detail.webp'] : [item.slug + '.webp']
+}
