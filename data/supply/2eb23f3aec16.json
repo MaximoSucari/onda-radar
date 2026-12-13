@@ -1,0 +1,60 @@
+[
+  {
+    "vendor": "Stadia Maps",
+    "item": "Starter · rutas peatonales",
+    "url": "https://stadiamaps.com/pricing/",
+    "us": "Delaware, EE. UU.",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 20
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Inmediato al activar la suscripción durante la prueba",
+    "stage": "access",
+    "daysMin": 0,
+    "daysMax": 0,
+    "note": "Permite uso comercial. Incluye 1 millón de créditos al mes. Cada ruta estándar consume 20 y los mapas consumen créditos adicionales. Falta calcular el punto de retorno para cada ritmo.",
+    "sources": [
+      "https://docs.stadiamaps.com/upgrading-subscription/",
+      "https://stadiamaps.com/terms-of-service/",
+      "https://stadiamaps.com/privacy/privacy-policy/",
+      "https://docs.stadiamaps.com/routing/standard-routing/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "MapQuest",
+    "item": "Basic · Directions API",
+    "url": "https://developer.mapquest.com/plans",
+    "us": "Los Ángeles, CA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 119
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Plan de producción con 30.000 transacciones mensuales. Permite rutas a pie. Hay que ajustar los tiempos de carrera por grupo. Para el piloto conviene evaluar también MapQuestGO, que cobra por uso sin mínimo mensual.",
+    "sources": [
+      "https://hello.mapquest.com/terms-of-use",
+      "https://developer.mapquest.com/documentation/api/directions/route/get.html"
+    ],
+    "checked": "2026-12-13"
+  }
+]

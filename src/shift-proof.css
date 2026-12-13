@@ -1,0 +1,65 @@
+.shift-proof {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f5f6fb;
+  color: #435078;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.shift-proof.has-proof {
+  color: #0b6653;
+  background: #eff9f5;
+}
+.shift-proof .sp-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.shift-proof .sp-row:last-child {
+  align-items: start;
+  color: #525e72;
+}
+.shift-proof strong {
+  font-weight: 720;
+  font-size: 13px;
+}
+.shift-proof a {
+  margin-left: auto;
+  font-weight: 680;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.shift-proof details {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  flex: 1 1 200px;
+}
+.shift-proof details summary {
+  font-size: 12px;
+  font-weight: 500;
+}
+.shift-proof details[open] summary {
+  margin-bottom: 0;
+}
+.shift-proof details p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+@media (max-width: 480px) {
+  .shift-proof .sp-row {
+    gap: 4px;
+  }
+  .shift-proof a {
+    margin-left: 0;
+  }
+  .shift-proof .sp-row:first-child a {
+    margin-left: auto;
+  }
+}

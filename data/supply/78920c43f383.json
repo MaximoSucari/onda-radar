@@ -1,0 +1,52 @@
+[
+  {
+    "vendor": "Allen’s Camera",
+    "item": "Godox LST60 · caja de luz de 60 cm",
+    "url": "https://allenscamera.com/lst60-portable-triple-led-light-tent-24/",
+    "us": "Levittown, PA",
+    "basis": "once",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 79
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Despacho habitual el mismo día por UPS si se pide antes de las 15:30 EST, de lunes a viernes",
+    "stage": "dispatch",
+    "daysMin": 0,
+    "daysMax": 0,
+    "note": "Equipo reutilizable. La ficha ofrece envío gratis, pero la política general lo garantiza por encima de USD 99. Verificar con el código postal. Faltan cámara, regla de escala, traslados y horas de medición.",
+    "sources": ["https://allenscamera.com/order-shipping-information/"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "B&H Photo Video",
+    "item": "Godox LST60 · caja de luz de 60 cm",
+    "url": "https://www.bhphotovideo.com/c/product/1558599-REG/godox_lst60_power_60w_cri.html",
+    "us": "Nueva York, NY",
+    "basis": "once",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 99
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Entrega habitual en 1 a 7 días hábiles con stock, según el destino",
+    "stage": "delivery",
+    "daysMin": 1,
+    "daysMax": 7,
+    "note": "Equipo reutilizable. Confirmar que cada abrigo doblado entre con la regla a escala. Falta sumar cámara, regla, traslados y horas de medición. La fecha de llegada depende del código postal.",
+    "sources": ["https://www.bhphotovideo.com/find/HelpCenter/Shipping.jsp"],
+    "checked": "2026-12-13"
+  }
+]

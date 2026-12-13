@@ -1,0 +1,262 @@
+{
+  "checked": "2026-12-13T14:10:42.517Z",
+  "feeds": [
+    {
+      "name": "ELLE Brasil",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "CLAUDIA",
+      "state": "ok",
+      "count": 9
+    },
+    {
+      "name": "TN Estilo",
+      "state": "ok",
+      "count": 12
+    },
+    {
+      "name": "Google Trends · CABA",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Google Trends · Florida",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Google Trends · Río de Janeiro (estado)",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Mercado Libre · Trajes de baño (AR)",
+      "state": "unconfigured",
+      "count": 0
+    }
+  ],
+  "coverage": {
+    "us": {
+      "total": 10,
+      "priced": 4,
+      "suppliers": [
+        "Printful"
+      ]
+    },
+    "ar": {
+      "total": 10,
+      "priced": 3,
+      "suppliers": [
+        "Praga Bikinis · Merlo",
+        "Proverbio · Flores"
+      ]
+    }
+  },
+  "top10": [
+    {
+      "id": "vichy",
+      "title": "Bikini vichy",
+      "score": 100,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 10
+      },
+      "supplier": "Praga Bikinis · Merlo",
+      "match": "base",
+      "price": {
+        "value": 17990,
+        "available": true,
+        "when": "2026-12-13T14:10:41.608Z"
+      },
+      "sources": [
+        "https://tn.com.ar/estilo/celebridades/2026/12/13/de-hello-kitty-al-estampado-vichy-las-microbikinis-de-yami-safdie-y-tuli-acosta/",
+        "https://www.elespanol.com/mujer/moda/20260717/banadores-bikinis-llevan-verano-rebajas-tendencias-trucos-estilo-favorecen/1003744319062_3.amp.html",
+        "https://www.vogue.es/articulos/bikinis-y-banadores-todos-los-modelos-en-tendencia-de-primavera-verano-2026"
+      ]
+    },
+    {
+      "id": "argollas",
+      "title": "Bikini con argollas",
+      "score": 90,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 0
+      },
+      "supplier": "Proverbio · Flores",
+      "match": "base",
+      "price": {
+        "value": 16500,
+        "available": true,
+        "when": "2026-12-13T14:10:41.606Z"
+      },
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://tn.com.ar/estilo/2026/12/09/romina-malaspina-redoblo-la-apuesta-con-la-microbikini-mas-audaz-del-verano-cavada-con-frunces-y-arandelas/",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    },
+    {
+      "id": "tiro-alto",
+      "title": "Bikini de tiro alto",
+      "score": 80,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 0
+      },
+      "supplier": "Proverbio · Flores",
+      "match": "base",
+      "price": {
+        "value": 13750,
+        "available": true,
+        "when": "2026-12-13T14:10:41.606Z"
+      },
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://www.mulher.com.br/moda-e-beleza/moda/moda-praia-verao-2027"
+      ]
+    },
+    {
+      "id": "crochet",
+      "title": "Salida de crochet",
+      "score": 75,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 10
+      },
+      "supplier": "Mercado Libre Argentina",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://elle.com.br/moda/5-tendencias-para-levar-ao-look-de-praia",
+        "https://claudia.abril.com.br/moda/tendencias-moda-praia-verao-2027/",
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/"
+      ]
+    },
+    {
+      "id": "cebra",
+      "title": "Bikini animal print",
+      "score": 74,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 24,
+        "Señal reciente": 0
+      },
+      "supplier": "Ellui · Flores",
+      "match": "base",
+      "price": null,
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    },
+    {
+      "id": "entera",
+      "title": "Enteriza asimétrica",
+      "score": 55,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 0
+      },
+      "supplier": "VM Bikinis",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://www.mulher.com.br/moda-e-beleza/moda/moda-praia-verao-2027"
+      ]
+    },
+    {
+      "id": "lunares",
+      "title": "Bikini de lunares",
+      "score": 55,
+      "parts": {
+        "Fuentes distintas": 10,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 10
+      },
+      "supplier": "VM Bikinis",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://elle.com.br/moda/5-tendencias-para-levar-ao-look-de-praia"
+      ]
+    },
+    {
+      "id": "rayas",
+      "title": "Bikini a rayas",
+      "score": 45,
+      "parts": {
+        "Fuentes distintas": 10,
+        "Actualidad": 20,
+        "Origen externo": 0,
+        "Abastecimiento": 5,
+        "Señal reciente": 10
+      },
+      "supplier": "VM Bikinis",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://tn.com.ar/estilo/celebridades/2026/12/13/las-bikinis-rayadas-seran-protagonistas-del-verano-2027-asi-la-llevan-las-famosas/"
+      ]
+    },
+    {
+      "id": "panuelo",
+      "title": "Pañuelo multiuso",
+      "score": 40,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 5,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 0
+      },
+      "supplier": "Mercado Libre Argentina",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026",
+        "https://vejario.abril.com.br/beira-mar/menos-e-mais-estilo-praias-2026/"
+      ]
+    },
+    {
+      "id": "rafia",
+      "title": "Bolso de rafia XL",
+      "score": 40,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 5,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 0
+      },
+      "supplier": "Mercado Libre Argentina",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://elpais.com/smoda/moda/2026-07-04/un-dia-en-el-mar-con-las-tendencias-decisivas-del-verano-2026.html",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    }
+  ]
+}

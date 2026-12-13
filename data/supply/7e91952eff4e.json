@@ -1,0 +1,56 @@
+[
+  {
+    "vendor": "Edamam",
+    "item": "Recipe Search API · Enterprise Basic",
+    "url": "https://developer.edamam.com/edamam-recipe-api",
+    "us": "Nueva York, NY",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 9
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Inmediato al subir de plan con tarjeta registrada",
+    "stage": "access",
+    "daysMin": 0,
+    "daysMax": 0,
+    "note": "Uso comercial con atribución y enlace al autor. Hasta 10.000 llamadas al mes y 10 por minuto, a pedido del usuario. Sin almacenamiento de recetas. Hay que combinar las dos cenas y calcular la lista de compras.",
+    "sources": ["https://developer.edamam.com/api/faq", "https://www.linkedin.com/company/edamam"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "API Ninjas",
+    "item": "Developer · Recipe API",
+    "url": "https://api-ninjas.com/pricing",
+    "us": "Operaciones en EE. UU.",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 59
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "100.000 llamadas al mes. Busca hasta 5 ingredientes y ajusta porciones. Uso comercial durante la suscripción, sin almacenar respuestas. Falta descontar los ingredientes disponibles y unificar la lista de compras.",
+    "sources": [
+      "https://api-ninjas.com/privacy",
+      "https://api-ninjas.com/api/recipe",
+      "https://api-ninjas.com/tos"
+    ],
+    "checked": "2026-12-13"
+  }
+]

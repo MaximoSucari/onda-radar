@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+/entrega/
+/.onda/
+/nexo/
+/nexo-maluma/
+/.vercel/
+/dist-web/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

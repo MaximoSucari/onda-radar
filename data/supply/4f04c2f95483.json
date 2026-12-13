@@ -1,0 +1,70 @@
+[
+  {
+    "vendor": "Michaels Pro",
+    "item": "Bead Landing MP152233 · 6 cajas con tapa y divisores",
+    "url": "https://www.michaels.com/product/6-pack-bead-storage-box-with-adjustable-compartments-by-bead-landing-MP152233",
+    "us": "Irving, TX",
+    "basis": "component",
+    "pack": 6,
+    "perSale": 3,
+    "minimum": null,
+    "tiers": [{ "from": 1, "price": 17.37 }],
+    "setup": null,
+    "freight": null,
+    "lead": "Procesamiento de 1–3 días hábiles. Entrega estándar de 3–5 días hábiles en los 48 estados contiguos.",
+    "stage": "delivery",
+    "daysMin": 3,
+    "daysMax": 5,
+    "note": "Cada paquete rinde dos juegos. Cajas de 9,1 × 4,6 × 1,6″ con ocho divisores móviles. Faltan las fichas y probar el apilado. Envío gratis en pedidos elegibles de más de USD 49.",
+    "sources": [
+      "https://www.michaels.com/shop/seo/beads-jewelry/bead-jewelry-storage/plastic-bead-storage?Retailers=Michaels+Pro+-+Buy+in+Bulk",
+      "https://www.michaels.com/shipping-policy",
+      "https://www.michaels.com/rewards/terms?lang=default"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Harbor Freight",
+    "item": "Storehouse 94458 · caja de 24 compartimentos",
+    "url": "https://www.harborfreight.com/24-divider-storage-container-94458.html",
+    "us": "Red de tiendas en EE. UU.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 3,
+    "minimum": null,
+    "tiers": [{ "from": 1, "price": 4.99 }],
+    "setup": null,
+    "freight": 8.99,
+    "lead": "Tránsito estándar de 5–7 días hábiles desde el despacho. Preparación por confirmar.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Tapa con cierre y divisores móviles. Faltan las fichas y comprobar el apilado. La tarifa de envío estándar excluye recargos por tamaño o peso.",
+    "sources": [
+      "https://www.harborfreight.com/about-us",
+      "https://www.harborfreight.com/customer-support/orders/shipping-methods",
+      "https://www.harborfreight.com/customer-support/orders/delivery-times"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "AllStitch",
+    "item": "ArtBin Solutions 5004AB · caja grande con divisores",
+    "url": "https://allstitch.com/products/adjustable-storage-box-with-dividers",
+    "us": "Gilford, NH · Hecha en EE. UU.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 3,
+    "minimum": null,
+    "tiers": [{ "from": 1, "price": 10.99 }],
+    "setup": null,
+    "freight": null,
+    "lead": "Despacho habitual en 1–2 días hábiles. Tránsito según destino.",
+    "stage": "dispatch",
+    "daysMin": 1,
+    "daysMax": 2,
+    "note": "Caja de 14,125 × 9 × 2″ con cierre y 20 separadores móviles. Faltan las fichas y probar el apilado. Envío web gratis para pedidos elegibles superiores a USD 175.",
+    "sources": ["https://allstitch.com/pages/faqs", "https://allstitch.com/pages/contact-us"],
+    "checked": "2026-12-13"
+  }
+]

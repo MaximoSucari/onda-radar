@@ -1,0 +1,85 @@
+[
+  {
+    "vendor": "Smartsheet",
+    "item": "Pro · 1 miembro",
+    "url": "https://www.smartsheet.com/pricing",
+    "us": "Bellevue, WA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 12
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Piloto interno con carga manual de CSV, fórmulas y 250 automatizaciones al mes. Pro no incluye API. Hay que armar las reglas por turno y revisar excepciones. Cada miembro extra se cobra aparte.",
+    "sources": [
+      "https://www.smartsheet.com/contact",
+      "https://help.smartsheet.com/articles/504553-import-files-to-create-new-sheets"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Airtable",
+    "item": "Team · 1 colaborador",
+    "url": "https://support.airtable.com/articles/2277136852-airtable-plans-overview",
+    "us": "San Francisco, CA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 24
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Por colaborador facturable en un espacio. Incluye 50.000 registros por base y 100.000 llamadas API por mes. Falta conectar las ventas, configurar turnos y separar los datos de cada comercio.",
+    "sources": ["https://www.airtable.com/about"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Google",
+    "item": "Workspace Business Starter · Sheets y Apps Script",
+    "url": "https://knowledge.workspace.google.com/admin/getting-started/editions/business-editions",
+    "us": "Mountain View, CA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 8.4
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Hasta 72 h si se verifica un dominio nuevo con un registro TXT",
+    "stage": "access",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Un operador interno. Apps Script permite automatizar la carga de CSV en Sheets con un máximo de 6 minutos por ejecución. Falta programar la asignación de turnos y el control de ventas duplicadas.",
+    "sources": [
+      "https://developers.google.com/apps-script/samples/automations/import-csv-sheets",
+      "https://developers.google.com/apps-script/guides/services/quotas",
+      "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-with-a-txt-record",
+      "https://about.google/company-info/locations/"
+    ],
+    "checked": "2026-12-13"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "vendor": "Roboflow",
+    "item": "Core · 20 créditos al mes",
+    "url": "https://roboflow.com/pricing",
+    "us": "Des Moines, IA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 39
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Licencia comercial para modelos alojados en Roboflow. Antes de subir fotos, configurar el proyecto privado y desactivar la reutilización de datos. Falta etiquetar las posiciones y validar los faltantes.",
+    "sources": ["https://roboflow.com/terms"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Nyckel",
+    "item": "Starter · clasificación de imágenes",
+    "url": "https://www.nyckel.com/pricing/",
+    "us": "Área de la Bahía, CA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 149
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Inmediato al subir de plan",
+    "stage": "access",
+    "daysMin": 0,
+    "daysMax": 0,
+    "note": "Incluye 15.000 consultas y hasta 30.000 muestras. Cada consulta adicional cuesta USD 0,005. El piloto requiere recortar cada posición de la foto y entrenar con ejemplos del comercio. Confirmar permisos sobre las imágenes.",
+    "sources": [
+      "https://www.nyckel.com/terms",
+      "https://www.ycombinator.com/companies/nyckel",
+      "https://www.linkedin.com/company/nyckelai"
+    ],
+    "checked": "2026-12-13"
+  }
+]

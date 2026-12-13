@@ -1,0 +1,191 @@
+{
+  "draftOnly": true,
+  "warning": "Borrador interno. Modelo de costos y ventas simulados. Validar condiciones por variante e impuestos antes de decidir.",
+  "checked": "2026-12-13T14:10:42.517Z",
+  "key": "ar-argollas",
+  "market": "ar",
+  "idea": {
+    "id": "argollas",
+    "tile": 0,
+    "title": "Bikini con argollas",
+    "en": "Ring detail bikini",
+    "category": "Bikinis",
+    "origin": "Miami",
+    "region": "US",
+    "flag": "🇺🇸",
+    "summary": "El herraje convierte una bikini lisa en una pieza reconocible. Probá una cápsula de dos tonos con un video que muestre el ajuste de cerca.",
+    "hook": "El detalle dorado que cambia una bikini lisa.",
+    "hookEN": "One gold detail that changes a simple bikini.",
+    "sources": [
+      {
+        "source": "Fashionista",
+        "date": "2026-06-04",
+        "url": "https://fashionista.com/2026/06/miami-swim-week-trends-2026",
+        "title": "Varias marcas mostraron herrajes en Miami Swim Week."
+      },
+      {
+        "source": "Pátio Hype",
+        "date": "2026-12-09",
+        "url": "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "title": "La prensa brasileña destaca las argollas para la temporada 2027."
+      },
+      {
+        "source": "TN Estilo",
+        "date": "2026-12-09",
+        "title": "Aparecen arandelas en looks de verano en Argentina.",
+        "url": "https://tn.com.ar/estilo/2026/12/09/romina-malaspina-redoblo-la-apuesta-con-la-microbikini-mas-audaz-del-verano-cavada-con-frunces-y-arandelas/"
+      }
+    ],
+    "us": {
+      "name": "La Moda · Miami",
+      "url": "https://lamodaclothings.com/collections/wholesale-swimwear/products/bikini-sets",
+      "note": "Modelo tropical con herrajes. Confirmar forma de argolla, colores, precio del pack y mínimo de apertura.",
+      "match": "quote"
+    },
+    "ar": {
+      "name": "Proverbio · Flores",
+      "url": "https://www.proverbioweb.com.ar/productos/bikini-top-con-argolla-en-el-frente-y-vedetina-art-171-11mi0/",
+      "key": "bikini-top-con-argolla-en-el-frente-y-vedetina-art-171-11mi0",
+      "match": "base",
+      "cost": 16500,
+      "minimum": 90000,
+      "note": "Art. 171 con argolla central. Precio de lista. Mínimo de $90.000 con tarjeta. Confirmar surtido, flete y descuento por transferencia."
+    },
+    "prices": [
+      69,
+      45000
+    ]
+  },
+  "evidence": [
+    {
+      "source": "Pátio Hype",
+      "date": "2026-12-09",
+      "url": "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+      "title": "La prensa brasileña destaca las argollas para la temporada 2027."
+    },
+    {
+      "source": "TN Estilo",
+      "date": "2026-12-09",
+      "title": "Aparecen arandelas en looks de verano en Argentina.",
+      "url": "https://tn.com.ar/estilo/2026/12/09/romina-malaspina-redoblo-la-apuesta-con-la-microbikini-mas-audaz-del-verano-cavada-con-frunces-y-arandelas/"
+    },
+    {
+      "source": "Fashionista",
+      "date": "2026-06-04",
+      "url": "https://fashionista.com/2026/06/miami-swim-week-trends-2026",
+      "title": "Varias marcas mostraron herrajes en Miami Swim Week."
+    }
+  ],
+  "supply": {
+    "name": "Proverbio · Flores",
+    "url": "https://www.proverbioweb.com.ar/productos/bikini-top-con-argolla-en-el-frente-y-vedetina-art-171-11mi0/",
+    "key": "bikini-top-con-argolla-en-el-frente-y-vedetina-art-171-11mi0",
+    "match": "base",
+    "cost": 16500,
+    "minimum": 90000,
+    "note": "Art. 171 con argolla central. Precio de lista. Mínimo de $90.000 con tarjeta. Confirmar surtido, flete y descuento por transferencia.",
+    "live": {
+      "value": 16500,
+      "available": true,
+      "when": "2026-12-13T14:10:41.606Z"
+    }
+  },
+  "model": {
+    "price": 45000,
+    "cost": 16500,
+    "shipping": 4500,
+    "extras": 4000,
+    "cac": 7500,
+    "overhead": 0,
+    "fixed": 150000,
+    "lot": 6,
+    "stock": 0,
+    "incoming": 0,
+    "leadDays": 10,
+    "safety": 3,
+    "sales": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "sku": "ONDA-ARGOLLAS",
+    "reported": "Ejemplo simulado",
+    "mode": "stock",
+    "validated": false,
+    "rights": false,
+    "quality": false,
+    "clips": [
+      {
+        "spend": 0,
+        "orders": 0
+      },
+      {
+        "spend": 0,
+        "orders": 0
+      }
+    ]
+  },
+  "experiment": {
+    "source": "https://buenosaires.gob.ar/gcaba_historico/noticias/inicio-de-la-temporada-de-verano-de-las-piletas-publicas-portenas",
+    "hypothesis": "Probá con adultos que usan piletas en la ciudad frente a quienes preparan vacaciones en la costa. Mantené el precio y compará reservas por talle con la misma fecha de entrega."
+  },
+  "request": {
+    "supplier": "Proverbio · Flores",
+    "source": "https://www.proverbioweb.com.ar/productos/bikini-top-con-argolla-en-el-frente-y-vedetina-art-171-11mi0/",
+    "subject": "Consulta de muestra y precio · Bikini con argollas",
+    "body": "¡Hola! Estamos evaluando este producto para Buenos Aires (Bikini con argollas). ¿Nos confirman disponibilidad para 6 unidades, talles, costo de muestra, mínimo, plazo, cambios y precio final con impuestos y envío a CABA? Es una consulta de cotización sin compromiso. ¡Gracias!"
+  },
+  "creator": "Dos videos verticales de 15 a 20 segundos para adultos en Buenos Aires. Filmá la muestra aprobada con luz natural. A — empezá con “El detalle dorado que cambia una bikini lisa.” y mostrá el detalle. B — respondé una duda de tamaño o material y mostrá el uso. Cerrá con “Sumate a la lista”. Aclará la colaboración. Evitá promesas sin verificar. Pactá por escrito los derechos de pauta.",
+  "shopify": {
+    "status": "DRAFT",
+    "title": "Bikini con argollas",
+    "sku": "ONDA-ARGOLLAS",
+    "price": 45000,
+    "currency": "ARS",
+    "description": "El detalle dorado que cambia una bikini lisa."
+  },
+  "ads": [
+    {
+      "channel": "TikTok",
+      "status": "DRAFT",
+      "copy": "El detalle dorado que cambia una bikini lisa. Sumate a la lista.",
+      "utm": "utm_source=tiktok&utm_medium=paid_social&utm_campaign=ar-argollas&utm_content=a"
+    },
+    {
+      "channel": "Instagram",
+      "status": "DRAFT",
+      "copy": "Mirá de cerca la forma y los detalles. Sumate a la lista.",
+      "utm": "utm_source=instagram&utm_medium=paid_social&utm_campaign=ar-argollas&utm_content=b"
+    }
+  ],
+  "economics": {
+    "valid": true,
+    "before": 20000,
+    "profit": 12500,
+    "breakeven": 12,
+    "enough": true,
+    "lot": 6,
+    "margin": 27.77777777777778,
+    "lotCost": 99000
+  },
+  "forecast": {
+    "weekly": 4.7,
+    "point": 9,
+    "position": 0,
+    "cover": 0,
+    "reorder": 14
+  },
+  "review": [
+    {
+      "result": "Revisar derechos y contenido",
+      "net": -75000,
+      "cac": null
+    },
+    {
+      "result": "Revisar derechos y contenido",
+      "net": -75000,
+      "cac": null
+    }
+  ]
+}

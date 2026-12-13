@@ -1,0 +1,80 @@
+[
+  {
+    "vendor": "JLC Printing & Graphics",
+    "item": "Tarjeta plástica esmerilada 20 pt · 2 × 3,5″",
+    "url": "https://jlcprinting.com/products/business-cards/plastic-business-cards",
+    "us": "Nueva York, NY",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": null,
+    "tiers": [
+      { "from": 100, "price": 1.15 },
+      { "from": 250, "price": 0.61 },
+      { "from": 500, "price": 0.39 },
+      { "from": 1000, "price": 0.22 },
+      { "from": 2500, "price": 0.2 },
+      { "from": 5000, "price": 0.19 }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "4 días hábiles de impresión. Envío terrestre incluido, sin plazo de tránsito.",
+    "stage": "production",
+    "daysMin": 4,
+    "daysMax": 4,
+    "note": "Una cara a color. La primera tarifa publicada es por 100 tarjetas. Falta diseñar y validar la escala impresa de la plantilla.",
+    "sources": [],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Promotional Product Inc.",
+    "item": "Regla plástica de 6″ con doble escala y tampografía",
+    "url": "https://www.promotionalproductinc.com/6-plastic-ruler-with-standard-and-metric-measurement-scales",
+    "us": "Pineville, NC · Hecha en EE. UU.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 250,
+    "tiers": [
+      { "from": 250, "price": 0.85 },
+      { "from": 500, "price": 0.78 },
+      { "from": 1000, "price": 0.74 },
+      { "from": 2500, "price": 0.71 },
+      { "from": 5000, "price": 0.69 }
+    ],
+    "setup": 55,
+    "freight": null,
+    "lead": "5 días hábiles de producción desde la aprobación de la prueba. Tránsito según código postal.",
+    "stage": "production",
+    "daysMin": 5,
+    "daysMax": 5,
+    "note": "Impresión en una posición a una tinta. Hay que adaptar los perfiles de tornillos al área de 4,5 × 0,38″ y probar su legibilidad.",
+    "sources": ["https://www.promotionalproductinc.com/help-center"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Party Innovations",
+    "item": "Regla plástica de 6″ con impresión digital a una tinta",
+    "url": "https://www.partyinnovations.com/page/PROD/6_inch_plastic_ruler_28",
+    "us": "Brooklyn, NY · Hecha e impresa en EE. UU.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 250,
+    "tiers": [
+      { "from": 250, "price": 0.9 },
+      { "from": 500, "price": 0.85 },
+      { "from": 1000, "price": 0.81 },
+      { "from": 2500, "price": 0.79 }
+    ],
+    "setup": 55,
+    "freight": null,
+    "lead": "Según las condiciones detalladas, 1–2 días hábiles para la prueba y 5 de producción tras aprobarla. Tránsito aparte.",
+    "stage": "production",
+    "daysMin": 5,
+    "daysMax": 5,
+    "note": "Incluye bolsa individual. Hay que diseñar y probar la guía en 4,5 × 0,375″. El encabezado indica un plazo menor que las condiciones, conviene confirmarlo.",
+    "sources": ["https://www.partyinnovations.com/page/CTUS"],
+    "checked": "2026-12-13"
+  }
+]

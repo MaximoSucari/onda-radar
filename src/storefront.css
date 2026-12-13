@@ -1,0 +1,414 @@
+.sf {
+  --cobalt: #2039ad;
+  --ink: #162667;
+  --cream: #fffdf7;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100dvh;
+  padding-bottom: 45px;
+  overflow-wrap: anywhere;
+}
+.sf-banner,
+.sf-nav,
+.sf-actions,
+.sf-qty,
+.sf-label,
+.sf-total,
+.sf-summary,
+.sf-address,
+.sf-info li,
+.sf-thumbs,
+.sf-banner a,
+.sf-banner span,
+.sf-buy {
+  display: flex;
+  align-items: center;
+}
+.sf-banner {
+  background: #172b86;
+  color: #fff;
+  justify-content: space-between;
+  padding: 9px max(5%, calc(50vw - 620px));
+  font-size: 13px;
+  font-weight: 520;
+}
+.sf-banner span,
+.sf-banner a {
+  gap: 7px;
+  color: white;
+}
+.sf-nav {
+  width: min(1240px, 90%);
+  margin: 0 auto;
+  padding: 18px 0 21px;
+  border-bottom: 1px solid #15297023;
+  justify-content: space-between;
+  gap: 20px;
+}
+.sf-nav > span,
+.sf-nav > button {
+  min-width: 80px;
+  letter-spacing: 0.09em;
+  font-size: 12px;
+  font-weight: 690;
+}
+.sf-nav > button {
+  justify-content: flex-end;
+}
+.sf-nav .pf-logo {
+  font-size: 45px;
+}
+.sf-nav b {
+  background: #ffdbb1;
+  border-radius: 50%;
+  min-width: 23px;
+  line-height: 23px;
+  letter-spacing: 0;
+}
+.sf-body {
+  width: min(1150px, 90%);
+  margin: clamp(30px, 4vw, 58px) auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 92px);
+  align-items: start;
+}
+.sf-hero {
+  aspect-ratio: 1;
+  border-radius: 19px;
+  background: #eee9d9;
+}
+.sf-thumbs {
+  justify-content: center;
+  gap: 13px;
+  margin-top: 15px;
+}
+.sf-thumbs button {
+  width: 61px;
+  aspect-ratio: 1;
+  border-radius: 11px;
+}
+.sf-thumbs button[aria-pressed='true'] {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.sf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #334394;
+  font-weight: 780;
+}
+.sf-eyebrow:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f27a32;
+}
+.sf-info {
+  padding-block: 10px;
+}
+.sf h1 {
+  font:
+    730 clamp(40px, 4.1vw, 60px)/1.02 'Fraunces Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  color: #162c89;
+  margin: 15px 0;
+  text-wrap: balance;
+}
+.sf-price {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  font-weight: 610;
+  margin-bottom: 26px;
+}
+.sf h2 {
+  font:
+    740 18px/1.35 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.sf p {
+  font-size: 16px;
+  color: #465374;
+  line-height: 1.55;
+}
+.sf-info ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  margin: 21px 0 26px;
+}
+.sf-info li {
+  font-size: 15px;
+  gap: 10px;
+  font-weight: 550;
+}
+.sf-info li span {
+  display: grid;
+  place-items: center;
+  background: #ffebd5;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.sf-info li svg {
+  stroke-width: 2.7;
+}
+.sf-actions {
+  gap: 12px;
+}
+.sf-qty {
+  height: 56px;
+  border: 1px solid #a9acc4;
+  border-radius: 30px;
+  padding: 0 5px;
+  flex: none;
+}
+.sf-qty button {
+  height: 42px;
+  width: 38px;
+}
+.sf-qty b {
+  min-width: 24px;
+  text-align: center;
+}
+.sf-buy {
+  width: 100%;
+  min-height: 56px;
+  padding: 13px 20px;
+  justify-content: center;
+  gap: 13px;
+  background: var(--cobalt);
+  color: white;
+  font-size: 16px;
+  border-radius: 30px;
+  font-weight: 680;
+}
+.sf-buy:hover {
+  background: #162d93;
+  color: white;
+  text-decoration: none;
+}
+.sf-label {
+  justify-content: center;
+  color: #53607d;
+  font-size: 13px;
+  margin: 15px auto;
+  gap: 6px;
+}
+.sf-info details {
+  border-block: 1px solid #2539832b;
+  margin-top: 24px;
+  padding: 17px 0;
+}
+.sf-info summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.sf-info details p {
+  margin-top: 9px;
+}
+.sf-checkout {
+  width: min(532px, 90%);
+  margin: clamp(25px, 4vw, 60px) auto 0;
+  padding: clamp(22px, 3vw, 38px);
+  background: #fff;
+  border-radius: 21px;
+  border: 1px solid #f2ecdd;
+  box-shadow: 0 8px 35px #362e1708;
+}
+.sf-checkout h1 {
+  font-size: 39px;
+  margin-bottom: 7px;
+}
+.sf-checkout .sf-eyebrow {
+  margin-top: 16px;
+}
+.sf-success {
+  color: #038158;
+}
+.sf-summary {
+  gap: 15px;
+  margin: 23px auto;
+  padding: 21px 0;
+  border-block: 1px solid #1626671c;
+}
+.sf-summary > div {
+  flex: none;
+  width: 75px;
+  aspect-ratio: 1;
+  border-radius: 10px;
+}
+.sf-summary span {
+  flex: 1;
+}
+.sf-summary p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.sf-summary > strong {
+  white-space: nowrap;
+}
+.sf-address {
+  gap: 9px;
+}
+.sf-total {
+  justify-content: space-between;
+  margin: 20px auto;
+  font-size: 19px;
+}
+.sf-ref {
+  margin-bottom: 16px;
+}
+@media (max-width: 970px) {
+  .sf-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .sf-info {
+    padding: 0;
+  }
+  .sf-actions .sf-buy {
+    font-size: 15px;
+    padding: 10px;
+    gap: 7px;
+  }
+  .sf-qty button {
+    width: 31px;
+  }
+}
+@media (max-width: 780px) {
+  .sf-actions {
+    position: sticky;
+    bottom: 8px;
+    z-index: 1;
+    background: var(--cream);
+    border-radius: 30px;
+    box-shadow:
+      0 0 0 6px var(--cream),
+      0 4px 18px #16266712;
+  }
+  .sf-body {
+    display: block;
+    width: min(550px, 91%);
+    margin-top: 20px;
+  }
+  .sf-nav {
+    padding: 13px 0 16px;
+    gap: 9px;
+  }
+  .sf-nav .pf-logo {
+    font-size: 34px;
+  }
+  .sf-nav .pf-logo svg {
+    width: 21px;
+  }
+  .sf-nav > span,
+  .sf-nav > button {
+    min-width: 60px;
+    font-size: 10px;
+  }
+  .sf-nav > button {
+    gap: 4px;
+  }
+  .sf-banner {
+    font-size: 11px;
+    padding: 9px 4%;
+    gap: 6px;
+  }
+  .sf-banner span,
+  .sf-banner a {
+    gap: 4px;
+  }
+  .sf-banner a {
+    flex: none;
+  }
+  .sf-info {
+    padding-top: 23px;
+  }
+  .sf h1 {
+    font-size: 39px;
+    margin: 11px 0;
+  }
+  .sf-price {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+  .sf-thumbs button {
+    width: 50px;
+  }
+  .sf-thumbs {
+    margin-top: 12px;
+  }
+  .sf-summary {
+    gap: 10px;
+  }
+  .sf-summary > div {
+    width: 55px;
+  }
+  .sf-checkout h1 {
+    font-size: 33px;
+  }
+}
+@media (max-width: 390px) {
+  .sf-actions {
+    gap: 7px;
+  }
+  .sf-qty button {
+    width: 26px;
+  }
+  .sf-qty b {
+    min-width: 18px;
+  }
+  .sf-summary > div {
+    width: 44px;
+  }
+  .sf-summary {
+    font-size: 14px;
+  }
+  .sf-banner span svg {
+    display: none;
+  }
+  .sf-actions .sf-buy {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 820px) {
+  .sf-nav {
+    padding-block: 11px 14px;
+  }
+  .sf-nav .pf-logo {
+    font-size: 40px;
+  }
+  .sf-body {
+    margin-top: 26px;
+    width: min(1080px, 90%);
+  }
+  .sf-checkout {
+    margin: 23px auto 0;
+    padding-block: 23px;
+  }
+  .sf-price {
+    margin-bottom: 19px;
+  }
+  .sf-info ul {
+    margin: 15px 0 20px;
+  }
+  .sf-info details {
+    margin-top: 14px;
+  }
+  .sf {
+    padding-bottom: 20px;
+  }
+}

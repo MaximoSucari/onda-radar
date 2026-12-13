@@ -1,0 +1,218 @@
+[
+  {
+    "vendor": "4AllPromos",
+    "item": "Tablero magnético laminado borrable 8,5 × 11″ · 553-1000",
+    "url": "https://www.4allpromos.com/product/laminated-memo-board-8-12-x-11-magnetic",
+    "us": "Fabricación en Estados Unidos según la ficha y el catálogo oficial.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 100,
+    "tiers": [
+      {
+        "from": 100,
+        "price": 1.57
+      },
+      {
+        "from": 250,
+        "price": 1.27
+      },
+      {
+        "from": 500,
+        "price": 1.22
+      },
+      {
+        "from": 1000,
+        "price": 1.16
+      },
+      {
+        "from": 2500,
+        "price": 1.06
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción estimada de 7 días hábiles tras aprobar el diseño y confirmar el pago. Tránsito adicional.",
+    "stage": "production",
+    "daysMin": 7,
+    "daysMax": 7,
+    "note": "Tarifa de impresión a todo color de 7 días hábiles. Mínimo de 100 unidades. Incluye marcador, soporte e imanes. Área imprimible de 8 × 10,5″. Faltan las tarjetas reutilizables.",
+    "sources": [
+      "https://www.4allpromos.com/category/dry-erase-boards",
+      "https://www.4allpromos.com/frequently-asked-questions"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Identity-Links, Inc.",
+    "item": "Tablero magnético laminado borrable de 14 puntos, 8,5 × 11″ · MBD100",
+    "url": "https://www.identity-links.com/desktop-office/dry-erase-boards/laminated-magnetic-memo-board",
+    "us": "Sede en Niles, Illinois.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 100,
+    "tiers": [
+      {
+        "from": 100,
+        "price": 2.05
+      },
+      {
+        "from": 300,
+        "price": 0.98
+      },
+      {
+        "from": 500,
+        "price": 0.82
+      },
+      {
+        "from": 1000,
+        "price": 0.79
+      }
+    ],
+    "setup": 0,
+    "freight": null,
+    "lead": "Producción habitual de 5 a 10 días hábiles tras aprobar el diseño, según las preguntas frecuentes generales.",
+    "stage": "production",
+    "daysMin": 5,
+    "daysMax": 10,
+    "note": "Mínimo de 100 unidades según la regla oficial del primer escalón. Incluye impresión a cuatro colores, marcador, soporte e imanes. Área imprimible de 8 × 9″. Faltan las tarjetas reutilizables. Plazo general sujeto a confirmación para este modelo.",
+    "sources": [
+      "https://www.identity-links.com/faq",
+      "https://www.identity-links.com/desktop-office/dry-erase-boards"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Promotional Product Inc.",
+    "item": "Tablero magnético laminado borrable de 12 puntos, 8,5 × 11″ · 1018516",
+    "url": "https://www.promotionalproductinc.com/memo-board-8-1-2-x-11-w-mag",
+    "us": "Operación comercial en Pineville, Carolina del Norte.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 300,
+    "tiers": [
+      {
+        "from": 300,
+        "price": 1.95
+      },
+      {
+        "from": 500,
+        "price": 1.62
+      },
+      {
+        "from": 1000,
+        "price": 1.37
+      },
+      {
+        "from": 2500,
+        "price": 1.17
+      },
+      {
+        "from": 5000,
+        "price": 1.09
+      },
+      {
+        "from": 10000,
+        "price": 1.03
+      }
+    ],
+    "setup": 0,
+    "freight": null,
+    "lead": "Despacho estimado en 5 a 7 días hábiles desde la aprobación del diseño. Tránsito adicional.",
+    "stage": "dispatch",
+    "daysMin": 5,
+    "daysMax": 7,
+    "note": "Mínimo de 300 unidades. Impresión digital a todo color con preparación bonificada. Incluye imanes y marcador de borrado húmedo con clip, entregados a granel. Faltan las tarjetas reutilizables y el armado individual.",
+    "sources": [],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Gimmees",
+    "item": "Tablero magnético borrable laminado de 14 puntos, 8,5 × 11″ · 591",
+    "url": "https://www.gimmees.com/591/dry-erase-memo-board-8-5-x-11",
+    "us": "Operación en Fort Myers, Florida.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 100,
+    "tiers": [
+      {
+        "from": 100,
+        "price": 2.3
+      },
+      {
+        "from": 300,
+        "price": 1.45
+      },
+      {
+        "from": 500,
+        "price": 1.35
+      },
+      {
+        "from": 1000,
+        "price": 1.19
+      },
+      {
+        "from": 2500,
+        "price": 0.99
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción estimada de 8 días hábiles tras aprobar el diseño. Tránsito terrestre habitual de 3 a 5 días hábiles adicionales.",
+    "stage": "production",
+    "daysMin": 8,
+    "daysMax": 8,
+    "note": "Mínimo de 100 unidades. Precios regulares sin descuento de diciembre. Impresión a cuatro colores en una cara, marcador, soporte e imanes incluidos. Embalaje a granel. Faltan las tarjetas reutilizables y el armado del kit.",
+    "sources": [
+      "https://www.gimmees.com/category/24/2/memo-boards",
+      "https://www.gimmees.com/faq-bulk-pricing-minimums.asp",
+      "https://www.gimmees.com/faq-turnaround-shipping.asp",
+      "https://www.gimmees.com/contact.asp"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Waitz Corp.",
+    "item": "Tableros magnéticos laminados para notas con impresión personalizada",
+    "url": "https://www.thomasnet.com/suppliers/usa/magnetic-boards-5951801",
+    "us": "Operación en Allentown, Pensilvania.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": null,
+    "tiers": [],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Alternativa de Thomasnet. El directorio identifica tableros magnéticos borrables y laminados con opciones de impresión. Sin tarifa pública ni mínimo verificable en unidades. Confirmar tamaño, accesorios y tarjetas reutilizables.",
+    "sources": [],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Eagle Crest Industries Inc.",
+    "item": "Planificador semanal magnético borrable para refrigerador, 16,5 × 11,8″ · F1095R",
+    "url": "https://www.faire.com/product/p_2bhhs2sr9e",
+    "us": "Marca ubicada en Santa Clara, California, según Faire. Fabricación en China.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": null,
+    "tiers": [],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "El precio mayorista requiere acceso a Faire. El mínimo es por pedido en USD. Diseño semanal preimpreso en inglés. Faltan personalización y tarjetas reutilizables.",
+    "sources": ["https://www.faire.com/brand/b_d52712a5"],
+    "checked": "2026-12-13",
+    "minimumUsd": 150
+  }
+]

@@ -1,0 +1,252 @@
+.receipt-shop,
+.receipt-engine {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border: 1px solid #dce2ee;
+  border-radius: 13px;
+  min-width: 0;
+  width: 100%;
+  background: white;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: 0 2px 5px #22285605;
+  color: #1d2a42;
+}
+.receipt-shop {
+  background: #f0faf4;
+  border-color: #cde8d6;
+  color: #215f3d;
+}
+.receipt-shop:hover,
+.receipt-engine:hover {
+  border-color: #90a4dd;
+  text-decoration: none;
+  box-shadow: 0 4px 10px #21365e0a;
+}
+.receipt-shop span,
+.receipt-engine span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.receipt-shop .receipt-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: #d6f0df;
+  border-radius: 10px;
+  width: 34px;
+  height: 36px;
+}
+.receipt-shop small {
+  color: #417059;
+  font-weight: 480;
+  font-size: 12px;
+}
+.receipt-shop strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.receipt-engine img {
+  width: 40px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.receipt-card {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.receipt-card h3 {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.receipt-card h3 span {
+  font-size: 12px;
+  color: #25654e;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f0faf4;
+  padding: 6px 10px;
+  border-radius: 9px;
+  margin-left: auto;
+}
+.receipt-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.receipt-gallery img {
+  width: 100%;
+  object-fit: contain;
+  background: #f4f6f9;
+  height: clamp(125px, 28vh, 280px);
+  border-radius: 10px;
+}
+.receipt-card dl {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.receipt-card dl div {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.receipt-card dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 670;
+}
+.pf-s2 .pf-feature,
+.pf-s3 .pf-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+.pf-s2 .receipt-shop,
+.pf-s3 .receipt-engine {
+  max-width: 365px;
+}
+.pf-s2 .pf-preview-img {
+  aspect-ratio: 1.19;
+}
+.pf-s3 .pf-video {
+  width: min(258px, 100%);
+}
+.pf-s3 .pf-content {
+  padding-block: 24px;
+}
+.pf-s3 h1 {
+  font-size: 30px;
+}
+.pf-s3 .pf-content h1 + p {
+  font-size: 14px;
+}
+.pf-s3 .pf-content .pf-tabs {
+  margin: 10px 0 12px;
+}
+.pf-s3 .pf-bottom {
+  padding-top: 12px;
+}
+.pf-s3 .pf-bottom button {
+  min-height: 44px;
+}
+.pf-s3 .pf-content > .dm {
+  margin-block: 10px;
+}
+.pf-scenes summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #3547bd;
+  font-size: 13px;
+  font-weight: 640;
+  padding: 5px 0;
+}
+.pf-scenes summary svg:last-child {
+  margin-left: auto;
+}
+.pf-scenes[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.pf-catalog-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 15px 0;
+}
+.pf-catalog-row:empty {
+  display: none;
+}
+.pf-sales-links {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.pf-sales-links a {
+  font-size: 13px;
+}
+.pf .pf-title .pf-sales-links .outline {
+  gap: 6px;
+}
+.pf-title .pf-sales-links a.outline:hover {
+  border-color: var(--blue);
+}
+.pf-columns .shift-proof {
+  margin-bottom: 14px;
+}
+.pf-summary-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pf-summary-line strong {
+  font-size: 13px;
+  color: #16473b;
+}
+.pf-summary-line small {
+  font-size: 13px;
+}
+.pf-orders > div span small {
+  display: block;
+}
+.pf-s2 .pf-content .pf-fields {
+  margin-block: 13px;
+}
+@media (max-width: 780px) {
+  .pf-s3 .pf-feature {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .pf-s3 .receipt-engine {
+    width: 93%;
+  }
+  .pf-s3 .pf-video {
+    width: 100%;
+  }
+  .pf-s3 .pf-content {
+    padding-block: 17px;
+  }
+  .pf-catalog-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-sales-links {
+    width: 100%;
+  }
+  .pf .pf-s3 .pf-feature {
+    padding-bottom: 13px;
+  }
+}
+@media (max-width: 410px) {
+  .receipt-shop,
+  .receipt-engine {
+    padding: 10px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .receipt-shop .receipt-icon {
+    display: none;
+  }
+  .pf-s3 .pf-content h1 {
+    font-size: 25px;
+  }
+  .receipt-shop small,
+  .receipt-engine small {
+    font-size: 11px;
+  }
+}

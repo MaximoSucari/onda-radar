@@ -1,0 +1,61 @@
+[
+  {
+    "vendor": "Google",
+    "item": "Workspace Business Starter · plan flexible",
+    "url": "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans",
+    "us": "Mountain View, CA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 8.4
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Hasta 72 h si se actualizan los registros MX del dominio",
+    "stage": "access",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Un usuario de empresa con Gemini en Gmail. Permite probar resúmenes de mensajes autorizados. Hay que comparar las omisiones y revisar el texto. El dominio y las pruebas en Outlook se presupuestan aparte.",
+    "sources": [
+      "https://workspace.google.com/pricing.html",
+      "https://support.google.com/mail/answer/16831098?hl=en",
+      "https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace",
+      "https://about.google/company-info/locations/"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Microsoft",
+    "item": "365 Business Standard con Copilot · mensual",
+    "url": "https://www.microsoft.com/en-us/copilot/pricing/business",
+    "us": "Redmond, WA",
+    "basis": "monthly",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 28.2
+      }
+    ],
+    "setup": null,
+    "freight": 0,
+    "lead": "Alta de buzón en menos de 30 minutos habitualmente, hasta 24 h",
+    "stage": "access",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Un usuario de empresa con Copilot en Outlook. Hace falta probar el mensaje autorizado en un buzón compatible y revisar los resultados. Las pruebas en Gmail y la corrección editorial se cotizan aparte.",
+    "sources": [
+      "https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook",
+      "https://learn.microsoft.com/en-us/troubleshoot/exchange/user-and-shared-mailboxes/delays-provision-mailbox-sync-changes",
+      "https://www.microsoft.com/en-us/about/office-locations"
+    ],
+    "checked": "2026-12-13"
+  }
+]

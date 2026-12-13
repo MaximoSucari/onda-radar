@@ -1,0 +1,190 @@
+{
+  "draftOnly": true,
+  "warning": "Borrador interno. Modelo de costos y ventas simulados. Validar condiciones por variante e impuestos antes de decidir.",
+  "checked": "2026-12-13T14:10:41.186Z",
+  "key": "us-vichy",
+  "market": "us",
+  "idea": {
+    "id": "vichy",
+    "tile": 6,
+    "title": "Bikini vichy",
+    "en": "Gingham string bikini",
+    "category": "Bikinis",
+    "origin": "Milán",
+    "flag": "🇮🇹",
+    "region": "IT",
+    "summary": "El cuadrillé volvió a la moda de baño. Probá dos colores en preventa y medí qué combinación de talle y estampa recibe más reservas.",
+    "hook": "¿Amarillo manteca o rojo? Un mismo cuadrillé para dos planes de playa.",
+    "hookEN": "Butter yellow or cherry red? One gingham print, two beach looks.",
+    "sources": [
+      {
+        "source": "Vogue España",
+        "date": "2026-05",
+        "title": "Cuadros en bikinis y una referencia de estilo en Milán.",
+        "url": "https://www.vogue.es/articulos/bikinis-y-banadores-todos-los-modelos-en-tendencia-de-primavera-verano-2026"
+      },
+      {
+        "source": "El Español",
+        "date": "2026-07-17",
+        "title": "Los cuadros vichy vuelven a aparecer en trajes de baño.",
+        "url": "https://www.elespanol.com/mujer/moda/20260717/banadores-bikinis-llevan-verano-rebajas-tendencias-trucos-estilo-favorecen/1003744319062_3.amp.html"
+      }
+    ],
+    "us": {
+      "name": "Printful",
+      "url": "https://www.printful.com/custom/womens/swimwear/all-over-print-recycled-string-bikini",
+      "note": "Base de tiras personalizable bajo demanda. Hay que preparar la estampa y verificar una muestra. El costo varía por talle.",
+      "key": "667",
+      "cost": 28.04,
+      "match": "base"
+    },
+    "ar": {
+      "name": "Praga Bikinis · Merlo",
+      "url": "https://www.pragabikinismayoristas.com.ar/productos/bikini-triana-cuadrille-amarillo-1aknl/",
+      "note": "Triana amarillo con aro. Mínimo surtido de $100.000 antes de envío. Precio sin IVA. Confirmar talles y factura.",
+      "key": "bikini-triana-cuadrille-amarillo-1aknl",
+      "cost": 17990,
+      "minimum": 100000,
+      "match": "base"
+    },
+    "prices": [
+      64,
+      49000
+    ]
+  },
+  "evidence": [
+    {
+      "title": "De Hello Kitty al estampado vichy: las microbikinis de Yami Safdie y Tuli Acosta",
+      "url": "https://tn.com.ar/estilo/celebridades/2026/12/13/de-hello-kitty-al-estampado-vichy-las-microbikinis-de-yami-safdie-y-tuli-acosta/",
+      "date": "2026-12-13T13:08:00.000Z",
+      "source": "TN Estilo",
+      "from": "rss"
+    },
+    {
+      "source": "El Español",
+      "date": "2026-07-17",
+      "title": "Los cuadros vichy vuelven a aparecer en trajes de baño.",
+      "url": "https://www.elespanol.com/mujer/moda/20260717/banadores-bikinis-llevan-verano-rebajas-tendencias-trucos-estilo-favorecen/1003744319062_3.amp.html"
+    },
+    {
+      "source": "Vogue España",
+      "date": "2026-05",
+      "title": "Cuadros en bikinis y una referencia de estilo en Milán.",
+      "url": "https://www.vogue.es/articulos/bikinis-y-banadores-todos-los-modelos-en-tendencia-de-primavera-verano-2026"
+    }
+  ],
+  "supply": {
+    "name": "Printful",
+    "url": "https://www.printful.com/custom/womens/swimwear/all-over-print-recycled-string-bikini",
+    "note": "Base de tiras personalizable bajo demanda. Hay que preparar la estampa y verificar una muestra. El costo varía por talle.",
+    "key": "667",
+    "cost": 28.04,
+    "match": "base",
+    "live": {
+      "value": 28.04,
+      "max": 38.04,
+      "variant": "All-Over Print Recycled String Bikini (White / 2XS)",
+      "count": 11,
+      "available": true,
+      "when": "2026-12-13T14:10:40.022Z"
+    }
+  },
+  "model": {
+    "price": 64,
+    "cost": 28.04,
+    "shipping": 4.69,
+    "extras": 5,
+    "cac": 15,
+    "overhead": 0,
+    "fixed": 200,
+    "lot": 1,
+    "stock": 0,
+    "incoming": 0,
+    "leadDays": 10,
+    "safety": 3,
+    "sales": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "sku": "ONDA-VICHY",
+    "reported": "Ejemplo simulado",
+    "mode": "pod",
+    "validated": false,
+    "rights": false,
+    "quality": false,
+    "clips": [
+      {
+        "spend": 0,
+        "orders": 0
+      },
+      {
+        "spend": 0,
+        "orders": 0
+      }
+    ]
+  },
+  "experiment": {
+    "source": "https://www.miamiandbeaches.com/getmedia/76091a1b-d61a-4db5-9dce-c0015c628830/2026_June_3_State_of_the_Industry.pdf#page=29",
+    "hypothesis": "Probá con adultos que preparan un viaje a Miami frente a residentes que van a la playa. Mantené el mismo precio por segmento y medí reservas. Confirmá que la entrega llegue antes del viaje."
+  },
+  "request": {
+    "supplier": "Printful",
+    "source": "https://www.printful.com/custom/womens/swimwear/all-over-print-recycled-string-bikini",
+    "subject": "Sample and pricing request · Gingham string bikini",
+    "body": "Hello! We’re testing a gingham string bikini for Miami. Could you confirm availability for 1 unit, sample cost, minimum order, sizes, lead time, shipping to Miami and returns? Please include the full delivered price and any artwork requirements. This is a quote request only. Thank you!"
+  },
+  "creator": "Two vertical videos, 15–20 seconds each, for adults in Miami. Film the approved sample in natural light. A — open with “Butter yellow or cherry red? One gingham print, two beach looks.” and show the detail. B — answer a real size or material question, then show the item in use. End with “Join the waitlist”. Disclose the partnership clearly. No unverified claims. Request written paid usage rights before boosting.",
+  "shopify": {
+    "status": "DRAFT",
+    "title": "Gingham string bikini",
+    "sku": "ONDA-VICHY",
+    "price": 64,
+    "currency": "USD",
+    "description": "Butter yellow or cherry red? One gingham print, two beach looks."
+  },
+  "ads": [
+    {
+      "channel": "TikTok",
+      "status": "DRAFT",
+      "copy": "Butter yellow or cherry red? One gingham print, two beach looks. Join the waitlist.",
+      "utm": "utm_source=tiktok&utm_medium=paid_social&utm_campaign=us-vichy&utm_content=a"
+    },
+    {
+      "channel": "Instagram",
+      "status": "DRAFT",
+      "copy": "See the fit and details up close. Join the waitlist.",
+      "utm": "utm_source=instagram&utm_medium=paid_social&utm_campaign=us-vichy&utm_content=b"
+    }
+  ],
+  "economics": {
+    "valid": true,
+    "before": 26.27,
+    "profit": 11.27,
+    "breakeven": 18,
+    "enough": true,
+    "lot": 1,
+    "margin": 17.609375,
+    "lotCost": 28.04
+  },
+  "forecast": {
+    "weekly": 4.7,
+    "point": 9,
+    "position": 0,
+    "cover": 0,
+    "reorder": 0
+  },
+  "review": [
+    {
+      "result": "Revisar derechos y contenido",
+      "net": -100,
+      "cac": null
+    },
+    {
+      "result": "Revisar derechos y contenido",
+      "net": -100,
+      "cac": null
+    }
+  ]
+}

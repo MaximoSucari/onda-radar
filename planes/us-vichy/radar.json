@@ -1,0 +1,306 @@
+{
+  "checked": "2026-12-13T14:10:41.186Z",
+  "feeds": [
+    {
+      "name": "ELLE Brasil",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "CLAUDIA",
+      "state": "ok",
+      "count": 9
+    },
+    {
+      "name": "TN Estilo",
+      "state": "ok",
+      "count": 12
+    },
+    {
+      "name": "Google Trends · CABA",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Google Trends · Florida",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Google Trends · Río de Janeiro (estado)",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "name": "Mercado Libre · Trajes de baño (AR)",
+      "state": "unconfigured",
+      "count": 0
+    }
+  ],
+  "coverage": {
+    "us": {
+      "total": 10,
+      "priced": 4,
+      "suppliers": [
+        "Printful"
+      ]
+    },
+    "ar": {
+      "total": 10,
+      "priced": 3,
+      "suppliers": [
+        "Praga Bikinis · Merlo",
+        "Proverbio · Flores"
+      ]
+    }
+  },
+  "top10": [
+    {
+      "id": "vichy",
+      "title": "Bikini vichy",
+      "score": 100,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 10
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 28.04,
+        "max": 38.04,
+        "variant": "All-Over Print Recycled String Bikini (White / 2XS)",
+        "count": 11,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://tn.com.ar/estilo/celebridades/2026/12/13/de-hello-kitty-al-estampado-vichy-las-microbikinis-de-yami-safdie-y-tuli-acosta/",
+        "https://www.elespanol.com/mujer/moda/20260717/banadores-bikinis-llevan-verano-rebajas-tendencias-trucos-estilo-favorecen/1003744319062_3.amp.html",
+        "https://www.vogue.es/articulos/bikinis-y-banadores-todos-los-modelos-en-tendencia-de-primavera-verano-2026"
+      ]
+    },
+    {
+      "id": "tiro-alto",
+      "title": "Bikini de tiro alto",
+      "score": 80,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 0
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 36.36,
+        "max": 40.36,
+        "variant": "All-Over Print Recycled High Waisted Bikini (White / L)",
+        "count": 7,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://www.mulher.com.br/moda-e-beleza/moda/moda-praia-verao-2027"
+      ]
+    },
+    {
+      "id": "cebra",
+      "title": "Bikini animal print",
+      "score": 80,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 0
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 28.04,
+        "max": 38.04,
+        "variant": "All-Over Print Recycled String Bikini (White / 2XS)",
+        "count": 11,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    },
+    {
+      "id": "rayas",
+      "title": "Bikini a rayas",
+      "score": 80,
+      "parts": {
+        "Fuentes distintas": 10,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 10
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 28.04,
+        "max": 38.04,
+        "variant": "All-Over Print Recycled String Bikini (White / 2XS)",
+        "count": 11,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://tn.com.ar/estilo/celebridades/2026/12/13/las-bikinis-rayadas-seran-protagonistas-del-verano-2027-asi-la-llevan-las-famosas/"
+      ]
+    },
+    {
+      "id": "lunares",
+      "title": "Bikini de lunares",
+      "score": 80,
+      "parts": {
+        "Fuentes distintas": 10,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 10
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 28.04,
+        "max": 38.04,
+        "variant": "All-Over Print Recycled String Bikini (White / 2XS)",
+        "count": 11,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://elle.com.br/moda/5-tendencias-para-levar-ao-look-de-praia"
+      ]
+    },
+    {
+      "id": "crochet",
+      "title": "Salida de crochet",
+      "score": 75,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 5,
+        "Señal reciente": 10
+      },
+      "supplier": "La Moda · Miami",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://elle.com.br/moda/5-tendencias-para-levar-ao-look-de-praia",
+        "https://claudia.abril.com.br/moda/tendencias-moda-praia-verao-2027/",
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/"
+      ]
+    },
+    {
+      "id": "panuelo",
+      "title": "Pañuelo multiuso",
+      "score": 65,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 5,
+        "Origen externo": 10,
+        "Abastecimiento": 30,
+        "Señal reciente": 0
+      },
+      "supplier": "Printful",
+      "match": "base",
+      "price": {
+        "value": 10.35,
+        "max": 10.35,
+        "variant": "All-Over Print Bandana (White / L)",
+        "count": 3,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026",
+        "https://vejario.abril.com.br/beira-mar/menos-e-mais-estilo-praias-2026/"
+      ]
+    },
+    {
+      "id": "entera",
+      "title": "Enteriza asimétrica",
+      "score": 60,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 20,
+        "Origen externo": 10,
+        "Abastecimiento": 10,
+        "Señal reciente": 0
+      },
+      "supplier": "Printful",
+      "match": "similar",
+      "price": {
+        "value": 25.96,
+        "max": 29.96,
+        "variant": "All-Over Print One-Piece Swimsuit (White / L)",
+        "count": 7,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://www.mulher.com.br/moda-e-beleza/moda/moda-praia-verao-2027"
+      ]
+    },
+    {
+      "id": "argollas",
+      "title": "Bikini con argollas",
+      "score": 55,
+      "parts": {
+        "Fuentes distintas": 30,
+        "Actualidad": 20,
+        "Origen externo": 0,
+        "Abastecimiento": 5,
+        "Señal reciente": 0
+      },
+      "supplier": "La Moda · Miami",
+      "match": "quote",
+      "price": null,
+      "sources": [
+        "https://patiohype.com.br/tendencias-moda-praia-verao-2027/",
+        "https://tn.com.ar/estilo/2026/12/09/romina-malaspina-redoblo-la-apuesta-con-la-microbikini-mas-audaz-del-verano-cavada-con-frunces-y-arandelas/",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    },
+    {
+      "id": "rafia",
+      "title": "Bolso de rafia XL",
+      "score": 45,
+      "parts": {
+        "Fuentes distintas": 20,
+        "Actualidad": 5,
+        "Origen externo": 10,
+        "Abastecimiento": 10,
+        "Señal reciente": 0
+      },
+      "supplier": "Printful",
+      "match": "similar",
+      "price": {
+        "value": 23.88,
+        "max": 23.88,
+        "variant": "All-Over Print Large Tote Bag w/ Pocket (Black)",
+        "count": 3,
+        "available": true,
+        "when": "2026-12-13T14:10:40.022Z"
+      },
+      "sources": [
+        "https://elpais.com/smoda/moda/2026-07-04/un-dia-en-el-mar-con-las-tendencias-decisivas-del-verano-2026.html",
+        "https://fashionista.com/2026/06/miami-swim-week-trends-2026"
+      ]
+    }
+  ]
+}

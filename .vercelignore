@@ -1,0 +1,14 @@
+.env
+.env.*
+.onda
+.git
+.vercel
+entrega
+node_modules
+dist
+dist-web
+nexo
+nexo-maluma
+**/*.db
+**/*.log
+**/*.sqlite

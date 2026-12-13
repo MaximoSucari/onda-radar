@@ -1,0 +1,16 @@
+export const sectors = [
+  'Mascotas',
+  'Hogar',
+  'Crianza',
+  'Cocina',
+  'Viajes',
+  'Deportes',
+  'Tecnología',
+  'Pequeños negocios',
+  'Jardinería',
+  'Movilidad',
+  'Hobbies',
+  'Belleza',
+  'Comercio electrónico',
+  'Bricolaje',
+]

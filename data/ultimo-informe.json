@@ -1,0 +1,786 @@
+{
+  "id": "1797173271371",
+  "createdAt": "2026-12-13T14:47:51.371Z",
+  "ideas": [
+    {
+      "sector": "Pequeños negocios",
+      "title": "Registro de ventas por turno",
+      "customer": "Comercios estadounidenses con personal temporario que trabaja por comisión.",
+      "problem": "Consolidar ventas y asignarlas a cada turno en planillas complica el cierre de temporada.",
+      "offer": "Aplicación que importa ventas, las asigna a turnos y señala operaciones sin responsable antes del cierre administrativo.",
+      "rationale": "Un negocio de California busca reemplazar planillas para gestionar hasta 60 temporarios, lo que sugiere una oportunidad en la conciliación operativa.",
+      "pricing": "USD 49 por establecimiento durante el primer mes de prueba.",
+      "pilot": "En siete días, ofrecer una demostración a 15 comercios por correo y seguir si dos pagan por procesar una semana de ventas.",
+      "risk": "El sistema de ventas existente podría resolver la asignación con una configuración sencilla.",
+      "en": "Shift Sales Reconciliation",
+      "hook": "See which sales still need a shift assignment before closing the week.",
+      "sourcing": "US retail sales CSV integration tools",
+      "id": "85199446ca18",
+      "kind": "Software",
+      "price": 49,
+      "evidence": [
+        {
+          "source": "Reddit",
+          "sector": "Pequeños negocios",
+          "title": "Un negocio de California quiere reemplazar planillas para liquidar sueldos y comisiones de hasta 60 trabajadores temporarios.",
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1xy9pfi/looking_for_payroll_service_recommendations_for/",
+          "date": "2026-11-17T00:00:00.000Z",
+          "channel": "Web",
+          "id": "5fecc0dd0e78"
+        }
+      ],
+      "comparison": {
+        "name": "Homebase · Planes",
+        "url": "https://www.joinhomebase.com/pricing",
+        "note": "Homebase ofrece turnos e integración con el punto de venta. Su plan Essentials figura a USD 30 mensuales por local. Para defender USD 49, medí cuántas ventas sin responsable logra resolver el piloto y cuánto tiempo ahorra al cierre.",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "sector": "Crianza",
+      "title": "Relevos para la hora difícil",
+      "customer": "Familias estadounidenses con dos adultos que comparten las tareas de crianza.",
+      "problem": "Durante la tarde, un adulto puede concentrar todos los pedidos domésticos sin conseguir una pausa.",
+      "offer": "Tablero reutilizable con turnos de atención, tareas transferibles y tarjetas para acordar quién queda disponible durante cada pausa.",
+      "rationale": "Reddit y TikTok describen sobrecarga y exigencias simultáneas, mientras una publicación especializada aborda el agotamiento cotidiano, lo que permite explorar relevos explícitos.",
+      "pricing": "USD 24 por tablero familiar con tarjetas reutilizables.",
+      "pilot": "En siete días, mostrar un prototipo en grupos de crianza y seguir si cuatro de 20 familias compran y tres lo usan durante dos tardes.",
+      "risk": "El tablero pierde utilidad cuando no hay otro adulto disponible para tomar el relevo.",
+      "en": "Family Handoff Board",
+      "hook": "Make it clear who is on duty when the afternoon gets busy.",
+      "sourcing": "US magnetic dry erase board printing",
+      "id": "8bad003c3674",
+      "kind": "Producto",
+      "price": 24,
+      "evidence": [
+        {
+          "title": "Overstimulated mom",
+          "url": "https://www.reddit.com/comments/1yb9ubn/",
+          "date": "2026-12-02T20:33:59.000Z",
+          "likes": 2,
+          "comments": 4,
+          "sector": "Crianza",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "7b4a86583ffe"
+        },
+        {
+          "title": "Nobody talks about how overstimulating it is to be the person everyone in the house needs while simultaneously being the person nobody listens to. #motherhood#overstimulatedmom#momtok",
+          "url": "https://www.tiktok.com/@itsrosaa27/video/7717020586337242399",
+          "date": "2026-12-08T19:41:19.000Z",
+          "likes": 7284,
+          "comments": 120,
+          "views": 68477,
+          "sector": "Crianza",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "e5abb29b1131"
+        },
+        {
+          "title": "26 gifts for the bestie who’s been overstimulated since 2020",
+          "date": "2026-12-04T20:05:09.000Z",
+          "url": "https://mother.ly/holidays/holiday-gift-guides/calming-gifts-for-women/",
+          "source": "Motherly",
+          "sector": "Crianza",
+          "channel": "RSS",
+          "id": "6d0e95270778"
+        }
+      ],
+      "comparison": {
+        "name": "Target · The Fair Play Deck",
+        "url": "https://www.target.com/p/-/A-92456393",
+        "note": "Target ofrece un mazo para repartir tareas domésticas, con precio de lista sugerido de USD 22. Probaría si ver de un vistazo quién toma el próximo relevo justifica gastar USD 24 en un tablero.",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "sector": "Bricolaje",
+      "title": "Plantilla para identificar tornillos",
+      "customer": "Aficionados estadounidenses a la carpintería que compran tornillos sueltos.",
+      "problem": "Dos tornillos de igual longitud nominal pueden parecer distintos y las cabezas similares dificultan elegir la punta correcta.",
+      "offer": "Plantilla de bolsillo con referencias de medición por cabeza, perfiles de puntas y ejemplos de rosca completa y parcial para carpintería.",
+      "rationale": "Dos publicaciones muestran confusiones de medición e identificación y una guía explica diferencias de rosca, lo que respalda probar una referencia física conjunta.",
+      "pricing": "USD 12 por plantilla individual resistente al uso en taller.",
+      "pilot": "En siete días, ofrecer prototipos en dos talleres comunitarios y seguir si cinco de 20 participantes compran después de identificar tres muestras.",
+      "risk": "Una regla y las referencias gratuitas del comercio podrían resultar suficientes.",
+      "en": "Screw Identification Card",
+      "hook": "Check where to measure a screw and which driver fits its head.",
+      "sourcing": "US precision printed plastic ruler manufacturers",
+      "id": "18d335342e8e",
+      "kind": "Producto",
+      "price": 12,
+      "evidence": [
+        {
+          "title": "Have you been measuring your screws wrong? These fixings are both 60mm set screws, so why is one clearly longer than the other? Believe it or not, not all bolts, screws and fasteners are measured in t",
+          "url": "https://www.tiktok.com/@fixandfast/video/7717761395898731779",
+          "date": "2026-12-10T19:35:59.000Z",
+          "likes": 97,
+          "comments": 10,
+          "views": 4886,
+          "sector": "Bricolaje",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "e726bb0239c0"
+        },
+        {
+          "title": "Each screw head fixes the way the last one fails. Slotted, Phillips, Pozidriv, hex, Torx: one problem, five answers. Spot a Pozidriv by the four small tick marks between the arms of the cross. A Phill",
+          "url": "https://www.tiktok.com/@neo__441/video/7718360295722339617",
+          "date": "2026-12-12T10:20:14.000Z",
+          "likes": 112,
+          "comments": 3,
+          "views": 3835,
+          "sector": "Bricolaje",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "ad5339842e4a"
+        },
+        {
+          "title": "Are You Using the Wrong Screw? Why Some Are Fully Threaded and Others Aren’t",
+          "date": "2026-12-10T21:53:46.000Z",
+          "url": "https://www.familyhandyman.com/article/fully-partially-threaded-screws/",
+          "source": "Family Handyman",
+          "sector": "Bricolaje",
+          "channel": "RSS",
+          "id": "623aec0995db"
+        }
+      ],
+      "comparison": {
+        "name": "The Home Depot · Everbilt",
+        "url": "https://www.homedepot.com/p/Everbilt-12-in-Plastic-Bolt-Gauge-801004/204276636",
+        "note": "Home Depot muestra un medidor plástico para pernos a USD 5,30. A USD 12, la plantilla para carpintería debería reducir los errores al distinguir puntas y tipos de rosca. Compararía ambas con las mismas tres muestras.",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "sector": "Hogar",
+      "title": "Bandejas para proyectos en pausa",
+      "customer": "Personas en Estados Unidos que hacen manualidades en mesas de uso compartido.",
+      "problem": "Guardar un proyecto inconcluso obliga a desarmar materiales que después cuesta volver a reunir.",
+      "offer": "Juego de tres bandejas apilables con tapa, divisores móviles y una ficha para recordar el próximo paso de cada proyecto.",
+      "rationale": "TikTok relaciona manualidades con desorden y YouTube y una nota editorial describen superficies y espacios de guardado saturados, lo que sugiere probar almacenamiento por proyecto.",
+      "pricing": "USD 32 por juego de tres bandejas con divisores y fichas.",
+      "pilot": "En siete días, armar una muestra con bandejas existentes y ofrecerla en grupos de manualidades, con continuidad si se reciben cinco reservas pagas entre 25 interesados.",
+      "risk": "Las cajas comunes podrían ofrecer suficiente comodidad a un precio menor.",
+      "en": "Project Pause Trays",
+      "hook": "Clear the table without taking your unfinished craft apart.",
+      "sourcing": "US wholesale stackable shallow craft trays",
+      "id": "4f04c2f95483",
+      "kind": "Producto",
+      "price": 32,
+      "evidence": [
+        {
+          "title": "Pretty sure the Venn Diagram between people with crafting obsessions and clutter problems is a circle so here is a hack that literally changed my life and how I attack clutter. Fellow ADHDers, this on",
+          "url": "https://www.tiktok.com/@nocountcrochet_/video/7717363937183927573",
+          "date": "2026-12-09T17:53:43.000Z",
+          "likes": 18327,
+          "comments": 602,
+          "views": 184510,
+          "sector": "Hogar",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "acc9f0678fa9"
+        },
+        {
+          "title": "Fighting for Breathing Room in a Cluttered Kitchen 🫨🧘‍♀️",
+          "url": "https://www.youtube.com/watch?v=_fPg7jNDdRA",
+          "date": "2026-12-13T10:00:15.000Z",
+          "likes": 3145,
+          "comments": 292,
+          "views": 31416,
+          "sector": "Hogar",
+          "source": "YouTube",
+          "channel": "Monid",
+          "id": "5fbe9db7e6b5"
+        },
+        {
+          "title": "His 6 Tips Transformed My Overstuffed Cabinet, and Now I Have Room to Spare",
+          "date": "2026-12-13T13:30:00.000Z",
+          "url": "https://www.apartmenttherapy.com/organizing-pro-tips-declutter-cabinet-37701362",
+          "source": "Apartment Therapy",
+          "sector": "Hogar",
+          "channel": "RSS",
+          "id": "3a904954446c"
+        }
+      ],
+      "comparison": {
+        "name": "Michaels · Simply Tidy",
+        "url": "https://www.michaels.com/shop/storage/craft-storage?brand=Simply+Tidy",
+        "note": "Michaels muestra cajas para manualidades a USD 9,99 por unidad. Tres suman USD 29,97 al precio minorista consultado. Sirven para preparar una muestra. Para vender el juego a USD 32 hace falta cotizar el conjunto al por mayor, con divisores y envío.",
+        "date": "2026-12-13"
+      }
+    },
+    {
+      "sector": "Deportes",
+      "title": "Salidas grupales por tiempo",
+      "customer": "Clubes estadounidenses de corredores que organizan entrenamientos con ritmos distintos.",
+      "problem": "Una distancia fija puede dejar a los corredores más lentos entrenando mucho más tiempo que el resto.",
+      "offer": "Planificador que convierte una duración común y los ritmos declarados en recorridos de ida y vuelta con horarios de reencuentro.",
+      "rationale": "Una publicación cuestiona aplicar el mismo kilometraje a ritmos distintos y otra guía propone medir el nivel inicial, lo que sugiere organizar salidas por duración.",
+      "pricing": "USD 19 por club durante un mes de planificación.",
+      "pilot": "En siete días, ofrecer un prototipo a 12 clubes por redes y seguir si dos pagan y organizan una salida con al menos tres ritmos.",
+      "risk": "Los coordinadores podrían resolverlo con un cronómetro y una hora de regreso acordada.",
+      "en": "Shared Finish Run Planner",
+      "hook": "Give every pace group a route built around the same finish time.",
+      "sourcing": "US running club route mapping tools",
+      "id": "2eb23f3aec16",
+      "kind": "Software",
+      "price": 19,
+      "evidence": [
+        {
+          "title": "This is a very cool look at training intensities for different speed runners. I can talk more about the upper zone work in this but please do not think that slower runners can do the same amount of mi",
+          "url": "https://www.tiktok.com/@amywoodsfitness/video/7718093817039146271",
+          "date": "2026-12-11T17:06:40.000Z",
+          "likes": 2072,
+          "comments": 76,
+          "views": 27820,
+          "sector": "Deportes",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "1933cf026a5a"
+        },
+        {
+          "title": "Time Trials Provide the Perfect Way to Test Your Baseline Fitness—and Improve on It. Here’s How.",
+          "date": "2026-12-12T13:00:00.000Z",
+          "url": "https://www.runnersworld.com/training/a74679567/time-trial-benefits-improvements/",
+          "source": "Runner’s World",
+          "sector": "Deportes",
+          "channel": "RSS",
+          "id": "5a3987b08974"
+        }
+      ]
+    },
+    {
+      "sector": "Viajes",
+      "title": "Medición de abrigo empacado",
+      "customer": "Tiendas estadounidenses de indumentaria que venden abrigos para viajar.",
+      "problem": "Las fotos de un abrigo puesto dejan dudas sobre cuánto espacio ocupará en el equipaje.",
+      "offer": "Servicio de medición que entrega fotos a escala, dimensiones y volumen de cada abrigo doblado con un procedimiento uniforme.",
+      "rationale": "Una publicación señala el volumen incómodo de una campera y una reseña destaca otra por ocupar poco espacio, lo que sugiere comparar dimensiones reales.",
+      "pricing": "USD 75 por lote inicial de cinco modelos medidos en una tienda.",
+      "pilot": "En siete días, preparar una ficha de muestra y ofrecerla a 15 tiendas por correo, con continuidad si dos contratan un lote.",
+      "risk": "Las diferencias entre talles y formas de doblado pueden volver poco representativa la medición.",
+      "en": "Packed Jacket Measurements",
+      "hook": "Show shoppers how much suitcase space each jacket takes up.",
+      "sourcing": "US apparel product photography measurement equipment",
+      "id": "78920c43f383",
+      "kind": "Servicio",
+      "price": 75,
+      "evidence": [
+        {
+          "title": "awe I fricken love this jacket it’s just so bulky #outfitinspo #rippedjeans #cool #fyp #ugg",
+          "url": "https://www.tiktok.com/@avareeclittersparkles/video/7718524545136725278",
+          "date": "2026-12-12T20:57:35.000Z",
+          "likes": 3531,
+          "comments": 52,
+          "views": 11336,
+          "sector": "Viajes",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "da3c0c6fe772"
+        },
+        {
+          "title": "The Lightweight, Packable Puffer Jacket of My Dreams",
+          "date": "2026-12-12T14:00:00.000Z",
+          "url": "https://www.cntraveler.com/story/the-lightweight-packable-puffer-jacket-of-my-dreams",
+          "source": "Condé Nast Traveler",
+          "sector": "Viajes",
+          "channel": "RSS",
+          "id": "8eff0c433f03"
+        }
+      ]
+    },
+    {
+      "sector": "Tecnología",
+      "title": "Conteo visual de bebidas",
+      "customer": "Administradores estadounidenses de oficinas pequeñas con heladeras de bebidas compartidas.",
+      "problem": "Un registro automático impreciso dificulta saber qué bebidas reponer antes de hacer un pedido.",
+      "offer": "Aplicación que compara fotos de estantes con una grilla de posiciones y permite confirmar faltantes antes de generar la lista de reposición.",
+      "rationale": "Una reseña cuestiona la precisión del seguimiento inteligente de una heladera de bebidas, lo que permite explorar una alternativa con confirmación manual.",
+      "pricing": "USD 15 por heladera durante el primer mes.",
+      "pilot": "En siete días, probar una grilla interactiva con diez oficinas captadas por correo y seguir si dos pagan y completan tres conteos cada una.",
+      "risk": "Sacar fotos y corregir posiciones podría llevar más tiempo que contar directamente.",
+      "en": "Beverage Shelf Counter",
+      "hook": "Turn a fridge photo into a restock list you can double-check.",
+      "sourcing": "US image annotation grid software tools",
+      "id": "dff020e1a37a",
+      "kind": "Software",
+      "price": 15,
+      "evidence": [
+        {
+          "title": "Rocco Essential Fridge Review: Is the New Model Worth It?",
+          "date": "2026-12-13T12:04:00.000Z",
+          "url": "https://www.wired.com/review/rocco-essential-fridge/",
+          "source": "WIRED Gear",
+          "sector": "Tecnología",
+          "channel": "RSS",
+          "id": "9571e435e50d"
+        }
+      ]
+    },
+    {
+      "sector": "Jardinería",
+      "title": "Calendario de segunda floración",
+      "customer": "Viveros estadounidenses que venden plantas de interior de floración estacional.",
+      "problem": "Después de la primera floración, los compradores pueden confundir especies que requieren cuidados y tiempos diferentes.",
+      "offer": "Etiquetas impresas por especie con calendario de cuidados posteriores a la floración y casilleros para registrar cambios visibles.",
+      "rationale": "Tres guías del mismo medio distinguen cuidados de amarilis, cactus festivos y orquídeas, lo que sugiere probar instrucciones específicas junto a cada maceta.",
+      "pricing": "USD 35 por lote de 50 etiquetas personalizadas para el vivero.",
+      "pilot": "En siete días, diseñar tres modelos y ofrecer muestras a 12 viveros por correo, con continuidad si dos compran un lote.",
+      "risk": "Los viveros podrían recibir instrucciones equivalentes incluidas con las plantas.",
+      "en": "Rebloom Care Tags",
+      "hook": "Give customers a care calendar for what happens after the flowers fade.",
+      "sourcing": "US waterproof nursery plant tag printing",
+      "id": "72a10eb16346",
+      "kind": "Producto",
+      "price": 35,
+      "evidence": [
+        {
+          "title": "Amaryllis Care: How to Get Blooms Year After Year",
+          "date": "2026-12-13T02:35:00.000Z",
+          "url": "https://gardenbetty.com/amaryllis/",
+          "source": "Garden Betty",
+          "sector": "Jardinería",
+          "channel": "RSS",
+          "id": "cf3d0a4e42de"
+        },
+        {
+          "title": "Christmas Cactus Care: How to Keep Yours Alive for 100 Years",
+          "date": "2026-12-10T20:30:00.000Z",
+          "url": "https://gardenbetty.com/christmas-cactus/",
+          "source": "Garden Betty",
+          "sector": "Jardinería",
+          "channel": "RSS",
+          "id": "8d5a18cba9fa"
+        },
+        {
+          "title": "How to Care for Dendrobium Nobile Orchids (and Get Them to Rebloom)",
+          "date": "2026-12-10T09:08:44.000Z",
+          "url": "https://gardenbetty.com/dendrobium-nobile-orchid/",
+          "source": "Garden Betty",
+          "sector": "Jardinería",
+          "channel": "RSS",
+          "id": "6f7232c0c585"
+        }
+      ]
+    },
+    {
+      "sector": "Comercio electrónico",
+      "title": "Control de resúmenes de promociones",
+      "customer": "Tiendas estadounidenses que envían promociones por correo electrónico.",
+      "problem": "Un resumen automático puede dejar afuera restricciones, fechas o condiciones esenciales de una promoción.",
+      "offer": "Servicio que compara el correo original con resúmenes automáticos, marca omisiones y entrega una versión revisada para volver a probar.",
+      "rationale": "Una publicación sectorial advierte que los asistentes pueden interpretar correos sin mostrarlos al comprador, lo que plantea una posible necesidad de revisión.",
+      "pricing": "USD 59 por revisión de tres correos promocionales.",
+      "pilot": "En siete días, presentar una comparación de muestra a 20 tiendas por correo y seguir si dos pagan y se detecta una omisión relevante en cada lote.",
+      "risk": "Los resúmenes de prueba pueden diferir de los que recibe cada comprador.",
+      "en": "Promotion Summary Audit",
+      "hook": "Check whether your offer terms survive an AI-generated email summary.",
+      "sourcing": "US email testing AI summarization tools",
+      "id": "b57ebf38bbd4",
+      "kind": "Servicio",
+      "price": 59,
+      "evidence": [
+        {
+          "title": "Email Marketing Faces an AI Gatekeeper",
+          "date": "2026-12-10T13:31:45.000Z",
+          "url": "https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper",
+          "source": "Practical Ecommerce",
+          "sector": "Comercio electrónico",
+          "channel": "RSS",
+          "id": "2c7d6135cc2d"
+        }
+      ]
+    },
+    {
+      "sector": "Cocina",
+      "title": "Recetas para aprovechar frascos abiertos",
+      "customer": "Hogares estadounidenses que cocinan entre semana y quieren aprovechar ingredientes disponibles.",
+      "problem": "Después de usar parte de una salsa o conserva, cuesta decidir cómo incorporar el resto en otra cena.",
+      "offer": "Aplicación que recibe el ingrediente abierto, la cantidad restante y los comensales para proponer dos cenas con una lista breve de compras.",
+      "rationale": "Dos medios presentan cenas rápidas con salsa en frasco y porotos en lata, lo que sugiere explorar la planificación según cantidades sobrantes.",
+      "pricing": "USD 6 por acceso a un planificador de siete días.",
+      "pilot": "En siete días, ofrecer un prototipo con diez ingredientes en grupos de cocina y seguir si cuatro de 30 visitantes pagan y dos generan un segundo menú.",
+      "risk": "Las recetas gratuitas podrían resolver la necesidad sin justificar el pago.",
+      "en": "Open Jar Dinner Planner",
+      "hook": "Tell us what is left in the jar and get two dinner ideas.",
+      "sourcing": "US recipe database ingredient matching tools",
+      "id": "7e91952eff4e",
+      "kind": "Software",
+      "price": 6,
+      "evidence": [
+        {
+          "title": "5 Easy Ways Our Editors Turn a Jar of Marinara Into Dinner",
+          "date": "2026-12-13T11:00:00.000Z",
+          "url": "https://www.bonappetit.com/story/easy-dinners-our-editors-make-with-marinara",
+          "source": "Bon Appétit",
+          "sector": "Cocina",
+          "channel": "RSS",
+          "id": "1deaa921f5ff"
+        },
+        {
+          "title": "Italian Braised Chicken and White Beans",
+          "date": "2026-12-13T12:00:00.000Z",
+          "url": "https://www.thekitchn.com/italian-braised-chicken-and-white-beans-recipe-23853629",
+          "source": "The Kitchn",
+          "sector": "Cocina",
+          "channel": "RSS",
+          "id": "d73de1641ce4"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Whole Dog Journal",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 11
+    },
+    {
+      "name": "Apartment Therapy",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Motherly",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "The Kitchn",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Condé Nast Traveler",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Runner’s World",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "WIRED Gear",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Small Business Trends",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "Garden Betty",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 5
+    },
+    {
+      "name": "Bicycling",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Make:",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "Allure",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Practical Ecommerce",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Family Handyman",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "name": "Eater",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "The Verge",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "Petfood Industry",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "Retail Dive",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 10
+    },
+    {
+      "name": "Bon Appétit",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 12
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "cluttered cabinets",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "cluttered cabinets",
+      "count": 0,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "cluttered cabinets",
+      "count": 2,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "dry chicken",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "dry chicken",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "dry chicken",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "dying cactus",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "dying cactus",
+      "count": 0,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "dying cactus",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "wrong screws",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "wrong screws",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "wrong screws",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "low handlebars",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "low handlebars",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "low handlebars",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "bulky jacket",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "bulky jacket",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "bulky jacket",
+      "count": 5,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "bot traffic",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "bot traffic",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "bot traffic",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "marathon exhaustion",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "marathon exhaustion",
+      "count": 0,
+      "state": "error",
+      "reason": "Se agotó el tiempo de consulta a Monid."
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "marathon exhaustion",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "overstimulated mom",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "overstimulated mom",
+      "count": 2,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "overstimulated mom",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "returning camera",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "returning camera",
+      "count": 0,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "returning camera",
+      "count": 2,
+      "state": "ok"
+    },
+    {
+      "channel": "Web",
+      "name": "Reddit",
+      "state": "ok",
+      "count": 10
+    },
+    {
+      "channel": "Web",
+      "name": "BeautyRetail",
+      "state": "ok",
+      "count": 1
+    },
+    {
+      "channel": "Web",
+      "name": "TikTok",
+      "state": "ok",
+      "count": 1
+    }
+  ],
+  "signals": 334,
+  "candidates": 180
+}
