@@ -10,7 +10,7 @@ import { saveShopProof } from './shop-proof.ts'
 
 type Send = (response: ServerResponse, value: unknown, status?: number) => void
 type Product = { title: string; description: string; price: number; sku: string }
-type Trial = { store: string; shopId: string; expiresAt: number; root: string }
+type Trial = { store: string; shopId: string; expiresAt: number; root: string; allowBasic?: true }
 type Account = { store: string; secret: string } | Trial
 type LoadImages = (id: string) => Promise<Image[]>
 type Stock = { ideaId: string; units: number }
@@ -40,6 +40,27 @@ type Check = {
   }
   currentAppInstallation: { accessScopes: { handle: string }[] }
   productVariants: { nodes: (Variant & { product: RemoteProduct })[]; pageInfo: { hasNextPage: boolean } }
+}
+export type ShopifyLive = {
+  shop: {
+    name: string
+    myshopifyDomain: string
+    currencyCode: string
+    plan: { publicDisplayName: string }
+  }
+  productVariants: {
+    nodes: (Variant & {
+      inventoryQuantity: number | null
+      inventoryPolicy: string
+      product: RemoteProduct & {
+        description: string
+        handle: string
+        publishedAt: string | null
+        onlineStoreUrl: string | null
+        media: { nodes: { status: string }[] }
+      }
+    })[]
+  }
 }
 type Create = {
   productSet: { product: (RemoteProduct & { variants: { nodes: Variant[] } }) | null; userErrors: unknown[] }
@@ -71,6 +92,16 @@ const checkQuery = `query CheckDraftTarget($filter: String!) {
   productVariants(first: 2, query: $filter) {
     nodes { sku price product { id title status } }
     pageInfo { hasNextPage }
+  }
+}`
+const liveQuery = `query ReadOndaProduct($filter: String!) {
+  shop { id name myshopifyDomain currencyCode plan { partnerDevelopment publicDisplayName } }
+  productVariants(first: 2, query: $filter) {
+    nodes { sku price inventoryQuantity inventoryPolicy
+      product { id title description status handle publishedAt onlineStoreUrl
+        media(first: 10) { nodes { status } }
+      }
+    }
   }
 }`
 const locationsQuery = `query OndaTestLocations {
@@ -156,7 +187,7 @@ async function trialAccount(root: string): Promise<Trial | undefined> {
     const data: unknown = JSON.parse(await readFile(filename, 'utf8'))
     if (
       !isRecord(data) ||
-      Object.keys(data).length !== 3 ||
+      Object.keys(data).length !== (data.allowBasic === true ? 4 : 3) ||
       typeof data.store !== 'string' ||
       !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.myshopify\.com$/.test(data.store) ||
       typeof data.shopId !== 'string' ||
@@ -167,7 +198,13 @@ async function trialAccount(root: string): Promise<Trial | undefined> {
     )
       return
     await access(executable(root), 1)
-    return { store: data.store, shopId: data.shopId, expiresAt: data.expiresAt, root }
+    return {
+      store: data.store,
+      shopId: data.shopId,
+      expiresAt: data.expiresAt,
+      root,
+      ...(data.allowBasic === true ? { allowBasic: true as const } : {}),
+    }
   } catch {
     return
   }
@@ -181,7 +218,7 @@ async function requireTrial(auth: Trial) {
 const runCli = promisify(execFile)
 async function viaCLI<T>(auth: Trial, query: string, variables: object): Promise<T> {
   const write = query === stageMutation || query === mutation
-  if (!write && ![checkQuery, locationsQuery, verifyQuery].includes(query)) throw expired()
+  if (!write && ![checkQuery, locationsQuery, verifyQuery, liveQuery].includes(query)) throw expired()
   await requireTrial(auth)
   const dir = await mkdtemp(join(auth.root, 'shopify-request-'))
   try {
@@ -247,7 +284,7 @@ function productInput(data: Record<string, unknown>): Product {
     throw new DraftError(400, 'Revisá título, descripción, SKU y precio en USD con hasta dos decimales.')
   return { title: title.trim(), description: description.replace(/\r\n/g, '\n').trim(), price, sku }
 }
-function stockInput(data: unknown, sku: string): Stock {
+function stockInput(data: unknown, sku: string, zeroStock: boolean): Stock {
   if (
     !isRecord(data) ||
     Object.keys(data).length !== 2 ||
@@ -256,8 +293,7 @@ function stockInput(data: unknown, sku: string): Stock {
     sku !== 'ONDA-' + data.ideaId.toUpperCase() ||
     typeof data.units !== 'number' ||
     !Number.isSafeInteger(data.units) ||
-    data.units < 1 ||
-    data.units > 1000000
+    (zeroStock ? data.units !== 0 : data.units < 1 || data.units > 1000000)
   )
     throw new DraftError(400, 'Revisá la idea, el SKU y el stock inicial de prueba.')
   return { ideaId: data.ideaId, units: data.units }
@@ -309,7 +345,7 @@ function draftInput(product: Product, inventory?: Inventory, sources?: string[])
       {
         sku: product.sku,
         price: product.price.toFixed(2),
-        published: false,
+        // Shopify rejects unpublishing the single default variant. Product visibility is DRAFT.
         ...(inventory
           ? {
               inventoryItem: { tracked: true },
@@ -412,6 +448,61 @@ async function devLocation(auth: Account, data: Check): Promise<Location> {
 function fingerprint(product: Product, inventory?: Inventory) {
   return digest(inventory ? { product, inventory } : product)
 }
+async function requirePinnedStore(auth: Trial, shop: Check['shop']) {
+  await requireTrial(auth)
+  const plan = shop?.plan?.publicDisplayName
+  if (
+    shop?.id !== auth.shopId ||
+    shop.myshopifyDomain?.toLowerCase() !== auth.store ||
+    shop.plan?.partnerDevelopment !== false ||
+    (plan !== 'Trial' && !(auth.allowBasic && plan === 'Basic')) ||
+    shop.currencyCode !== 'USD'
+  )
+    throw new DraftError(409, 'Shopify no confirmó la tienda, el plan y la moneda autorizados.')
+}
+
+export async function shopifyLive(sku: string, root = resolve('.onda')): Promise<ShopifyLive> {
+  if (!/^ONDA-[0-9A-F]{12}$/.test(sku)) throw new DraftError(400, 'SKU inválido.')
+  const auth = await trialAccount(root)
+  if (!auth) throw new DraftError(409, 'Falta vincular la tienda de Shopify o la autorización venció.')
+  const { shop, productVariants } = await viaCLI<ShopifyLive & { shop: Check['shop'] }>(auth, liveQuery, {
+    filter: 'sku:"' + sku + '"',
+  }).catch(() => {
+    throw new DraftError(502, 'No se pudo consultar el producto en Shopify.')
+  })
+  await requirePinnedStore(auth, shop)
+  if (
+    !Array.isArray(productVariants?.nodes) ||
+    productVariants.nodes.length > 2 ||
+    productVariants.nodes.some((v) => v?.sku !== sku || !productId.test(v.product?.id))
+  )
+    throw new DraftError(409, 'Shopify no devolvió la ficha solicitada.')
+  const { name, myshopifyDomain, currencyCode, plan } = shop
+  return {
+    shop: { name, myshopifyDomain, currencyCode, plan: { publicDisplayName: plan.publicDisplayName } },
+    productVariants: {
+      nodes: productVariants.nodes.map(({ sku, price, inventoryQuantity, inventoryPolicy, product }) => {
+        const { id, title, description, status, handle, publishedAt, onlineStoreUrl, media } = product
+        return {
+          sku,
+          price,
+          inventoryQuantity,
+          inventoryPolicy,
+          product: {
+            id,
+            title,
+            description,
+            status,
+            handle,
+            publishedAt,
+            onlineStoreUrl,
+            media: { nodes: media.nodes.map(({ status }) => ({ status })) },
+          },
+        }
+      }),
+    },
+  }
+}
 async function inspect(
   auth: Account,
   product: Product,
@@ -429,16 +520,9 @@ async function inspect(
   if (!data.shop?.id || data.shop.myshopifyDomain?.toLowerCase() !== auth.store)
     throw new DraftError(409, 'La tienda informada por Shopify no coincide con la configurada.')
   if ('root' in auth) {
-    await requireTrial(auth)
-    if (
-      data.shop.id !== auth.shopId ||
-      data.shop.plan?.publicDisplayName !== 'Trial' ||
-      data.shop.plan.partnerDevelopment !== false
-    )
-      throw new DraftError(
-        409,
-        'Shopify no confirmó la tienda de prueba autorizada o el plan Trial ya terminó.',
-      )
+    await requirePinnedStore(auth, data.shop)
+    if (auth.allowBasic && (stock?.units !== 0 || !images?.length))
+      throw new DraftError(400, 'La tienda vinculada exige imágenes y stock inicial en cero.')
   }
   if (data.shop.currencyCode !== 'USD') throw new DraftError(409, 'La tienda debe usar USD como moneda base.')
   if (!data.currentAppInstallation?.accessScopes?.some((scope) => scope.handle === 'write_products'))
@@ -658,6 +742,7 @@ export function shopifyDraftRoutes(
           configured: !!auth,
           store: auth?.store ?? '',
           ...(auth && 'root' in auth ? { trial: true } : {}),
+          ...(auth && 'root' in auth && auth.allowBasic ? { zeroStock: true } : {}),
         })
       const preview = /^\/api\/shopify-draft\/image\/([a-f0-9]{12})\/(\d)\/([a-f0-9]{64})$/.exec(path)
       if (req.method === 'GET' && preview) {
@@ -696,7 +781,8 @@ export function shopifyDraftRoutes(
       if (path === base + '/review') {
         const { inventory: raw, ...fields } = input
         const product = productInput(fields)
-        const stock = raw === undefined ? undefined : stockInput(raw, product.sku)
+        const zeroStock = 'root' in auth && auth.allowBasic === true
+        const stock = raw === undefined && !zeroStock ? undefined : stockInput(raw, product.sku, zeroStock)
         const assets = stock ? await resolveImages(stock.ideaId, load) : undefined
         const file = join(dir, digest([auth.store, product.sku.toLowerCase()]) + '.json')
         const { shopId, inventory } = await inspect(auth, product, file, stock, assets?.images)

@@ -40,7 +40,7 @@ import { hosted } from './hosted.ts'
 import { prepareBusiness, showDate, type Project } from './engine.ts'
 import type { Opportunity, ResearchRun, ResearchState, SourceReport, Signal } from './research.ts'
 import { reportMarkdown } from './report.ts'
-import { Picture, Sector, External, Modal, BookmarkButton, download } from './ui.tsx'
+import { Picture, External, Modal, BookmarkButton, download } from './ui.tsx'
 import { Workspace } from './workspace.tsx'
 import './usa.css'
 
@@ -87,9 +87,7 @@ function useResearch() {
       if (version === latest.current) setState(data)
     } catch {
       if (version === latest.current)
-        setError(
-          hosted ? 'No se pudo cargar el informe de la demo.' : 'No se pudo consultar el servidor local.',
-        )
+        setError(hosted ? 'No se pudo cargar el informe.' : 'No se pudo consultar el servidor local.')
     } finally {
       if (version === latest.current) setBusy(false)
     }
@@ -242,8 +240,13 @@ function Detail({
         )}
         {suppliers}
         <div className="idea-actions">
-          <a className="primary store-link" href={'/?pilot=' + encodeURIComponent(o.id)}>
-            Probar esta idea <ArrowRight size={17} />
+          {o.kind === 'Producto' && (
+            <a className="primary store-link" href={'/?sell=' + o.id}>
+              <Store size={17} /> Ver en Shopify <ArrowRight size={17} />
+            </a>
+          )}
+          <a className="button store-link" href={'/?pilot=' + encodeURIComponent(o.id)}>
+            Simular lanzamiento <ArrowRight size={17} />
           </a>
           <button className="button" onClick={campaign}>
             Preparar campaña
@@ -329,7 +332,7 @@ function Integrations({ state, details }: { state?: ResearchState; details: () =
           <h1>Integraciones</h1>
           <p>
             {hosted
-              ? 'Demo con un informe guardado. Tus pruebas quedan en este navegador.'
+              ? 'El informe tiene fecha de corte. Shopify usa el agente privado de tu equipo.'
               : 'Configuración local y cobertura del informe seleccionado.'}
           </p>
         </div>
@@ -424,8 +427,10 @@ function Integrations({ state, details }: { state?: ResearchState; details: () =
           <h2>Shopify</h2>
           <p>
             {hosted
-              ? 'Creá una tienda de prueba en tu navegador y descargá el producto en CSV para Shopify. La importación de ventas y stock requiere una tienda conectada al servidor.'
-              : (state?.shopify ? 'Credenciales configuradas.' : 'Sin configurar.') +
+              ? 'Abrí una idea y elegí Ver en Shopify. El agente privado consulta la tienda en vivo y te pide aprobación para cada borrador.'
+              : (state?.shopify
+                  ? 'Importación de ventas configurada.'
+                  : 'Shopify está disponible desde las fichas de producto.') +
                 ' En los proyectos de producto podés consultar ventas e inventario por SKU.'}
           </p>
         </div>
@@ -534,7 +539,7 @@ function App() {
       openCampaign(campaignIdea.id)
       return
     }
-    history.replaceState(null, '', next === 'Integraciones' ? '/?shift=panel' : '/')
+    history.replaceState(null, '', next === 'Integraciones' ? '/?shift=panel' : '/?catalog=1')
     setPage(next)
     setModal('')
     setProjectId(id)
@@ -572,7 +577,7 @@ function App() {
     <>
       <header>
         <div className="wrap bar">
-          <button className="brand" onClick={() => switchView('Radar')}>
+          <button className="brand" onClick={() => window.location.assign('/')}>
             <img src="/onda.svg" alt="" />
             Onda
           </button>
@@ -594,7 +599,7 @@ function App() {
           <div className="account">
             <span className="city us-market">
               <MapPin size={16} />
-              {hosted ? 'Demo · EE. UU. · USD' : 'Estados Unidos · USD'}
+              Estados Unidos · USD
             </span>
             {!hosted && <span className="avatar">M</span>}
           </div>
@@ -636,13 +641,18 @@ function App() {
           <>
             {page === 'Radar' && (
               <div className="usa">
+                <a href="/">← Ver oportunidades con evidencia de precio</a>
+                <p>Ideas exploratorias de redes sociales. Los precios de este laboratorio son hipótesis.</p>
                 <div className="page-head">
                   <div>
-                    <h1>Radar de oportunidades</h1>
+                    <h1>Laboratorio de productos</h1>
                     <p>
                       {run ? (
                         <>
-                          <b>10 ideas en 10 rubros</b> · {run.signals} señales · {hosted && 'Informe del '}
+                          <b>
+                            {run.ideas.length} ideas en {new Set(run.ideas.map((o) => o.sector)).size} rubros
+                          </b>{' '}
+                          · {run.signals} señales · {hosted && 'Informe del '}
                           {historyDate(run.createdAt)}
                         </>
                       ) : (
@@ -675,7 +685,7 @@ function App() {
                       onClick={() => window.location.assign('/?demo=completa')}
                     >
                       <Clapperboard size={16} />
-                      Ver demo
+                      Simulador
                     </button>
                   </div>
                 </div>
@@ -782,7 +792,9 @@ function App() {
                                     {String(rows.indexOf(o) + 1).padStart(2, '0')}
                                   </span>
                                   <span className="product">
-                                    <Sector sector={o.sector} />
+                                    <span className="sector-art product-photo">
+                                      <Photo o={o} />
+                                    </span>
                                     <span>
                                       <strong>{o.title}</strong>
                                       <small>

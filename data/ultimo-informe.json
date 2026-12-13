@@ -1,40 +1,61 @@
 {
-  "id": "1797173271371",
-  "createdAt": "2026-12-13T14:47:51.371Z",
+  "id": "1797195759837",
+  "createdAt": "2026-12-13T21:02:39.837Z",
   "ideas": [
     {
-      "sector": "Pequeños negocios",
-      "title": "Registro de ventas por turno",
-      "customer": "Comercios estadounidenses con personal temporario que trabaja por comisión.",
-      "problem": "Consolidar ventas y asignarlas a cada turno en planillas complica el cierre de temporada.",
-      "offer": "Aplicación que importa ventas, las asigna a turnos y señala operaciones sin responsable antes del cierre administrativo.",
-      "rationale": "Un negocio de California busca reemplazar planillas para gestionar hasta 60 temporarios, lo que sugiere una oportunidad en la conciliación operativa.",
-      "pricing": "USD 49 por establecimiento durante el primer mes de prueba.",
-      "pilot": "En siete días, ofrecer una demostración a 15 comercios por correo y seguir si dos pagan por procesar una semana de ventas.",
-      "risk": "El sistema de ventas existente podría resolver la asignación con una configuración sencilla.",
-      "en": "Shift Sales Reconciliation",
-      "hook": "See which sales still need a shift assignment before closing the week.",
-      "sourcing": "US retail sales CSV integration tools",
-      "id": "85199446ca18",
-      "kind": "Software",
-      "price": 49,
+      "sector": "Indumentaria",
+      "title": "Remera amplia con estampa de montaña",
+      "customer": "Quienes arman looks para recitales y salidas de fin de semana con una remera amplia y jeans.",
+      "problem": "En una foto plana cuesta saber dónde cae la manga y cuánto se ve del dibujo cuando la remera está puesta.",
+      "offer": "Remera de algodón gris carbón con calce holgado. Al darse vuelta aparece un sol terracota sobre una montaña, estampado en la espalda.",
+      "rationale": "En TikTok se muestran remeras gráficas con las mangas dobladas y combinadas con jeans para recitales. Un tutorial de YouTube enseña a modificar el calce. Falta probar si la estampa de montaña convence.",
+      "pricing": "Por remera estampada bajo demanda. Confirmar el costo de impresión en la espalda para el color elegido y reservar margen para cambios de talle.",
+      "pilot": "Filmar un giro frente al espejo y una segunda toma con las mangas dobladas. Enviar desde TikTok a una ficha con medidas y precio. Seguir si al menos 5 de cada 100 visitas de EE. UU. agregan la remera al carrito.",
+      "risk": "El calce relajado del modelo base puede diferir del corte cuadrado de la foto. Medir una muestra antes de ofrecer talles.",
+      "hook": "Wait until I turn around. The whole sunset is on the back.",
+      "sourcing": "US heavyweight relaxed graphic tee back print on demand",
+      "en": "Sunset Graphic Tee",
+      "id": "eab96a7e5c74",
+      "kind": "Producto",
+      "price": 38,
       "evidence": [
         {
-          "source": "Reddit",
-          "sector": "Pequeños negocios",
-          "title": "Un negocio de California quiere reemplazar planillas para liquidar sueldos y comisiones de hasta 60 trabajadores temporarios.",
-          "url": "https://www.reddit.com/r/smallbusiness/comments/1xy9pfi/looking_for_payroll_service_recommendations_for/",
-          "date": "2026-11-17T00:00:00.000Z",
-          "channel": "Web",
-          "id": "5fecc0dd0e78"
+          "title": "A little streetwear with a girly twist. 😍 I styled this oversized graphic shirt with the sleeves tucked in for a more feminine look. #graphictees #streetwear #StreetFashion #OOTD #outfitinspo",
+          "url": "https://www.tiktok.com/@milohnoelle/video/7718432076017503518",
+          "date": "2026-12-12T14:58:58.000Z",
+          "likes": 478,
+          "comments": 3,
+          "views": 18854,
+          "sector": "Indumentaria",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "37af7426d9a5"
+        },
+        {
+          "title": "For all my MW fans! 🤠🎶 This oversized graphic tee from PacSun is perfect for concerts, country music lovers, and casual everyday outfits. Pair it with your favorite jeans, leggings, or boots for tha",
+          "url": "https://www.tiktok.com/@designerkimmy/video/7717433952486673677",
+          "date": "2026-12-09T22:25:25.000Z",
+          "likes": 1064,
+          "comments": 13,
+          "views": 166392,
+          "sector": "Indumentaria",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "6665a5adc841"
+        },
+        {
+          "title": "BASIC TO BADDIE: EASY WAYS TO ALTER GRAPHIC TEES",
+          "url": "https://www.youtube.com/watch?v=dQ5jUaUXs1I",
+          "date": "2026-12-08T15:02:30.000Z",
+          "likes": 0,
+          "comments": 19,
+          "views": 7192,
+          "sector": "Indumentaria",
+          "source": "YouTube",
+          "channel": "Monid",
+          "id": "061b5bd1c58e"
         }
-      ],
-      "comparison": {
-        "name": "Homebase · Planes",
-        "url": "https://www.joinhomebase.com/pricing",
-        "note": "Homebase ofrece turnos e integración con el punto de venta. Su plan Essentials figura a USD 30 mensuales por local. Para defender USD 49, medí cuántas ventas sin responsable logra resolver el piloto y cuánto tiempo ahorra al cierre.",
-        "date": "2026-12-13"
-      }
+      ]
     },
     {
       "sector": "Crianza",
@@ -94,628 +115,492 @@
       }
     },
     {
-      "sector": "Bricolaje",
-      "title": "Plantilla para identificar tornillos",
-      "customer": "Aficionados estadounidenses a la carpintería que compran tornillos sueltos.",
-      "problem": "Dos tornillos de igual longitud nominal pueden parecer distintos y las cabezas similares dificultan elegir la punta correcta.",
-      "offer": "Plantilla de bolsillo con referencias de medición por cabeza, perfiles de puntas y ejemplos de rosca completa y parcial para carpintería.",
-      "rationale": "Dos publicaciones muestran confusiones de medición e identificación y una guía explica diferencias de rosca, lo que respalda probar una referencia física conjunta.",
-      "pricing": "USD 12 por plantilla individual resistente al uso en taller.",
-      "pilot": "En siete días, ofrecer prototipos en dos talleres comunitarios y seguir si cinco de 20 participantes compran después de identificar tres muestras.",
-      "risk": "Una regla y las referencias gratuitas del comercio podrían resultar suficientes.",
-      "en": "Screw Identification Card",
-      "hook": "Check where to measure a screw and which driver fits its head.",
-      "sourcing": "US precision printed plastic ruler manufacturers",
-      "id": "18d335342e8e",
+      "sector": "Moda",
+      "title": "Gorra con croissant bordado",
+      "customer": "Personas que buscan un regalo chico para alguien que siempre propone salir a desayunar.",
+      "problem": "Un regalo con iniciales requiere personalizar cada pedido. Un dibujo compartido puede recordar el mismo ritual sin pedir datos al cliente.",
+      "offer": "Gorra verde pino de perfil bajo con ajuste trasero y un pequeño croissant bordado en hilo crema sobre la visera.",
+      "rationale": "Hay publicaciones de gorras con motivos de comida y un testimonio sobre una gorra de regalo. La oferta de bordado en YouTube es promocional. Queda por medir el interés por un croissant sin iniciales.",
+      "pricing": "Por gorra con un bordado delantero. Cotizar la digitalización del dibujo y confirmar el color disponible antes de calcular el margen.",
+      "pilot": "En un Reel, pasar de un croissant en la bolsa al mismo dibujo en la gorra. Probar un segundo video con el bordado en primer plano. Avanzar si hay 4 inicios de checkout por cada 100 visitas de EE. UU. con el precio visible.",
+      "risk": "Un bordado muy chico puede perder los pliegues del croissant. Las gorras comparadas también difieren en el desgaste de la visera.",
+      "hook": "I brought a little piece of the bakery home on my hat.",
+      "sourcing": "US cotton dad hat custom embroidery on demand",
+      "en": "Croissant Dad Hat",
+      "id": "20f7837e5d2d",
       "kind": "Producto",
-      "price": 12,
+      "price": 38,
       "evidence": [
         {
-          "title": "Have you been measuring your screws wrong? These fixings are both 60mm set screws, so why is one clearly longer than the other? Believe it or not, not all bolts, screws and fasteners are measured in t",
-          "url": "https://www.tiktok.com/@fixandfast/video/7717761395898731779",
-          "date": "2026-12-10T19:35:59.000Z",
-          "likes": 97,
-          "comments": 10,
-          "views": 4886,
-          "sector": "Bricolaje",
+          "title": "Snack energy, but make it a hat 🍟🐺🍊🥞 Embroidered dad hats with animals who have strong opinions about food. Which one are you? Shop: Stitch And Critter on Etsy (link in bio) #dadhat #embroideredha",
+          "url": "https://www.tiktok.com/@stitchandcritter/video/7718457393817947414",
+          "date": "2026-12-12T16:36:51.000Z",
+          "likes": 10,
+          "comments": 1,
+          "views": 92,
+          "sector": "Moda",
           "source": "TikTok",
           "channel": "Monid",
-          "id": "e726bb0239c0"
+          "id": "35f58894ef51"
         },
         {
-          "title": "Each screw head fixes the way the last one fails. Slotted, Phillips, Pozidriv, hex, Torx: one problem, five answers. Spot a Pozidriv by the four small tick marks between the arms of the cross. A Phill",
-          "url": "https://www.tiktok.com/@neo__441/video/7718360295722339617",
-          "date": "2026-12-12T10:20:14.000Z",
-          "likes": 112,
-          "comments": 3,
-          "views": 3835,
-          "sector": "Bricolaje",
+          "title": "My husband LOVED this dad hat for our announcement! If your man loves camo & being a dad he NEEDS!! 💚💛",
+          "url": "https://www.tiktok.com/@kelsey_sharp/video/7717092205596249375",
+          "date": "2026-12-09T00:19:15.000Z",
+          "likes": 32,
+          "comments": 0,
+          "views": 620,
+          "sector": "Moda",
           "source": "TikTok",
           "channel": "Monid",
-          "id": "ad5339842e4a"
+          "id": "63a01891d45f"
         },
         {
-          "title": "Are You Using the Wrong Screw? Why Some Are Fully Threaded and Others Aren’t",
-          "date": "2026-12-10T21:53:46.000Z",
-          "url": "https://www.familyhandyman.com/article/fully-partially-threaded-screws/",
-          "source": "Family Handyman",
-          "sector": "Bricolaje",
-          "channel": "RSS",
-          "id": "623aec0995db"
-        }
-      ],
-      "comparison": {
-        "name": "The Home Depot · Everbilt",
-        "url": "https://www.homedepot.com/p/Everbilt-12-in-Plastic-Bolt-Gauge-801004/204276636",
-        "note": "Home Depot muestra un medidor plástico para pernos a USD 5,30. A USD 12, la plantilla para carpintería debería reducir los errores al distinguir puntas y tipos de rosca. Compararía ambas con las mismas tres muestras.",
-        "date": "2026-12-13"
-      }
-    },
-    {
-      "sector": "Hogar",
-      "title": "Bandejas para proyectos en pausa",
-      "customer": "Personas en Estados Unidos que hacen manualidades en mesas de uso compartido.",
-      "problem": "Guardar un proyecto inconcluso obliga a desarmar materiales que después cuesta volver a reunir.",
-      "offer": "Juego de tres bandejas apilables con tapa, divisores móviles y una ficha para recordar el próximo paso de cada proyecto.",
-      "rationale": "TikTok relaciona manualidades con desorden y YouTube y una nota editorial describen superficies y espacios de guardado saturados, lo que sugiere probar almacenamiento por proyecto.",
-      "pricing": "USD 32 por juego de tres bandejas con divisores y fichas.",
-      "pilot": "En siete días, armar una muestra con bandejas existentes y ofrecerla en grupos de manualidades, con continuidad si se reciben cinco reservas pagas entre 25 interesados.",
-      "risk": "Las cajas comunes podrían ofrecer suficiente comodidad a un precio menor.",
-      "en": "Project Pause Trays",
-      "hook": "Clear the table without taking your unfinished craft apart.",
-      "sourcing": "US wholesale stackable shallow craft trays",
-      "id": "4f04c2f95483",
-      "kind": "Producto",
-      "price": 32,
-      "evidence": [
-        {
-          "title": "Pretty sure the Venn Diagram between people with crafting obsessions and clutter problems is a circle so here is a hack that literally changed my life and how I attack clutter. Fellow ADHDers, this on",
-          "url": "https://www.tiktok.com/@nocountcrochet_/video/7717363937183927573",
-          "date": "2026-12-09T17:53:43.000Z",
-          "likes": 18327,
-          "comments": 602,
-          "views": 184510,
-          "sector": "Hogar",
-          "source": "TikTok",
-          "channel": "Monid",
-          "id": "acc9f0678fa9"
-        },
-        {
-          "title": "Fighting for Breathing Room in a Cluttered Kitchen 🫨🧘‍♀️",
-          "url": "https://www.youtube.com/watch?v=_fPg7jNDdRA",
-          "date": "2026-12-13T10:00:15.000Z",
-          "likes": 3145,
-          "comments": 292,
-          "views": 31416,
-          "sector": "Hogar",
+          "title": "Free Cap Embroidery Until Christmas.",
+          "url": "https://www.youtube.com/watch?v=Y3_OaPr8xhs",
+          "date": "2026-12-10T09:21:44.000Z",
+          "likes": 5,
+          "comments": 1,
+          "views": 89457,
+          "sector": "Moda",
           "source": "YouTube",
           "channel": "Monid",
-          "id": "5fbe9db7e6b5"
-        },
-        {
-          "title": "His 6 Tips Transformed My Overstuffed Cabinet, and Now I Have Room to Spare",
-          "date": "2026-12-13T13:30:00.000Z",
-          "url": "https://www.apartmenttherapy.com/organizing-pro-tips-declutter-cabinet-37701362",
-          "source": "Apartment Therapy",
-          "sector": "Hogar",
-          "channel": "RSS",
-          "id": "3a904954446c"
+          "id": "6445e12ee915"
         }
-      ],
-      "comparison": {
-        "name": "Michaels · Simply Tidy",
-        "url": "https://www.michaels.com/shop/storage/craft-storage?brand=Simply+Tidy",
-        "note": "Michaels muestra cajas para manualidades a USD 9,99 por unidad. Tres suman USD 29,97 al precio minorista consultado. Sirven para preparar una muestra. Para vender el juego a USD 32 hace falta cotizar el conjunto al por mayor, con divisores y envío.",
-        "date": "2026-12-13"
-      }
+      ]
     },
     {
-      "sector": "Deportes",
-      "title": "Salidas grupales por tiempo",
-      "customer": "Clubes estadounidenses de corredores que organizan entrenamientos con ritmos distintos.",
-      "problem": "Una distancia fija puede dejar a los corredores más lentos entrenando mucho más tiempo que el resto.",
-      "offer": "Planificador que convierte una duración común y los ritmos declarados en recorridos de ida y vuelta con horarios de reencuentro.",
-      "rationale": "Una publicación cuestiona aplicar el mismo kilometraje a ritmos distintos y otra guía propone medir el nivel inicial, lo que sugiere organizar salidas por duración.",
-      "pricing": "USD 19 por club durante un mes de planificación.",
-      "pilot": "En siete días, ofrecer un prototipo a 12 clubes por redes y seguir si dos pagan y organizan una salida con al menos tres ritmos.",
-      "risk": "Los coordinadores podrían resolverlo con un cronómetro y una hora de regreso acordada.",
-      "en": "Shared Finish Run Planner",
-      "hook": "Give every pace group a route built around the same finish time.",
-      "sourcing": "US running club route mapping tools",
-      "id": "2eb23f3aec16",
-      "kind": "Software",
-      "price": 19,
+      "sector": "Accesorios",
+      "title": "Bolsa de lona con tomates ilustrados",
+      "customer": "Quienes van a ferias de productores y usan la misma bolsa para las compras y las salidas por el barrio.",
+      "problem": "Compite con bolsas de supermercado muy económicas. Para pagar más, el comprador tiene que querer usar la estampa también fuera de la feria.",
+      "offer": "Bolsa de algodón natural con asas largas y una ilustración botánica de tomates rojos en una cara, inspirada en los cajones de la feria.",
+      "rationale": "En Reddit alguien busca una bolsa de lona específica y otra persona destaca un estampado ilustrado. En TikTok se habla de límites de compra de otra marca. El atractivo del motivo de tomates sigue abierto.",
+      "pricing": "Por bolsa con impresión en una cara. Comparar la misma base de algodón y el costo de envío de una unidad.",
+      "pilot": "Mostrar en TikTok cómo la bolsa pasa del hombro al puesto de tomates y vuelve llena. Comparar contra una foto de estudio al mismo precio. Seguir si hay al menos 5 carritos por cada 100 visitas de EE. UU.",
+      "risk": "El interés por ediciones de marcas conocidas podría depender del precio bajo o la colección y no trasladarse a un diseño independiente.",
+      "hook": "Can you guess what I bought before I unpack this tote?",
+      "sourcing": "US natural cotton canvas tote bag print on demand",
+      "en": "Market Tomato Tote",
+      "id": "715db72efe9a",
+      "kind": "Producto",
+      "price": 34,
       "evidence": [
         {
-          "title": "This is a very cool look at training intensities for different speed runners. I can talk more about the upper zone work in this but please do not think that slower runners can do the same amount of mi",
-          "url": "https://www.tiktok.com/@amywoodsfitness/video/7718093817039146271",
-          "date": "2026-12-11T17:06:40.000Z",
-          "likes": 2072,
-          "comments": 76,
-          "views": 27820,
-          "sector": "Deportes",
-          "source": "TikTok",
+          "title": "Where can I get the Gap Waxed Canvas Tote Bag",
+          "url": "https://www.reddit.com/comments/1y9o8ae/",
+          "sector": "Accesorios",
+          "source": "Reddit",
           "channel": "Monid",
-          "id": "1933cf026a5a"
+          "id": "b65612a55763",
+          "date": "",
+          "window": "last-month"
         },
         {
-          "title": "Time Trials Provide the Perfect Way to Test Your Baseline Fitness—and Improve on It. Here’s How.",
-          "date": "2026-12-12T13:00:00.000Z",
-          "url": "https://www.runnersworld.com/training/a74679567/time-trial-benefits-improvements/",
-          "source": "Runner’s World",
-          "sector": "Deportes",
-          "channel": "RSS",
-          "id": "5a3987b08974"
+          "title": "As a lover of ancient history, this new Versace tote bag with Roman fresco motif-printed canvas is making me rethink how I feel about Versace bags in general.",
+          "url": "https://www.reddit.com/comments/1xzrvrk/",
+          "sector": "Accesorios",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "192280a24c25",
+          "date": "",
+          "window": "last-month"
+        },
+        {
+          "title": "Who got there set! How many were you able to buy at once? My store was limit 3 #canvastote#traderjoe#trendy#traderjoesfinds",
+          "url": "https://www.tiktok.com/@lizecsedy/video/7717058708701760799",
+          "date": "2026-12-08T22:09:19.000Z",
+          "likes": 21348,
+          "comments": 250,
+          "views": 353047,
+          "sector": "Accesorios",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "e15c6ca1ce85"
+        }
+      ]
+    },
+    {
+      "sector": "Belleza",
+      "title": "Neceser a rayas con base ancha",
+      "customer": "Quienes viajan con maquillaje y quieren encontrar los productos de uso diario sin vaciar el equipaje.",
+      "problem": "Las fotos de un neceser vacío dejan dudas sobre cuántos envases entran y si el cierre se traba al llenarlo.",
+      "offer": "Neceser de base ancha con cierre superior y rayas verticales en rosa y rojo cereza, fácil de distinguir dentro de un bolso.",
+      "rationale": "Un TikTok destaca el estampado de un neceser. Un video de YouTube muestra cómo preparar el maquillaje para un viaje y una colaboración en TikTok pone el foco en la capacidad. Las rayas son una propuesta de diseño.",
+      "pricing": "Por neceser. Verificar tamaño y flete por unidad. La segunda tarifa de catálogo corresponde a un pedido mayorista de seis piezas iguales.",
+      "pilot": "Filmar en plano cenital qué entra en el neceser y cerrar la cremallera sin cortar la toma. Mostrar medidas y precio en la ficha. Seguir si 5 de cada 100 visitas desde Reels en EE. UU. lo agregan al carrito.",
+      "risk": "La capacidad y la estructura cambian entre modelos. La foto conceptual no confirma el acolchado ni el espacio interior.",
+      "hook": "Everything on this counter has to fit before I zip it.",
+      "sourcing": "US wide bottom zip makeup pouch print on demand",
+      "en": "Cherry Stripe Pouch",
+      "id": "db06257a42a2",
+      "kind": "Producto",
+      "price": 28,
+      "evidence": [
+        {
+          "title": "my new makeup bag 🦌🪽 #fawn #deerprint #makeupbag #vintageaesthetic #makeupclutch fawn deer print chic affordable storage makeup bag clutch princess vintage coquette shabby chic aesthetic",
+          "url": "https://www.tiktok.com/@silkkittens/video/7716691161120869646",
+          "date": "2026-12-07T22:23:09.000Z",
+          "likes": 53862,
+          "comments": 58,
+          "views": 795276,
+          "sector": "Belleza",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "0897aba06d6a"
+        },
+        {
+          "title": "What I Pack In My Travel Makeup Bag | Tips & Tricks",
+          "url": "https://www.youtube.com/watch?v=JOCTO6qEjPQ",
+          "date": "2026-11-09T15:47:39.000Z",
+          "likes": 229,
+          "comments": 19,
+          "views": 11724,
+          "sector": "Belleza",
+          "source": "YouTube",
+          "channel": "Monid",
+          "id": "c871f4d603d0"
+        },
+        {
+          "title": "Dover #dagnedoverpartner 💗Wait until you see what fits 👀💗 I was pleasantly surprised by how much I could fit inside the Small Mila Toiletry Bag. I packed SO many of my beauty favorites, and there's",
+          "url": "https://www.tiktok.com/@the_little_beannn/video/7716921635093155086",
+          "date": "2026-12-08T13:17:35.000Z",
+          "likes": 1227,
+          "comments": 33,
+          "views": 21794,
+          "sector": "Belleza",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "13fcff4387be"
         }
       ]
     },
     {
       "sector": "Viajes",
-      "title": "Medición de abrigo empacado",
-      "customer": "Tiendas estadounidenses de indumentaria que venden abrigos para viajar.",
-      "problem": "Las fotos de un abrigo puesto dejan dudas sobre cuánto espacio ocupará en el equipaje.",
-      "offer": "Servicio de medición que entrega fotos a escala, dimensiones y volumen de cada abrigo doblado con un procedimiento uniforme.",
-      "rationale": "Una publicación señala el volumen incómodo de una campera y una reseña destaca otra por ocupar poco espacio, lo que sugiere comparar dimensiones reales.",
-      "pricing": "USD 75 por lote inicial de cinco modelos medidos en una tienda.",
-      "pilot": "En siete días, preparar una ficha de muestra y ofrecerla a 15 tiendas por correo, con continuidad si dos contratan un lote.",
-      "risk": "Las diferencias entre talles y formas de doblado pueden volver poco representativa la medición.",
-      "en": "Packed Jacket Measurements",
-      "hook": "Show shoppers how much suitcase space each jacket takes up.",
-      "sourcing": "US apparel product photography measurement equipment",
-      "id": "78920c43f383",
-      "kind": "Servicio",
-      "price": 75,
+      "title": "Bolso de escapada a rayas náuticas",
+      "customer": "Quienes se van dos noches en auto o tren y prefieren llevar un bolso blando en lugar de una valija.",
+      "problem": "Elegir el tamaño por una foto es difícil. Un bolso puede resultar incómodo si es muy grande o dejar afuera el segundo cambio de ropa.",
+      "offer": "Bolso de fin de semana de base ancha, con franjas azul intenso y crema y dos asas de cuerda gruesa.",
+      "rationale": "En Reddit se comparan materiales para viajes de dos noches y se consulta si un bolso de viaje sirve como equipaje de mano. En TikTok una persona destaca el espacio de otro modelo.",
+      "pricing": "Por bolso estampado. Medir el paquete y cotizar el envío antes de ofrecer una tarifa final, porque la diferencia entre precios base es pequeña.",
+      "pilot": "En un video de TikTok, acomodar la ropa de dos noches y el neceser en una muestra. Llevar a una ficha con medidas y precio. Seguir con 3 inicios de checkout por cada 100 visitas de EE. UU.",
+      "risk": "El volumen puede encarecer el envío. La aceptación en cabina depende de las medidas y la aerolínea.",
+      "hook": "Two nights away. Let’s see what makes it into one bag.",
+      "sourcing": "US striped weekender bag rope handles print on demand",
+      "en": "Coast Weekender",
+      "id": "e9cf3807a784",
+      "kind": "Producto",
+      "price": 68,
       "evidence": [
         {
-          "title": "awe I fricken love this jacket it’s just so bulky #outfitinspo #rippedjeans #cool #fyp #ugg",
-          "url": "https://www.tiktok.com/@avareeclittersparkles/video/7718524545136725278",
-          "date": "2026-12-12T20:57:35.000Z",
-          "likes": 3531,
-          "comments": 52,
-          "views": 11336,
+          "title": "Leather or canvas weekender bag for 2 night trips?",
+          "url": "https://www.reddit.com/comments/1yb1qeq/",
+          "sector": "Viajes",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "c1a756d42684",
+          "date": "",
+          "window": "last-month"
+        },
+        {
+          "title": "not trying to be dramatic but id consider these coffin bags some of the best weekender bags ive ever owned, SO spacious 🖤🤍 Kill #coffin #weekenderbag #darkaesthetic #altfashion #tiktokshopholidayhau",
+          "url": "https://www.tiktok.com/@creations.vin/video/7716348142471499022",
+          "date": "2026-12-07T00:12:13.000Z",
+          "likes": 808,
+          "comments": 17,
+          "views": 74030,
           "sector": "Viajes",
           "source": "TikTok",
           "channel": "Monid",
-          "id": "da3c0c6fe772"
+          "id": "590f1bf2917c"
         },
         {
-          "title": "The Lightweight, Packable Puffer Jacket of My Dreams",
-          "date": "2026-12-12T14:00:00.000Z",
-          "url": "https://www.cntraveler.com/story/the-lightweight-packable-puffer-jacket-of-my-dreams",
-          "source": "Condé Nast Traveler",
+          "title": "Weekender Bag as a carryon?",
+          "url": "https://www.reddit.com/comments/1y6y5qb/",
           "sector": "Viajes",
-          "channel": "RSS",
-          "id": "8eff0c433f03"
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "6e5aeebe8c9b",
+          "date": "",
+          "window": "last-month"
         }
       ]
     },
     {
-      "sector": "Tecnología",
-      "title": "Conteo visual de bebidas",
-      "customer": "Administradores estadounidenses de oficinas pequeñas con heladeras de bebidas compartidas.",
-      "problem": "Un registro automático impreciso dificulta saber qué bebidas reponer antes de hacer un pedido.",
-      "offer": "Aplicación que compara fotos de estantes con una grilla de posiciones y permite confirmar faltantes antes de generar la lista de reposición.",
-      "rationale": "Una reseña cuestiona la precisión del seguimiento inteligente de una heladera de bebidas, lo que permite explorar una alternativa con confirmación manual.",
-      "pricing": "USD 15 por heladera durante el primer mes.",
-      "pilot": "En siete días, probar una grilla interactiva con diez oficinas captadas por correo y seguir si dos pagan y completan tres conteos cada una.",
-      "risk": "Sacar fotos y corregir posiciones podría llevar más tiempo que contar directamente.",
-      "en": "Beverage Shelf Counter",
-      "hook": "Turn a fridge photo into a restock list you can double-check.",
-      "sourcing": "US image annotation grid software tools",
-      "id": "dff020e1a37a",
-      "kind": "Software",
-      "price": 15,
-      "evidence": [
-        {
-          "title": "Rocco Essential Fridge Review: Is the New Model Worth It?",
-          "date": "2026-12-13T12:04:00.000Z",
-          "url": "https://www.wired.com/review/rocco-essential-fridge/",
-          "source": "WIRED Gear",
-          "sector": "Tecnología",
-          "channel": "RSS",
-          "id": "9571e435e50d"
-        }
-      ]
-    },
-    {
-      "sector": "Jardinería",
-      "title": "Calendario de segunda floración",
-      "customer": "Viveros estadounidenses que venden plantas de interior de floración estacional.",
-      "problem": "Después de la primera floración, los compradores pueden confundir especies que requieren cuidados y tiempos diferentes.",
-      "offer": "Etiquetas impresas por especie con calendario de cuidados posteriores a la floración y casilleros para registrar cambios visibles.",
-      "rationale": "Tres guías del mismo medio distinguen cuidados de amarilis, cactus festivos y orquídeas, lo que sugiere probar instrucciones específicas junto a cada maceta.",
-      "pricing": "USD 35 por lote de 50 etiquetas personalizadas para el vivero.",
-      "pilot": "En siete días, diseñar tres modelos y ofrecer muestras a 12 viveros por correo, con continuidad si dos compran un lote.",
-      "risk": "Los viveros podrían recibir instrucciones equivalentes incluidas con las plantas.",
-      "en": "Rebloom Care Tags",
-      "hook": "Give customers a care calendar for what happens after the flowers fade.",
-      "sourcing": "US waterproof nursery plant tag printing",
-      "id": "72a10eb16346",
+      "sector": "Mascotas",
+      "title": "Bandana para perros a cuadros amarillos",
+      "customer": "Personas que fotografían a su perro en paseos, reuniones familiares y salidas al parque.",
+      "problem": "Al comprar por internet es difícil imaginar qué tamaño queda bien sobre el pelo y si el estampado se distingue en una foto.",
+      "offer": "Pañuelo para perro con cuadros amarillos y blancos de estilo picnic. La ficha propone elegir el talle según el contorno del cuello.",
+      "rationale": "En TikTok aparecen un golden retriever con una bandana y otro perro con una personalizada. En Reddit hay un ejemplo de confección casera. Falta probar el interés por el diseño a cuadros.",
+      "pricing": "Por bandana estampada. La tarifa menor corresponde a un talle para mascotas pequeñas. Pedir el costo del talle elegido antes de comparar.",
+      "pilot": "En Reels, mostrar la medida del pañuelo y el resultado en un perro con el talle adecuado. Llevar a una ficha con precio por talle. Seguir si 4 de cada 100 visitas de EE. UU. agregan una bandana al carrito.",
+      "risk": "La foto conceptual muestra un perro grande. El talle pequeño de una de las fichas puede quedar corto y no sirve para presupuestar todos los tamaños.",
+      "hook": "The picnic check looks different once my dog is wearing it.",
+      "sourcing": "US dog bandana custom print on demand",
+      "en": "Picnic Dog Bandana",
+      "id": "474da9a5d62f",
       "kind": "Producto",
-      "price": 35,
+      "price": 29,
       "evidence": [
         {
-          "title": "Amaryllis Care: How to Get Blooms Year After Year",
-          "date": "2026-12-13T02:35:00.000Z",
-          "url": "https://gardenbetty.com/amaryllis/",
-          "source": "Garden Betty",
-          "sector": "Jardinería",
-          "channel": "RSS",
-          "id": "cf3d0a4e42de"
+          "title": "Do you like my new bandana❤️ #dogsoftiktok #dogs #goldenretriever #goldenretrieveroftiktok #goldenretrieverlife",
+          "url": "https://www.tiktok.com/@goldenlifebentley_bailey/video/7718798179881323790",
+          "date": "2026-12-13T14:39:43.000Z",
+          "likes": 158,
+          "comments": 62,
+          "views": 483,
+          "sector": "Mascotas",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "29e58fefc605"
         },
         {
-          "title": "Christmas Cactus Care: How to Keep Yours Alive for 100 Years",
-          "date": "2026-12-10T20:30:00.000Z",
-          "url": "https://gardenbetty.com/christmas-cactus/",
-          "source": "Garden Betty",
-          "sector": "Jardinería",
-          "channel": "RSS",
-          "id": "8d5a18cba9fa"
+          "title": "Advent- day 8! ❤️💚🛞 I’ve got on my new bandana (with my name on it!) and am hopping one day closer to Christmas! #ivdd #dogwheelchair #christmas #adventcalendar #dachshund",
+          "url": "https://www.tiktok.com/@dockers_on_wheels/video/7717092868468247839",
+          "date": "2026-12-09T00:21:47.000Z",
+          "likes": 5818,
+          "comments": 265,
+          "views": 24430,
+          "sector": "Mascotas",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "d2000907e8b7"
         },
         {
-          "title": "How to Care for Dendrobium Nobile Orchids (and Get Them to Rebloom)",
-          "date": "2026-12-10T09:08:44.000Z",
-          "url": "https://gardenbetty.com/dendrobium-nobile-orchid/",
-          "source": "Garden Betty",
-          "sector": "Jardinería",
-          "channel": "RSS",
-          "id": "6f7232c0c585"
-        }
-      ]
-    },
-    {
-      "sector": "Comercio electrónico",
-      "title": "Control de resúmenes de promociones",
-      "customer": "Tiendas estadounidenses que envían promociones por correo electrónico.",
-      "problem": "Un resumen automático puede dejar afuera restricciones, fechas o condiciones esenciales de una promoción.",
-      "offer": "Servicio que compara el correo original con resúmenes automáticos, marca omisiones y entrega una versión revisada para volver a probar.",
-      "rationale": "Una publicación sectorial advierte que los asistentes pueden interpretar correos sin mostrarlos al comprador, lo que plantea una posible necesidad de revisión.",
-      "pricing": "USD 59 por revisión de tres correos promocionales.",
-      "pilot": "En siete días, presentar una comparación de muestra a 20 tiendas por correo y seguir si dos pagan y se detecta una omisión relevante en cada lote.",
-      "risk": "Los resúmenes de prueba pueden diferir de los que recibe cada comprador.",
-      "en": "Promotion Summary Audit",
-      "hook": "Check whether your offer terms survive an AI-generated email summary.",
-      "sourcing": "US email testing AI summarization tools",
-      "id": "b57ebf38bbd4",
-      "kind": "Servicio",
-      "price": 59,
-      "evidence": [
-        {
-          "title": "Email Marketing Faces an AI Gatekeeper",
-          "date": "2026-12-10T13:31:45.000Z",
-          "url": "https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper",
-          "source": "Practical Ecommerce",
-          "sector": "Comercio electrónico",
-          "channel": "RSS",
-          "id": "2c7d6135cc2d"
+          "title": "Dog Bandanas",
+          "url": "https://www.reddit.com/comments/1y8hqwb/",
+          "date": "2026-11-29T15:47:49.000Z",
+          "likes": 10,
+          "comments": 2,
+          "sector": "Mascotas",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "856a4124858c"
         }
       ]
     },
     {
       "sector": "Cocina",
-      "title": "Recetas para aprovechar frascos abiertos",
-      "customer": "Hogares estadounidenses que cocinan entre semana y quieren aprovechar ingredientes disponibles.",
-      "problem": "Después de usar parte de una salsa o conserva, cuesta decidir cómo incorporar el resto en otra cena.",
-      "offer": "Aplicación que recibe el ingrediente abierto, la cantidad restante y los comensales para proponer dos cenas con una lista breve de compras.",
-      "rationale": "Dos medios presentan cenas rápidas con salsa en frasco y porotos en lata, lo que sugiere explorar la planificación según cantidades sobrantes.",
-      "pricing": "USD 6 por acceso a un planificador de siete días.",
-      "pilot": "En siete días, ofrecer un prototipo con diez ingredientes en grupos de cocina y seguir si cuatro de 30 visitantes pagan y dos generan un segundo menú.",
-      "risk": "Las recetas gratuitas podrían resolver la necesidad sin justificar el pago.",
-      "en": "Open Jar Dinner Planner",
-      "hook": "Tell us what is left in the jar and get two dinner ideas.",
-      "sourcing": "US recipe database ingredient matching tools",
-      "id": "7e91952eff4e",
-      "kind": "Software",
-      "price": 6,
+      "title": "Vaso térmico de acero color lavanda",
+      "customer": "Quienes llevan una bebida al escritorio y eligen accesorios de uso diario por el color y el acabado.",
+      "problem": "Vasos de aspecto similar cambian en capacidad, tipo de tapa y terminación. El comprador necesita ver esos detalles antes de elegir.",
+      "offer": "Vaso térmico de acero de doble pared de 20 oz con tapa transparente y exterior lavanda. El sorbete de la foto es ilustrativo.",
+      "rationale": "Una publicación muestra cómo se personaliza un vaso de acero y otra destaca el color de un modelo comercial. Una comparativa de YouTube reúne varias marcas. Falta probar el lavanda a este precio.",
+      "pricing": "Por vaso con tapa. Confirmar flete y terminación. Ambas plataformas podrían usar el mismo fabricante, por lo que conviene verificar el origen.",
+      "pilot": "Filmar en TikTok el vaso en luz natural, la tapa y una bebida servida con una jarra medidora. Mostrar el precio antes del clic y avanzar con 4 carritos por cada 100 visitas de EE. UU.",
+      "risk": "La ficha no confirma que incluya sorbete. Probar el cierre y la muestra de color antes de hacer afirmaciones sobre el producto.",
+      "hook": "Here’s what twenty ounces looks like beside my morning coffee.",
+      "sourcing": "US 20 oz steel tumbler print on demand",
+      "en": "Lilac Steel Tumbler",
+      "id": "bedf49182764",
+      "kind": "Producto",
+      "price": 39,
       "evidence": [
         {
-          "title": "5 Easy Ways Our Editors Turn a Jar of Marinara Into Dinner",
-          "date": "2026-12-13T11:00:00.000Z",
-          "url": "https://www.bonappetit.com/story/easy-dinners-our-editors-make-with-marinara",
-          "source": "Bon Appétit",
+          "title": "How beautiful did this one turn out! 😍 20oz leakproof stainless steel tumbler, handmade by me using alcohol inks, a little bit of sparkle and finished with a beautiful glossy epoxy coating. I absolut",
+          "url": "https://www.tiktok.com/@dustandridge/video/7717097574628576519",
+          "date": "2026-12-09T00:40:17.000Z",
+          "likes": 608,
+          "comments": 5,
+          "views": 3075,
           "sector": "Cocina",
-          "channel": "RSS",
-          "id": "1deaa921f5ff"
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "a57be4c3c9ed"
         },
         {
-          "title": "Italian Braised Chicken and White Beans",
-          "date": "2026-12-13T12:00:00.000Z",
-          "url": "https://www.thekitchn.com/italian-braised-chicken-and-white-beans-recipe-23853629",
-          "source": "The Kitchn",
+          "title": "Finally! A Tumbler That Destroys the Stanley!",
+          "url": "https://www.youtube.com/watch?v=w0xWt64Sd08",
+          "date": "2026-12-13T17:50:10.000Z",
+          "likes": 4630,
+          "comments": 767,
+          "views": 65444,
           "sector": "Cocina",
-          "channel": "RSS",
-          "id": "d73de1641ce4"
+          "source": "YouTube",
+          "channel": "Monid",
+          "id": "02cb041f3385"
+        },
+        {
+          "title": "For the neutral girlies who love a creamy, understated aesthetic, HydroJug understood the assignment with Boston Cream! 😭🤍✨ The HydroJug Traveler in Boston Cream is giving timeless neutrals, quiet l",
+          "url": "https://www.tiktok.com/@kierra_b_lifestyle/video/7716351838051945742",
+          "date": "2026-12-07T00:26:40.000Z",
+          "likes": 4673,
+          "comments": 24,
+          "views": 127791,
+          "sector": "Cocina",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "2de08135fc43"
+        }
+      ]
+    },
+    {
+      "sector": "Indumentaria",
+      "title": "Buzo gris con cerezas bordadas",
+      "customer": "Quienes prefieren buzos básicos de cuello redondo con un detalle discreto en el pecho.",
+      "problem": "En una foto de cuerpo entero es difícil distinguir la calidad de las puntadas o cómo queda el bordado después del lavado.",
+      "offer": "Buzo gris jaspeado de cuello redondo con dos cerezas rojas y un tallo verde bordados en el lado izquierdo del pecho.",
+      "rationale": "En Reddit se piden recomendaciones de buzos bordados de calidad y se describe la duración de otras prendas. TikTok muestra un trabajo de bordado. Las cerezas son una interpretación propia.",
+      "pricing": "Por buzo con bordado de pecho. Cotizar la digitalización y confirmar el costo por talle y color, con una reserva para cambios.",
+      "pilot": "Grabar para Reels una muestra antes y después de lavarla, acercando la cámara a las puntadas. En la ficha incluir medidas y precio. Continuar con 3 inicios de checkout por cada 100 visitas de EE. UU.",
+      "risk": "El bordado puede fruncir la tela. Comparar el frente y el reverso de una muestra antes de ofrecer variantes.",
+      "hook": "Let’s check those tiny cherries up close after a wash.",
+      "sourcing": "US embroidered crewneck sweatshirt wholesale left chest",
+      "en": "Cherry Crewneck",
+      "id": "02f248814a07",
+      "kind": "Producto",
+      "price": 54,
+      "evidence": [
+        {
+          "title": "Rec for quality embroidered NYC sweatshirt?",
+          "url": "https://www.reddit.com/comments/1ycahjv/",
+          "sector": "Indumentaria",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "d1825bbfc36d",
+          "date": "",
+          "window": "last-month"
+        },
+        {
+          "title": "Embroidered these 2 sweatshirts in 2023, and they have held up remarkably well",
+          "url": "https://www.reddit.com/comments/1yhkwm0/",
+          "sector": "Indumentaria",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "73fc55013cb3",
+          "date": "",
+          "window": "last-month"
+        },
+        {
+          "title": "Embroidering a custom appliqué sweatshirt! #foryou #embroidery",
+          "url": "https://www.tiktok.com/@britlee.adkins/video/7717408340623543566",
+          "date": "2026-12-09T20:46:04.000Z",
+          "likes": 112,
+          "comments": 10,
+          "views": 1359,
+          "sector": "Indumentaria",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "347fdc31006d"
+        }
+      ]
+    },
+    {
+      "sector": "Deportes",
+      "title": "Riñonera negra para llevar el celular",
+      "customer": "Quienes salen a caminar o trotar y prefieren llevar el teléfono y las llaves en la cintura.",
+      "problem": "El celular puede moverse al trotar y una funda gruesa puede impedir que cierre el bolsillo.",
+      "offer": "Riñonera negra con bolsillo con cierre y correa ajustable. La propuesta es probarla con teléfonos de distintos tamaños y sus fundas.",
+      "rationale": "Un TikTok plantea cómo correr sin llevar el teléfono en la mano. En Reddit se discuten cinturones de running y en YouTube se reseña uno de trail. Las fichas encontradas corresponden a riñoneras convencionales.",
+      "pricing": "Por riñonera. Validar una muestra y el costo de envío antes de evaluar el margen de una versión para correr.",
+      "pilot": "Filmar de costado una caminata y un trote con el teléfono guardado. Descartar el modelo si rebota o no cierra. Si pasa la prueba, publicar medidas y precio en una ficha y buscar 4 carritos por cada 100 visitas de EE. UU. desde el video.",
+      "risk": "La forma y el volumen de una riñonera convencional pueden no servir para correr. No se verificaron el ajuste ni la compatibilidad con modelos de teléfono.",
+      "hook": "Can I put my phone away, zip this up and still jog comfortably?",
+      "sourcing": "US adjustable belt bag phone pocket print on demand",
+      "en": "Pace Belt Bag",
+      "id": "4cddfc2202f9",
+      "kind": "Producto",
+      "price": 44,
+      "evidence": [
+        {
+          "title": "No more holding your phone and water bottle while running. #Running #jogging #runningbag #runningbeltbag #fyp",
+          "url": "https://www.tiktok.com/@eellavldz/video/7717106499994062081",
+          "date": "2026-12-09T01:14:41.000Z",
+          "likes": 66,
+          "comments": 0,
+          "views": 1143,
+          "sector": "Deportes",
+          "source": "TikTok",
+          "channel": "Monid",
+          "id": "3475db0e8843"
+        },
+        {
+          "title": "Best Running Belts",
+          "url": "https://www.reddit.com/comments/1ygo0f0/",
+          "sector": "Deportes",
+          "source": "Reddit",
+          "channel": "Monid",
+          "id": "d217e9ad75c2",
+          "date": "",
+          "window": "last-month"
+        },
+        {
+          "title": "Is This My NEW Favourite Running Belt? | Kailas FUGA VITA Trail Running Waist Pack Review",
+          "url": "https://www.youtube.com/watch?v=GbjI4YFxDWs",
+          "date": "2026-11-11T19:00:05.000Z",
+          "likes": 223,
+          "comments": 58,
+          "views": 9789,
+          "sector": "Deportes",
+          "source": "YouTube",
+          "channel": "Monid",
+          "id": "2288252ddf4b"
         }
       ]
     }
   ],
   "sources": [
     {
-      "name": "Whole Dog Journal",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 11
-    },
-    {
-      "name": "Apartment Therapy",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Motherly",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "The Kitchn",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Condé Nast Traveler",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Runner’s World",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "WIRED Gear",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Small Business Trends",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "Garden Betty",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 5
-    },
-    {
-      "name": "Bicycling",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Make:",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "Allure",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Practical Ecommerce",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Family Handyman",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
-      "name": "Eater",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "The Verge",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "Petfood Industry",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "Retail Dive",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 10
-    },
-    {
-      "name": "Bon Appétit",
-      "state": "ok",
-      "channel": "RSS",
-      "count": 12
-    },
-    {
       "channel": "Monid",
       "name": "TikTok",
-      "query": "cluttered cabinets",
+      "query": "oversized graphic tee",
       "count": 10,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "Reddit",
-      "query": "cluttered cabinets",
+      "query": "oversized graphic tee",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "oversized graphic tee",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "embroidered dad hat",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "embroidered dad hat",
       "count": 0,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "YouTube",
-      "query": "cluttered cabinets",
+      "query": "embroidered dad hat",
       "count": 2,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "TikTok",
-      "query": "dry chicken",
+      "query": "canvas tote bag",
       "count": 10,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "Reddit",
-      "query": "dry chicken",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "dry chicken",
-      "count": 1,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "dying cactus",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "dying cactus",
-      "count": 0,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "dying cactus",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "wrong screws",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "wrong screws",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "wrong screws",
-      "count": 1,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "low handlebars",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "low handlebars",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "low handlebars",
-      "count": 1,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "bulky jacket",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "bulky jacket",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "bulky jacket",
+      "query": "canvas tote bag",
       "count": 5,
       "state": "ok"
     },
     {
       "channel": "Monid",
-      "name": "TikTok",
-      "query": "bot traffic",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "bot traffic",
-      "count": 0,
-      "state": "ok",
-      "reason": "Sin entradas nuevas con fecha comprobable."
-    },
-    {
-      "channel": "Monid",
       "name": "YouTube",
-      "query": "bot traffic",
-      "count": 1,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "marathon exhaustion",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "marathon exhaustion",
-      "count": 0,
-      "state": "error",
-      "reason": "Se agotó el tiempo de consulta a Monid."
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "marathon exhaustion",
+      "query": "canvas tote bag",
       "count": 0,
       "state": "ok",
       "reason": "Sin entradas nuevas con fecha comprobable."
@@ -723,64 +608,177 @@
     {
       "channel": "Monid",
       "name": "TikTok",
-      "query": "overstimulated mom",
+      "query": "travel makeup bag",
       "count": 10,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "Reddit",
-      "query": "overstimulated mom",
-      "count": 2,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "YouTube",
-      "query": "overstimulated mom",
-      "count": 1,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "TikTok",
-      "query": "returning camera",
-      "count": 10,
-      "state": "ok"
-    },
-    {
-      "channel": "Monid",
-      "name": "Reddit",
-      "query": "returning camera",
+      "query": "travel makeup bag",
       "count": 0,
       "state": "ok"
     },
     {
       "channel": "Monid",
       "name": "YouTube",
-      "query": "returning camera",
+      "query": "travel makeup bag",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "weekender bag",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "weekender bag",
+      "count": 5,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "weekender bag",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "pickleball bag",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "pickleball bag",
+      "count": 4,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "pickleball bag",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "dog bandana",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "dog bandana",
+      "count": 4,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "dog bandana",
+      "count": 0,
+      "state": "ok",
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "stainless steel tumbler",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "stainless steel tumbler",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "stainless steel tumbler",
+      "count": 1,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "running belt",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "running belt",
+      "count": 3,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "running belt",
       "count": 2,
       "state": "ok"
     },
     {
-      "channel": "Web",
-      "name": "Reddit",
-      "state": "ok",
-      "count": 10
-    },
-    {
-      "channel": "Web",
-      "name": "BeautyRetail",
-      "state": "ok",
-      "count": 1
-    },
-    {
-      "channel": "Web",
+      "channel": "Monid",
       "name": "TikTok",
+      "query": "embroidered sweatshirt",
+      "count": 10,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "embroidered sweatshirt",
+      "count": 4,
+      "state": "ok"
+    },
+    {
+      "channel": "Monid",
+      "name": "YouTube",
+      "query": "embroidered sweatshirt",
+      "count": 0,
       "state": "ok",
-      "count": 1
+      "reason": "Sin entradas nuevas con fecha comprobable."
+    },
+    {
+      "channel": "Monid",
+      "name": "Reddit",
+      "query": "overstimulated mom",
+      "count": 1,
+      "state": "ok",
+      "reason": "Una señal conservada de la investigación anterior para Relay."
+    },
+    {
+      "channel": "Monid",
+      "name": "TikTok",
+      "query": "overstimulated mom",
+      "count": 1,
+      "state": "ok",
+      "reason": "Una señal conservada de la investigación anterior para Relay."
+    },
+    {
+      "name": "Motherly",
+      "state": "ok",
+      "channel": "RSS",
+      "count": 1,
+      "reason": "Una señal conservada de la investigación anterior para Relay."
     }
   ],
-  "signals": 334,
-  "candidates": 180
+  "signals": 138,
+  "candidates": 92
 }

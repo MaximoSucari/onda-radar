@@ -15,7 +15,7 @@ import {
   Store,
   PackageCheck,
 } from 'lucide-react'
-import { assumptions, compare, estimate, type Vendor, type SupplyState } from './supply.ts'
+import { assumptions, compare, estimate, supplierStatus, type Vendor, type SupplyState } from './supply.ts'
 import type { Opportunity } from './research.ts'
 import {
   currentBrief,
@@ -130,7 +130,7 @@ function Export({ plan, saved }: { plan: PilotPlan; saved?: string }) {
         <ShopExport
           saved={saved}
           product={shopProduct(plan)}
-          inventory={{ ideaId: plan.ideaId, units: plan.units }}
+          inventory={{ ideaId: plan.ideaId, units: 0 }}
           close={() => set(false)}
         />
       )}
@@ -189,9 +189,10 @@ function keepBrief(idea: string, variant: string, s: Settings, channel: Network)
   }
 }
 const editor = (id: string, variant: string) => '/?campaign=' + id + '&creative=' + variant
-function Builder({ o, offers }: { o: Opportunity; offers: Vendor[] }) {
+function Builder({ o, offers, links }: { o: Opportunity; offers: Vendor[]; links?: SupplyState['links'] }) {
   const [step, go] = useState(params.get('step') === 'ugc' ? 3 : params.get('step') === 'tienda' ? 2 : 0)
-  const [pick] = useState(() => fromSelection(params))
+  const [selection] = useState(() => fromSelection(params))
+  const pick = selection && links?.[selection.offer.url]?.status !== 'gone' ? selection : undefined
   const [project] = useState(() => (params.has('project') ? fromProject(o.id) : undefined))
   const [variant] = useState(() => crypto.randomUUID())
   const [creative, edit] = useState(() => {
@@ -239,7 +240,7 @@ function Builder({ o, offers }: { o: Opportunity; offers: Vendor[] }) {
     production: creative.creators * creative.fee,
     ...(base.price !== cost ? { processing: cents(0.3 + cost * 0.03), cac: cents(cost * 0.18) } : {}),
   }
-  const ranked = compare(offers, a).filter((x) => x.result)
+  const ranked = compare(offers, a, links).filter((x) => x.result)
   const [v, select] = useState<Vendor | undefined>(() => pick?.offer ?? (project ? undefined : ranked[0]?.v))
   const [simulated, simulate] = useState(false)
   const useProject = !!(project && !v)
@@ -472,7 +473,8 @@ function Builder({ o, offers }: { o: Opportunity; offers: Vendor[] }) {
             <>
               <h1>Elegí el proveedor</h1>
               <p>
-                {target} ventas a {money(cost)}. Primero, la tarifa pública que deja más caja.
+                {target} ventas a {money(cost)}. Se priorizan tarifas con enlaces accesibles y mayor saldo
+                estimado.
               </p>
               <div className="pf-options">
                 {project && (
@@ -521,7 +523,7 @@ function Builder({ o, offers }: { o: Opportunity; offers: Vendor[] }) {
                     <a target="_blank" rel="noreferrer" href={v.url}>
                       {v.item} <ExternalLink size={13} />
                     </a>{' '}
-                    · {v.checked}
+                    · {supplierStatus(links?.[v.url])} · {v.checked}
                     <br />
                     {v.lead}
                   </small>
@@ -964,7 +966,7 @@ async function resolvePage() {
   const [o, supply] = await Promise.all([get<Opportunity>(url + '/idea'), get<SupplyState>(url)])
   if (params.has('pick') && !fromSelection(params))
     throw Error('La selección venció. Volvé a elegir una oferta desde Proveedores.')
-  return <Builder o={o} offers={supply.offers} />
+  return <Builder o={o} offers={supply.offers} links={supply.links} />
 }
 function App() {
   const [page, set] = useState<ReactNode>(

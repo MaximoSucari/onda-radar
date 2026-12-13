@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "4imprint",
+    "item": "Mini Clear Stadium Tote #172278 · bolso transparente con bolsillo interno con cierre",
+    "url": "https://www.4imprint.com/product/172278/Mini-Clear-Stadium-Tote",
+    "us": "Oshkosh, Wisconsin · bolso importado, impresión en EE. UU.",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 25,
+    "tiers": [
+      { "from": 25, "price": 10.19 },
+      { "from": 50, "price": 8.15 },
+      { "from": 100, "price": 7.65 },
+      { "from": 250, "price": 7.15 },
+      { "from": 500, "price": 6.89 },
+      { "from": 1000, "price": 6.15 },
+      { "from": 1500, "price": 5.75 }
+    ],
+    "setup": 60,
+    "freight": null,
+    "lead": "Listo para despacho en 3 días hábiles hasta 600 unidades. Excluye preparación del diseño y tránsito.",
+    "stage": "dispatch",
+    "daysMin": 3,
+    "daysMax": 3,
+    "note": "Vinilo de 10 × 8,75 × 5 pulgadas, abertura superior, correa desmontable y una impresión frontal a un color. Falta cotizar el tarjetero removible y su montaje. Confirmar con cada recinto si admite el bolso con el inserto.",
+    "sources": ["https://www.4imprint.com/info/contactus"],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Promotions Now",
+    "item": "Small Clear PVC Stadium Tote #LD5757 · bolso transparente con bolsillo interno con cierre",
+    "url": "https://www.promotionsnow.com/products/small-clear-pvc-stadium-tote_1018753",
+    "us": "Moorestown, Nueva Jersey",
+    "basis": "component",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 50,
+    "tiers": [
+      { "from": 50, "price": 8.59 },
+      { "from": 100, "price": 7.70 },
+      { "from": 250, "price": 6.90 },
+      { "from": 500, "price": 6.55 },
+      { "from": 1000, "price": 5.93 },
+      { "from": 2500, "price": 5.50 }
+    ],
+    "setup": 39,
+    "freight": null,
+    "lead": "Listo para despacho 5 días hábiles después de aprobar la prueba. Puede demorar más en pedidos grandes. Tránsito aparte.",
+    "stage": "dispatch",
+    "daysMin": 5,
+    "daysMax": 5,
+    "note": "PVC de 10,5 × 8,8 × 6 pulgadas, abertura superior, correa desmontable e impresión frontal a un color. El campo de cantidad exige al menos 50. Falta cotizar el tarjetero removible y su montaje. Revisar medidas e insertos con cada recinto.",
+    "sources": ["https://www.promotionsnow.com/content/contactus"],
+    "checked": "2026-12-13"
+  }
+]

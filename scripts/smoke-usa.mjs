@@ -4,72 +4,17 @@ import { chromium } from 'playwright-core'
 
 const origin = 'http://127.0.0.1:' + (process.env.PORT || 4173)
 
-// A fresh development checkout may not have the bundled US report yet.
-function fixture() {
-  const createdAt = '2026-12-13T12:00:00Z'
-  const sectors = [
-    'Hogar',
-    'Mascotas',
-    'Cocina',
-    'Viajes',
-    'Deportes',
-    'Tecnología',
-    'Jardinería',
-    'Movilidad',
-    'Hobbies',
-    'Belleza',
-  ]
-  const ideas = sectors.map((sector, i) => ({
-    id: 'fixture-' + i,
-    sector,
-    title: 'Piloto local de ' + sector,
-    kind: ['Producto', 'Servicio', 'Software'][i % 3],
-    customer: 'Clientes de ' + sector,
-    problem: 'Opciones escasas.',
-    offer: 'Propuesta de prueba para ' + sector,
-    rationale: 'Hipótesis del caso ' + i,
-    pricing: 'Por unidad.',
-    price: 49 + i,
-    pilot: 'Medir cinco reservas de ' + sector,
-    risk: 'Baja participación.',
-    en: 'Local pilot ' + i,
-    hook: 'Try a new option.',
-    sourcing: 'Local pilot suppliers',
-    evidence: [
-      {
-        id: 'source-' + i,
-        source: 'Medio de prueba',
-        channel: 'RSS',
-        sector,
-        title: 'Ejemplo de ' + sector,
-        date: createdAt,
-        url: 'https://example.org/news/' + i,
-      },
-    ],
-  }))
-  return {
-    id: String(Date.parse(createdAt)),
-    createdAt,
-    ideas,
-    signals: 10,
-    candidates: 10,
-    sources: [{ channel: 'RSS', name: 'Medio de prueba', state: 'ok', count: 10 }],
-  }
-}
-
-const current = await readFile(new URL('../data/ultimo-informe.json', import.meta.url), 'utf8').then(
-  JSON.parse,
-  (err) => {
-    if (err.code !== 'ENOENT') throw err
-    return fixture()
-  },
-)
+const load = async (name) =>
+  JSON.parse(await readFile(new URL('../data/' + name + '.json', import.meta.url), 'utf8'))
+const current = await load('ultimo-informe')
+const archive = await load('archivo-usa')
 const { ideas } = current
 assert.equal(ideas.length, 10)
-assert.equal(new Set(ideas.map((o) => o.sector)).size, 10)
+assert.equal(new Set(ideas.map((o) => o.sector)).size, 9)
+assert.equal(new Set(archive.ideas.map((o) => o.sector)).size, 10)
 const state = {
   current,
-  history: [{ id: current.id, createdAt: current.createdAt }],
+  history: [current, archive].map(({ id, createdAt }) => ({ id, createdAt })),
   running: false,
   stage: '',
   configured: false,
@@ -102,7 +47,10 @@ await page.route('**/*', async (route) => {
   }
   if (req.method() === 'GET' && url.origin === origin) {
     if (url.pathname === '/api/shift/status') return route.fulfill({ json: { connected: false } })
-    if (url.pathname === '/api/research') return route.fulfill({ json: state })
+    if (url.pathname === '/api/research') {
+      const run = url.searchParams.get('run')
+      return route.fulfill({ json: { ...state, current: run === archive.id ? archive : current } })
+    }
     if (!url.pathname.startsWith('/api/')) return route.continue()
   }
   errors.push(req.method() + ' ' + url.origin + url.pathname)
@@ -125,6 +73,8 @@ async function checkWidth(label, container) {
 }
 async function checkDetail(root, idea) {
   assert.equal(await root.locator('.us-heading h2').innerText(), idea.title)
+  const launch = root.getByRole('link', { name: 'Simular lanzamiento' })
+  assert.equal(await launch.getAttribute('href'), '/?pilot=' + idea.id)
   await button(root, /^Evidencia/).click()
   const links = root.locator('.us-reference a')
   assert.ok(idea.evidence.length)
@@ -162,12 +112,13 @@ async function checkProject(idea) {
   await tabs.first().click()
 }
 try {
-  await page.goto(origin + '/')
+  await page.goto(origin + '/?catalog=1')
   await rows.nth(9).waitFor()
   assert.equal(await rows.count(), 10)
+  await page.getByText('10 ideas en 9 rubros').waitFor()
   await checkWidth('Radar')
   const [first] = ideas
-  const other = ideas.find((o) => (o.kind === 'Producto') !== (first.kind === 'Producto')) || ideas[1]
+  const other = ideas[1]
   const save = page.locator('.entry .save').first()
   await save.click()
   assert.equal(await save.getAttribute('aria-pressed'), 'true')
@@ -233,6 +184,18 @@ try {
   await checkProject(other)
   await page.locator('.back').click()
   await checkWidth('Proyectos móvil')
+  // Saved projects can still reference the service and software in the earlier report.
+  await nav('Radar')
+  await page.getByLabel('Historial de informes').selectOption(archive.id)
+  await page.getByText('10 ideas en 10 rubros').waitFor()
+  for (const kind of ['Servicio', 'Software']) {
+    const legacy = archive.ideas.find((o) => o.kind === kind)
+    await rows.filter({ hasText: legacy.title }).click()
+    await dialog.waitFor()
+    await checkDetail(dialog, legacy)
+    await checkProject(legacy)
+    await nav('Radar')
+  }
   assert.deepEqual(errors, [])
   console.log(
     'OK · Radar de EE. UU., guardadas, fuentes, Markdown, borradores locales y móvil. Sin consultas externas.',

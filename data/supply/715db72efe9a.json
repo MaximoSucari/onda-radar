@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "Fourthwall",
+    "item": "Econscious EC8000 · Tote estampada de algodón orgánico",
+    "url": "https://products.fourthwall.com/econscious-eco-friendly-tote-bag",
+    "us": "Despacho disponible desde EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 15.56
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar. La ficha no indica un plazo regular para este producto.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Tarifa inicial de la versión estampada, con asas de 24,5″. Confirmar si imprimir dos caras tiene un cargo adicional.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Printify",
+    "item": "Econscious EC8000 · Tote de algodón orgánico con impresión DTG",
+    "url": "https://printify.com/app/products/1920/econscious/eco-tote-bag/",
+    "us": "Printify Choice · Proveedores en EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 15.86
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de 1,3 días según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Confirmar color, área de impresión y tarifa final por cara. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-tote-bags/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

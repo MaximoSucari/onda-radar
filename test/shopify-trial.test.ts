@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { test, type TestContext } from 'node:test'
-import { shopifyDraftRoutes } from '../server/shopify-draft.ts'
+import { shopifyDraftRoutes, shopifyLive } from '../server/shopify-draft.ts'
 
 // This executable and every file it can read are test fixtures. The real Shopify
 // CLI and the user's store configuration are never used.
@@ -40,6 +40,14 @@ if(op==='CheckDraftTarget'){
  assert.equal(vars.filter,'sku:"'+variant.sku+'"')
  data={shop:cfg.shop,currentAppInstallation:{accessScopes:cfg.scopes.map(handle=>({handle}))},
    productVariants:{nodes:[],pageInfo:{hasNextPage:false}}}
+}else if(op==='ReadOndaProduct'){
+ assert.equal(vars.filter,'sku:"'+variant.sku+'"')
+ assert.equal(q.startsWith('query '),true)
+ const item={...variant,sku:cfg.liveSku,inventoryQuantity:0,inventoryPolicy:'DENY',product:{
+  ...product,title:'The Handoff Board',description:'Concept images.',handle:'the-handoff-board',publishedAt:null,onlineStoreUrl:null,
+  media:{nodes:[{status:'READY'}]}
+ }}
+ data={shop:{...cfg.shop,name:'Demo'},productVariants:{nodes:cfg.liveSku?[item]:[]}}
 }else if(op==='OndaTestLocations'){
  data={locations:{nodes:[location]}}
 }else if(op==='StageOndaImages'){
@@ -50,14 +58,16 @@ if(op==='CheckDraftTarget'){
  }]}}
 }else if(op==='CreateOndaDraft'){
  assert.equal(vars.input.status,'DRAFT')
- assert.equal(vars.input.variants[0].published,false)
- assert.equal(vars.input.variants[0].inventoryQuantities[0].quantity,100)
+ assert.equal(Object.hasOwn(vars.input.variants[0],"published"),false)
+ assert.equal(vars.input.variants[0].inventoryItem.tracked,true)
+ assert.equal(vars.input.variants[0].inventoryPolicy,'DENY')
+ assert.equal(vars.input.variants[0].inventoryQuantities[0].quantity,cfg.units)
  assert.equal(vars.input.files.length,1)
  assert.equal(vars.input.id,undefined)
  data={productSet:{userErrors:[],product:{...product,variants:{nodes:[variant]}}}}
 }else if(op==='VerifyOndaDraft'){
  data={product:{...product,publishedAt:null,media:{nodes:[{id:'i1',mediaContentType:'IMAGE',status:'READY'}]},
-  variants:{nodes:[{...variant,inventoryItem:{tracked:true,inventoryLevel:{location,quantities:[{name:'available',quantity:100}]}}}]}}}
+  variants:{nodes:[{...variant,inventoryItem:{tracked:true,inventoryLevel:{location,quantities:[{name:'available',quantity:cfg.units}]}}}]}}}
 }else throw Error('Unexpected command')
 process.stdout.write(JSON.stringify({data,extensions:{}}))
 `
@@ -73,7 +83,7 @@ type Output = {
     trial?: boolean
     token?: string
     status?: string
-    inventory?: { trial?: boolean }
+    inventory?: { trial?: boolean; units?: number }
   }
 }
 async function trial(t: TestContext) {
@@ -89,14 +99,21 @@ async function trial(t: TestContext) {
     shopId: 'gid://shopify/Shop/101',
     expiresAt: Date.now() + 300000,
   }
-  const save = () => writeFile(config, JSON.stringify(pin), { mode: 0o600 })
+  const save = (allowBasic?: true) =>
+    writeFile(config, JSON.stringify({ ...pin, allowBasic }), { mode: 0o600 })
   const shop = {
     id: pin.shopId,
     myshopifyDomain: pin.store,
     currencyCode: 'USD',
     plan: { publicDisplayName: 'Trial', partnerDevelopment: false },
   }
-  const data = { shop, fail: false, scopes: ['write_files', 'write_products', 'write_inventory'] }
+  const data = {
+    shop,
+    units: 100,
+    liveSku: product.sku,
+    fail: false,
+    scopes: ['write_files', 'write_products', 'write_inventory'],
+  }
   const calls = async () => readFile(join(root, 'calls'), 'utf8').catch(() => '')
   const uploads: string[] = []
   t.mock.method(globalThis, 'fetch', async (url: URL, init: RequestInit) => {
@@ -141,7 +158,11 @@ async function trial(t: TestContext) {
     assert.equal(body.inventory?.trial, true)
     return { token: body.token, product, inventory: body.inventory, confirm: true, confirmMedia: true }
   }
-  return { call, save, config, pin, shop, calls, data, uploads, review, receipts }
+  async function live(sku = product.sku) {
+    await writeFile(join(root, 'mock.json'), JSON.stringify(data), { mode: 0o600 })
+    return shopifyLive(sku, root)
+  }
+  return { call, live, save, config, pin, shop, calls, data, uploads, review, receipts }
 }
 test('El transporte CLI requiere una autorización local privada, vigente y con dominio e ID válidos', async (t) => {
   const { call, pin, config, save, calls } = await trial(t)
@@ -155,6 +176,8 @@ test('El transporte CLI requiere una autorización local privada, vigente y con 
     { store: 'bad.example.org' },
     { shopId: '1' },
     { execute: 'command' },
+    { allowBasic: 'true' },
+    { allowBasic: true, allowWrite: true },
   ]) {
     await writeFile(config, JSON.stringify({ ...pin, ...patch }))
     assert.equal((await call('/review', full)).status, 409)
@@ -163,7 +186,7 @@ test('El transporte CLI requiere una autorización local privada, vigente y con 
   assert.deepEqual((await call()).body, { configured: true, store: pin.store, trial: true })
   assert.equal(await calls(), '')
 })
-test('CLI valida Trial, ID, dominio, permisos y moneda antes de aprobar. Nunca usa una cuenta de producción', async (t) => {
+test('Sin autorización adicional la CLI valida Trial, ID, dominio, permisos y moneda antes de aprobar', async (t) => {
   const { call, save, shop, pin, calls, data, uploads } = await trial(t)
   await save()
   for (const name of ['Plus Trial', 'Basic', 'Development', '']) {
@@ -187,6 +210,89 @@ test('CLI valida Trial, ID, dominio, permisos y moneda antes de aprobar. Nunca u
   assert.equal((await call('/review', full)).status, 502)
   assert.doesNotMatch(await calls(), /Stage|Create/)
   assert.equal(uploads.length, 0)
+})
+test('Con permiso Basic solo admite borradores con imágenes, inventario rastreado y stock cero en ambos planes', async (t) => {
+  const { call, save, data, shop, pin, uploads, receipts } = await trial(t)
+  const zero = { ...full, inventory: { ...full.inventory, units: 0 } }
+  await save()
+  assert.equal((await call('/review', zero)).status, 400)
+  await save(true)
+  data.units = 0
+  assert.deepEqual((await call()).body, { configured: true, store: pin.store, trial: true, zeroStock: true })
+  for (const plan of ['Trial', 'Basic']) {
+    shop.plan.publicDisplayName = plan
+    assert.equal((await call('/review', product)).status, 400)
+    assert.equal((await call('/review', full)).status, 400)
+    const { body, status } = await call('/review', zero)
+    assert.equal(status, 200)
+    assert.equal(body.inventory?.units, 0)
+    assert.equal(
+      (
+        await call('/create', {
+          token: body.token,
+          product,
+          inventory: { ...body.inventory, units: 1 },
+          confirm: true,
+          confirmMedia: true,
+        })
+      ).status,
+      409,
+    )
+  }
+  const approved = async () => {
+    const { body } = await call('/review', zero)
+    return { token: body.token, product, inventory: body.inventory, confirm: true, confirmMedia: true }
+  }
+  const before = await approved()
+  await save()
+  assert.equal((await call('/create', before)).status, 409)
+  assert.equal(uploads.length, 0)
+  await save(true)
+  const created = await call('/create', await approved())
+  assert.equal(created.status, 200)
+  assert.equal(created.body.status, 'DRAFT')
+  assert.equal(created.body.inventory?.units, 0)
+  assert.equal(uploads.length, 1)
+  const proof = JSON.parse(await readFile(join(receipts, 'proof-' + full.inventory.ideaId + '.json'), 'utf8'))
+  assert.equal(proof.units, 0)
+})
+test('La consulta de producto usa solo lectura, exige el SKU exacto y comprueba el perfil, la tienda y el plan', async (t) => {
+  const { live, save, data, shop, pin, calls, uploads } = await trial(t)
+  await assert.rejects(live(), { status: 409 })
+  await save()
+  await assert.rejects(live('ONDA-8BAD003C3674 OR status:active'), { status: 400 })
+  assert.equal(await calls(), '')
+  shop.plan.publicDisplayName = 'Basic'
+  await assert.rejects(live(), { status: 409 })
+  await save(true)
+  const result = await live()
+  assert.deepEqual(result.shop, {
+    name: 'Demo',
+    myshopifyDomain: pin.store,
+    currencyCode: 'USD',
+    plan: { publicDisplayName: 'Basic' },
+  })
+  assert.equal(result.productVariants.nodes[0].inventoryQuantity, 0)
+  assert.equal(result.productVariants.nodes[0].product.media.nodes[0].status, 'READY')
+  data.liveSku = ''
+  assert.deepEqual((await live()).productVariants.nodes, [])
+  data.liveSku = 'ONDA-AAAAAAAAAAAA'
+  await assert.rejects(live(), { status: 409 })
+  data.liveSku = product.sku
+  shop.id = 'gid://shopify/Shop/102'
+  await assert.rejects(live(), { status: 409 })
+  shop.id = pin.shopId
+  shop.plan.publicDisplayName = 'Plus'
+  await assert.rejects(live(), { status: 409 })
+  data.fail = true
+  await assert.rejects(live(), { status: 502 })
+  assert.equal(uploads.length, 0)
+  assert.ok(
+    (await calls())
+      .trim()
+      .split('\n')
+      .every((op) => op === 'ReadOndaProduct'),
+  )
 })
 test('Si vence la autorización o cambia el tipo de tienda tras revisar, el permiso no sirve para guardar', async (t) => {
   const { call, save, review, pin, shop, calls, uploads } = await trial(t)

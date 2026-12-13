@@ -1,3 +1,4 @@
+import { marketEntry } from './markets.ts'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   ArrowLeft,
@@ -32,6 +33,9 @@ import {
   campaign,
   currentBrief,
   day,
+  marketBackdrop,
+  marketPhoto,
+  marketTile,
   networks,
   photoIndex,
   suggestions,
@@ -67,7 +71,34 @@ type RecordOfDraft = { fingerprint: string; result: Receipt }
 const icons = { tiktok: Music2, instagram: Instagram, youtube: Youtube }
 const variants = [Film, Sparkles, SlidersHorizontal]
 const names = ['Apertura', 'Uso', 'Resultado']
-export function Photo({ o }: { o: Opportunity }) {
+export function Photo({ o, detail = false }: { o: Opportunity; detail?: boolean }) {
+  const original = marketEntry(o.id)
+  if (original)
+    return (
+      <img
+        src={'/concepts/' + original.slug + '.svg'}
+        alt={original.title + ' · Ilustración conceptual'}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }}
+      />
+    )
+  const frame = marketPhoto(o.en, detail)
+  if (frame) {
+    const sheet = marketTile * 3
+    const offset = (n: number) => (n * 100) / (sheet - frame.width) + '%'
+    const zoom = (sheet * 100) / frame.width + '%'
+    return (
+      <span
+        className={detail ? 'market-photo market-detail' : 'market-photo'}
+        role="img"
+        aria-label={o.title + (detail ? ' · Detalle del concepto' : ' · Imagen conceptual')}
+        style={{
+          backgroundColor: marketBackdrop(o.en),
+          backgroundSize: zoom + ' ' + zoom,
+          backgroundPosition: offset(frame.left) + ' ' + offset(frame.top),
+        }}
+      />
+    )
+  }
   if (o.en === 'Family Handoff Board')
     return (
       <img
@@ -652,7 +683,7 @@ export function CampaignStudio({
           </div>
           <div className="story-grid">
             <div className="portrait">
-              <Photo o={o} />
+              <Photo o={o} detail={selected === 1} />
               <div className="story-cover">
                 <div className="scene-ticks">
                   {b.shots.map((_, i) => (

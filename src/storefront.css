@@ -92,6 +92,12 @@
   outline: 2px solid var(--cobalt);
   outline-offset: 3px;
 }
+.sf-concept {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #5b5d6a;
+}
 .sf-eyebrow {
   display: flex;
   align-items: center;

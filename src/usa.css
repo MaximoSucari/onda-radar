@@ -415,3 +415,9 @@
     display: none;
   }
 }
+
+.usa .product-photo {
+  position: relative;
+  overflow: hidden;
+  background: #f6f7fa;
+}

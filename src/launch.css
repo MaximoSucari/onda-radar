@@ -199,6 +199,39 @@
 .mock-fallback .sector-art {
   width: 60%;
 }
+.market-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.market-photo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-image: url('/market.png');
+  background-repeat: no-repeat;
+  background-size: inherit;
+  background-position: inherit;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+.market-photo.market-detail::after {
+  width: max(100cqw, 100cqh);
+  mask-image: none;
+}
+@container (aspect-ratio < 1) {
+  .market-photo::after {
+    mask-image: linear-gradient(transparent, black 1.6%, black 98.4%, transparent);
+  }
+}
+@container (aspect-ratio > 1) {
+  .market-photo::after {
+    mask-image: linear-gradient(90deg, transparent, black 1.6%, black 98.4%, transparent);
+  }
+}
 .story-cover {
   position: absolute;
   inset: 0;

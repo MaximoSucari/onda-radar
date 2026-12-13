@@ -1,0 +1,59 @@
+[
+  {
+    "vendor": "Printify",
+    "item": "Accessory Pouch w T-bottom · Neceser con cierre y base ancha",
+    "url": "https://printify.com/app/products/357/generic-brand/accessory-pouch-w-t-bottom",
+    "us": "Ensamblado en EE. UU. con componentes de varios países",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 7.84
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de 2,1 días según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Poliéster sublimado con dos tamaños disponibles. Evitar tipografía pequeña. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-bags/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Art of Where",
+    "item": "Makeup Bag · Neceser estampado de 10″",
+    "url": "https://artofwhere.com/products/bags-and-totes/purses-and-pouches/makeup-bags",
+    "us": "Despacho de pedidos para EE. UU. desde Champlain, NY",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 6,
+    "tiers": [
+      {
+        "from": 6,
+        "price": 13.65
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Para 1 a 5 unidades estima 6,2 días hábiles de producción. El proveedor indica 3 días adicionales por cada 6 artículos. Tránsito estándar en EE. UU. de 3 a 6 días hábiles.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Precio mayorista por unidad para seis o más del mismo diseño y tamaño. Venta directa por USD 23 o dropshipping a USD 18 antes del transporte. El tirador adicional cuesta USD 1,50.",
+    "sources": [
+      "https://artofwhere.com/info/production-and-shipping"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { dashboardPath, dollars, loadShop, totals, type PilotShop, type PilotOrder } from './commerce.ts'
 import type { Opportunity } from './research.ts'
-import { networks } from './campaign.ts'
+import { marketPhoto, networks } from './campaign.ts'
 import { Art, Wordmark } from './store-visuals.tsx'
 import { hosted } from './hosted.ts'
 import './storefront.css'
@@ -55,13 +55,17 @@ export function Storefront({
   const l = p.listing
   const goods = p.minLot > 0
   const stock = c?.available ?? totals(shop).remaining
-  const gallery = c ? c.images.length > 1 : o.en === 'Family Handoff Board'
+  const concept = !!marketPhoto(o.en)
+  const gallery = c ? c.images.length > 1 : o.en === 'Family Handoff Board' || concept
   function imageOf(mode = false) {
     return c ? (
       <img
         className="pf-art"
         src={c.images[mode ? 1 : 0]}
-        alt={l.title + (mode ? ' · alternate view' : '')}
+        alt={
+          l.title +
+          (concept ? (mode ? ' · Concept detail' : ' · Concept image') : mode ? ' · alternate view' : '')
+        }
       />
     ) : (
       <Art o={o} life={mode} />
@@ -128,7 +132,7 @@ export function Storefront({
                   {[false, true].map((mode, i) => (
                     <button
                       aria-pressed={life === mode}
-                      aria-label={i ? 'See it in use' : 'Product view'}
+                      aria-label={i ? (concept ? 'See design detail' : 'See it in use') : 'Product view'}
                       key={i}
                       onClick={() => change(mode)}
                     >
@@ -136,6 +140,9 @@ export function Storefront({
                     </button>
                   ))}
                 </div>
+              )}
+              {concept && (
+                <p className="sf-concept">Concept images · Colors and details may change after sampling.</p>
               )}
             </div>
             <div className="sf-info">

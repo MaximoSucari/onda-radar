@@ -14,6 +14,9 @@ type Entry = {
 
 // US publications, not a guarantee that every story is about the domestic market.
 const sources = [
+  ['Vogue', 'Indumentaria', 'https://www.vogue.com/feed/rss'],
+  ['GQ', 'Indumentaria', 'https://www.gq.com/feed/rss'],
+  ['Glamour', 'Indumentaria', 'https://www.glamour.com/feed/rss'],
   ['Whole Dog Journal', 'Mascotas', 'https://www.whole-dog-journal.com/feed/'],
   ['Apartment Therapy', 'Hogar', 'https://www.apartmenttherapy.com/main.rss'],
   ['Motherly', 'Crianza', 'https://mother.ly/feed/'],
@@ -21,17 +24,13 @@ const sources = [
   ['Condé Nast Traveler', 'Viajes', 'https://www.cntraveler.com/feed/rss'],
   ['Runner’s World', 'Deportes', 'https://www.runnersworld.com/rss/all.xml'],
   ['WIRED Gear', 'Tecnología', 'https://www.wired.com/feed/category/gear/latest/rss'],
-  ['Small Business Trends', 'Pequeños negocios', 'https://smallbiztrends.com/feed/'],
   ['Garden Betty', 'Jardinería', 'https://gardenbetty.com/feed/'],
   ['Bicycling', 'Movilidad', 'https://www.bicycling.com/rss/all.xml'],
   ['Make:', 'Hobbies', 'https://makezine.com/feed/'],
   ['Allure', 'Belleza', 'https://www.allure.com/feed/rss'],
-  ['Practical Ecommerce', 'Comercio electrónico', 'https://www.practicalecommerce.com/feed'],
   ['Family Handyman', 'Bricolaje', 'https://www.familyhandyman.com/feed/'],
   ['Eater', 'Cocina', 'https://www.eater.com/rss/index.xml'],
   ['The Verge', 'Tecnología', 'https://www.theverge.com/rss/index.xml'],
-  ['Petfood Industry', 'Mascotas', 'https://www.petfoodindustry.com/rss'],
-  ['Retail Dive', 'Pequeños negocios', 'https://www.retaildive.com/feeds/news/'],
   ['Bon Appétit', 'Cocina', 'https://www.bonappetit.com/feed/rss'],
 ] as const
 

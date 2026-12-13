@@ -61,7 +61,7 @@ async function width() {
   assert.ok(delta <= 1, 'Overflow ' + delta + 'px at ' + page.viewportSize().width)
 }
 try {
-  await page.goto(origin)
+  await page.goto(origin + '/?catalog=1')
   await page.locator('.entry button.cols').filter({ hasText: board.title }).click()
   await page.locator('.desktop-detail .supply-summary').click()
   await focus.waitFor()

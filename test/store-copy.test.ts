@@ -24,12 +24,35 @@ test('Cada ficha conserva el SKU físico y separa el precio y la entrega del tex
   }
 })
 
-test('La unidad ofrecida corresponde al producto, servicio o período de acceso de cada idea', () => {
+test('Cada producto se describe por unidad y distingue los accesorios ilustrativos', () => {
   const copy = (name: string) => storeCopy(ideas.find((o) => o.en === name)!)
+  for (const idea of ideas) {
+    const item = storeCopy(idea)
+    if (idea.en === 'Family Handoff Board') continue
+    assert.equal(item.title, idea.en)
+    assert.match(item.includes, /^One /)
+    assert.notEqual(item.brand, 'Onda')
+    assert.doesNotMatch(JSON.stringify(item), /leakproof|bounce.free|all phones|carry.on approved|quilted/i)
+  }
+  assert.match(copy('Sunset Graphic Tee').description, /terracotta sun.*mountain.*back/)
+  assert.match(copy('Croissant Dad Hat').description, /croissant.*pine green/)
+  assert.match(copy('Market Tomato Tote').includes, /cotton.*tomato/)
+  assert.match(copy('Cherry Stripe Pouch').includes, /striped zip pouch/)
+  assert.match(copy('Coast Weekender').includes, /rope handles/)
+  assert.match(copy('Picnic Dog Bandana').includes, /dog bandana/)
+  assert.match(copy('Lilac Steel Tumbler').includes, /20 oz.*Straw shown for styling only/)
+  assert.match(copy('Cherry Crewneck').includes, /cherry embroidery/)
+  assert.match(copy('Pace Belt Bag').includes, /Phone shown for scale only/)
   const board = copy('Family Handoff Board')
   assert.equal(board.brand, 'Relay')
   assert.equal(board.title, 'The Handoff Board')
   assert.match(board.includes, /8\.5 × 11.*magnetic.*marker.*task cards/)
+  board.benefits[0] = 'Changed'
+  assert.notEqual(copy('Family Handoff Board').benefits[0], 'Changed')
+})
+
+test('Las propuestas anteriores mantienen su unidad comercial al reabrir un proyecto guardado', () => {
+  const copy = (en: string) => storeCopy({ ...ideas[0], en })
   assert.match(copy('Project Pause Trays').includes, /3 stackable trays/)
   assert.match(copy('Rebloom Care Tags').includes, /50 printed/)
   assert.match(copy('Screw Identification Card').includes, /One pocket/)
@@ -39,8 +62,6 @@ test('La unidad ofrecida corresponde al producto, servicio o período de acceso 
   assert.match(copy('Beverage Shelf Counter').includes, /One month.*one office fridge/)
   assert.match(copy('Shift Sales Reconciliation').includes, /One month.*one store/)
   assert.match(copy('Shared Finish Run Planner').includes, /One month.*one running club/)
-  board.benefits[0] = 'Changed'
-  assert.notEqual(copy('Family Handoff Board').benefits[0], 'Changed')
 })
 
 test('Las ideas nuevas reutilizan su título y gancho en inglés sin atribuirles especificaciones de otra marca', () => {

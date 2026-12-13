@@ -16,6 +16,7 @@ import { storeCopy } from '../src/store-copy.ts'
 import { assumptions, estimate, type Vendor } from '../src/supply.ts'
 
 const { ideas }: ResearchRun = JSON.parse(readFileSync('data/ultimo-informe.json', 'utf8'))
+const archive: ResearchRun = JSON.parse(readFileSync('data/archivo-usa.json', 'utf8'))
 const vendors = (id: string): Vendor[] => JSON.parse(readFileSync('data/supply/' + id + '.json', 'utf8'))
 const creative = (idea: Opportunity) => ({
   channel: 'tiktok' as const,
@@ -125,12 +126,33 @@ test('Una cotización con entrega confirmada usa su plazo en la reposición', ()
   assert.equal(demo.source, 'estimate')
 })
 
+test('Las alternativas bajo demanda conservan el precio de prueba y el costo de cada lote en el simulador', () => {
+  const products = ideas.filter((o) => o.id !== flagship)
+  assert.equal(products.length, 9)
+  for (const product of products) {
+    const a = assumptions(product, 200)
+    const offers = vendors(product.id)
+    assert.ok(offers.length >= 2)
+    for (const offer of offers) {
+      const comparison = estimate(offer, a)
+      assert.ok(comparison)
+      const selected = makePlan(product, a, creative(product), { vendor: offer })
+      assert.equal(selected.vendor, offer.vendor)
+      assert.equal(selected.price, product.price)
+      assert.equal(selected.purchase, comparison.purchase)
+      assert.equal(selected.units, comparison.capacity)
+      assert.equal(outcome(selected, a.sales).profit, comparison.profit)
+    }
+  }
+})
+
 for (const [id, kind, cost, cash, payback] of [
   ['85199446ca18', 'Software', 12, 540, 9],
   ['78920c43f383', 'Servicio', 79, -33.5, null],
 ] as const) {
   test(kind + ' descuenta el costo del proveedor una sola vez y no capitaliza inventario', () => {
-    const idea = ideas.find((i) => i.id === id)!
+    const idea = archive.ideas.find((i) => i.id === id)!
+    assert.equal(idea.kind, kind)
     const a = assumptions(idea, 200)
     const p = makePlan(idea, a, creative(idea), { vendor: vendors(id)[0] })
     assert.equal(p.units, a.sales)

@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "Printify",
+    "item": "Comfort Colors 1717 · Remera de 6,1 oz teñida en prenda",
+    "url": "https://printify.com/app/products/706/comfort-colors/unisex-garment-dyed-t-shirt/",
+    "us": "Printify Choice · Proveedores en EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 12.65
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de menos de 1 día según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Algodón preencogido y calce relajado. Confirmar talles, color y técnica para el diseño final. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/make-your-own-shirt/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Fourthwall",
+    "item": "Comfort Colors 1717 · Remera estampada de 6,1 oz",
+    "url": "https://products.fourthwall.com/comfort-colors-garment-dyed-heavyweight-t-shirt-dtg?selectedColor=White",
+    "us": "Despacho disponible desde EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 15.45
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar. La ficha no indica un plazo regular para este producto.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Precio desde para impresión bajo demanda. Confirmar variante, color y ubicación de la estampa.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

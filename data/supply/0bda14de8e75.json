@@ -1,0 +1,45 @@
+[
+  {
+    "vendor": "Gramco School Supplies",
+    "item": "Fun Express 48968 · 12 máscaras de cartulina de animales para colorear",
+    "url": "https://gramcoschoolsupplies.com/products/cardboard-color-your-own-zoo-animal-masks-12-pkg",
+    "us": "Brooklyn, Nueva York",
+    "basis": "component",
+    "pack": 12,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [{ "from": 1, "price": 7.99 }],
+    "setup": null,
+    "freight": null,
+    "lead": "Despacho en 1 a 3 días hábiles para artículos en stock. Confirmar tránsito a Orlando.",
+    "stage": "dispatch",
+    "daysMin": 1,
+    "daysMax": 3,
+    "note": "Una máscara por invitado. El pack trae elásticos y requiere armado. Se usa el precio regular de USD 7,99 por docena. La oferta de USD 6,99 puede vencer. Faltan marcadores, cola de animal, guía y empaque individual.",
+    "sources": [
+      "https://gramcoschoolsupplies.com/policies/shipping-policy",
+      "https://gramcoschoolsupplies.com/pages/about-us"
+    ],
+    "checked": "2026-12-13"
+  },
+  {
+    "vendor": "Staples",
+    "item": "Educraft GP980 · 24 máscaras de cartón de animales con materiales para decorar",
+    "url": "https://www.staples.com/educraft-animal-color-me-masks-craft-kit-24-pack/product_13078",
+    "us": "Framingham, Massachusetts",
+    "basis": "component",
+    "pack": 24,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [{ "from": 1, "price": 36.79 }],
+    "setup": null,
+    "freight": null,
+    "lead": "Confirmar plazo y flete al ingresar el código postal de Orlando.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Una máscara por invitado. El pack incluye elástico, marcadores e instrucciones de uso grupal. Verificar si alcanza para repartir los marcadores. Falta cotizar la cola de animal, la guía individual y el empaque.",
+    "sources": ["https://www.staples.com/sbd/content/about/investorcontact"],
+    "checked": "2026-12-13"
+  }
+]

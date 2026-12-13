@@ -1,38 +1,35 @@
 # Oportunidades de negocio en Estados Unidos
 
-Investigación del 13 de diciembre de 2026 · 14:47 UTC
+Investigación del 13 de diciembre de 2026 · 21:02 UTC
 
-**334 señales únicas reunidas** · **180 seleccionadas para el análisis** · **21 citadas**
+**138 señales únicas reunidas** · **92 seleccionadas para el análisis** · **30 citadas**
 
 | Canal | Señales reunidas | Señales citadas | Cobertura |
 | --- | ---: | ---: | --- |
-| RSS | 206 | 12 | Disponible |
-| Monid · TikTok | 100 | 6 | Disponible |
-| Monid · Reddit | 2 | 1 | Parcial · Error de consulta |
-| Monid · YouTube | 14 | 1 | Disponible |
-| Web | 12 | 1 | Disponible |
+| Monid · TikTok | 101 | 15 | Disponible |
+| Monid · Reddit | 28 | 9 | Disponible |
+| Monid · YouTube | 8 | 5 | Disponible |
+| RSS | 1 | 1 | Disponible |
 
 Las publicaciones sugieren problemas que vale la pena investigar. La ubicación de los compradores y su disposición a pagar quedan por validar. Los precios en USD son hipótesis para el piloto.
 
-## 1. Registro de ventas por turno
+## 1. Remera amplia con estampa de montaña
 
-**Pequeños negocios** · Software · Precio de prueba **USD 49**
+**Indumentaria** · Producto · Precio de prueba **USD 38**
 
-- **Quién paga** · Comercios estadounidenses con personal temporario que trabaja por comisión.
-- **Problema** · Consolidar ventas y asignarlas a cada turno en planillas complica el cierre de temporada.
-- **Oferta** · Aplicación que importa ventas, las asigna a turnos y señala operaciones sin responsable antes del cierre administrativo.
-- **Cómo se cobra** · USD 49 por establecimiento durante el primer mes de prueba.
-- **Qué sugieren las fuentes** · Un negocio de California busca reemplazar planillas para gestionar hasta 60 temporarios, lo que sugiere una oportunidad en la conciliación operativa.
-- **Experimento de siete días** · En siete días, ofrecer una demostración a 15 comercios por correo y seguir si dos pagan por procesar una semana de ventas.
-- **Riesgo** · El sistema de ventas existente podría resolver la asignación con una configuración sencilla.
+- **Quién paga** · Quienes arman looks para recitales y salidas de fin de semana con una remera amplia y jeans.
+- **Problema** · En una foto plana cuesta saber dónde cae la manga y cuánto se ve del dibujo cuando la remera está puesta.
+- **Oferta** · Remera de algodón gris carbón con calce holgado. Al darse vuelta aparece un sol terracota sobre una montaña, estampado en la espalda.
+- **Cómo se cobra** · Por remera estampada bajo demanda. Confirmar el costo de impresión en la espalda para el color elegido y reservar margen para cambios de talle.
+- **Qué sugieren las fuentes** · En TikTok se muestran remeras gráficas con las mangas dobladas y combinadas con jeans para recitales. Un tutorial de YouTube enseña a modificar el calce. Falta probar si la estampa de montaña convence.
+- **Experimento de siete días** · Filmar un giro frente al espejo y una segunda toma con las mangas dobladas. Enviar desde TikTok a una ficha con medidas y precio. Seguir si al menos 5 de cada 100 visitas de EE. UU. agregan la remera al carrito.
+- **Riesgo** · El calce relajado del modelo base puede diferir del corte cuadrado de la foto. Medir una muestra antes de ofrecer talles.
 
 **Fuentes de la propuesta**
 
-- [Un negocio de California quiere reemplazar planillas para liquidar sueldos y comisiones de hasta 60 trabajadores temporarios.](https://www.reddit.com/r/smallbusiness/comments/1xy9pfi/looking_for_payroll_service_recommendations_for/) · Reddit · Web · 17 de noviembre de 2026
-
-**Comparación en EE. UU. · Revisión manual del 13 de diciembre de 2026**
-
-Homebase ofrece turnos e integración con el punto de venta. Su plan Essentials figura a USD 30 mensuales por local. Para defender USD 49, medí cuántas ventas sin responsable logra resolver el piloto y cuánto tiempo ahorra al cierre. [Homebase · Planes](https://www.joinhomebase.com/pricing)
+- [A little streetwear with a girly twist. 😍 I styled this oversized graphic shirt with the sleeves tucked in for a more feminine look. \#graphictees \#streetwear \#StreetFashion \#OOTD \#outfitinspo](https://www.tiktok.com/@milohnoelle/video/7718432076017503518) · TikTok · Monid · 12 de diciembre de 2026
+- [For all my MW fans\! 🤠🎶 This oversized graphic tee from PacSun is perfect for concerts, country music lovers, and casual everyday outfits. Pair it with your favorite jeans, leggings, or boots for tha](https://www.tiktok.com/@designerkimmy/video/7717433952486673677) · TikTok · Monid · 9 de diciembre de 2026
+- [BASIC TO BADDIE: EASY WAYS TO ALTER GRAPHIC TEES](https://www.youtube.com/watch?v=dQ5jUaUXs1I) · YouTube · Monid · 8 de diciembre de 2026
 
 ## 2. Relevos para la hora difícil
 
@@ -56,147 +53,146 @@ Homebase ofrece turnos e integración con el punto de venta. Su plan Essentials 
 
 Target ofrece un mazo para repartir tareas domésticas, con precio de lista sugerido de USD 22. Probaría si ver de un vistazo quién toma el próximo relevo justifica gastar USD 24 en un tablero. [Target · The Fair Play Deck](https://www.target.com/p/-/A-92456393)
 
-## 3. Plantilla para identificar tornillos
+## 3. Gorra con croissant bordado
 
-**Bricolaje** · Producto · Precio de prueba **USD 12**
+**Moda** · Producto · Precio de prueba **USD 38**
 
-- **Quién paga** · Aficionados estadounidenses a la carpintería que compran tornillos sueltos.
-- **Problema** · Dos tornillos de igual longitud nominal pueden parecer distintos y las cabezas similares dificultan elegir la punta correcta.
-- **Oferta** · Plantilla de bolsillo con referencias de medición por cabeza, perfiles de puntas y ejemplos de rosca completa y parcial para carpintería.
-- **Cómo se cobra** · USD 12 por plantilla individual resistente al uso en taller.
-- **Qué sugieren las fuentes** · Dos publicaciones muestran confusiones de medición e identificación y una guía explica diferencias de rosca, lo que respalda probar una referencia física conjunta.
-- **Experimento de siete días** · En siete días, ofrecer prototipos en dos talleres comunitarios y seguir si cinco de 20 participantes compran después de identificar tres muestras.
-- **Riesgo** · Una regla y las referencias gratuitas del comercio podrían resultar suficientes.
-
-**Fuentes de la propuesta**
-
-- [Have you been measuring your screws wrong? These fixings are both 60mm set screws, so why is one clearly longer than the other? Believe it or not, not all bolts, screws and fasteners are measured in t](https://www.tiktok.com/@fixandfast/video/7717761395898731779) · TikTok · Monid · 10 de diciembre de 2026
-- [Each screw head fixes the way the last one fails. Slotted, Phillips, Pozidriv, hex, Torx: one problem, five answers. Spot a Pozidriv by the four small tick marks between the arms of the cross. A Phill](https://www.tiktok.com/@neo__441/video/7718360295722339617) · TikTok · Monid · 12 de diciembre de 2026
-- [Are You Using the Wrong Screw? Why Some Are Fully Threaded and Others Aren’t](https://www.familyhandyman.com/article/fully-partially-threaded-screws/) · Family Handyman · RSS · 10 de diciembre de 2026
-
-**Comparación en EE. UU. · Revisión manual del 13 de diciembre de 2026**
-
-Home Depot muestra un medidor plástico para pernos a USD 5,30. A USD 12, la plantilla para carpintería debería reducir los errores al distinguir puntas y tipos de rosca. Compararía ambas con las mismas tres muestras. [The Home Depot · Everbilt](https://www.homedepot.com/p/Everbilt-12-in-Plastic-Bolt-Gauge-801004/204276636)
-
-## 4. Bandejas para proyectos en pausa
-
-**Hogar** · Producto · Precio de prueba **USD 32**
-
-- **Quién paga** · Personas en Estados Unidos que hacen manualidades en mesas de uso compartido.
-- **Problema** · Guardar un proyecto inconcluso obliga a desarmar materiales que después cuesta volver a reunir.
-- **Oferta** · Juego de tres bandejas apilables con tapa, divisores móviles y una ficha para recordar el próximo paso de cada proyecto.
-- **Cómo se cobra** · USD 32 por juego de tres bandejas con divisores y fichas.
-- **Qué sugieren las fuentes** · TikTok relaciona manualidades con desorden y YouTube y una nota editorial describen superficies y espacios de guardado saturados, lo que sugiere probar almacenamiento por proyecto.
-- **Experimento de siete días** · En siete días, armar una muestra con bandejas existentes y ofrecerla en grupos de manualidades, con continuidad si se reciben cinco reservas pagas entre 25 interesados.
-- **Riesgo** · Las cajas comunes podrían ofrecer suficiente comodidad a un precio menor.
+- **Quién paga** · Personas que buscan un regalo chico para alguien que siempre propone salir a desayunar.
+- **Problema** · Un regalo con iniciales requiere personalizar cada pedido. Un dibujo compartido puede recordar el mismo ritual sin pedir datos al cliente.
+- **Oferta** · Gorra verde pino de perfil bajo con ajuste trasero y un pequeño croissant bordado en hilo crema sobre la visera.
+- **Cómo se cobra** · Por gorra con un bordado delantero. Cotizar la digitalización del dibujo y confirmar el color disponible antes de calcular el margen.
+- **Qué sugieren las fuentes** · Hay publicaciones de gorras con motivos de comida y un testimonio sobre una gorra de regalo. La oferta de bordado en YouTube es promocional. Queda por medir el interés por un croissant sin iniciales.
+- **Experimento de siete días** · En un Reel, pasar de un croissant en la bolsa al mismo dibujo en la gorra. Probar un segundo video con el bordado en primer plano. Avanzar si hay 4 inicios de checkout por cada 100 visitas de EE. UU. con el precio visible.
+- **Riesgo** · Un bordado muy chico puede perder los pliegues del croissant. Las gorras comparadas también difieren en el desgaste de la visera.
 
 **Fuentes de la propuesta**
 
-- [Pretty sure the Venn Diagram between people with crafting obsessions and clutter problems is a circle so here is a hack that literally changed my life and how I attack clutter. Fellow ADHDers, this on](https://www.tiktok.com/@nocountcrochet_/video/7717363937183927573) · TikTok · Monid · 9 de diciembre de 2026
-- [Fighting for Breathing Room in a Cluttered Kitchen 🫨🧘‍♀️](https://www.youtube.com/watch?v=_fPg7jNDdRA) · YouTube · Monid · 13 de diciembre de 2026
-- [His 6 Tips Transformed My Overstuffed Cabinet, and Now I Have Room to Spare](https://www.apartmenttherapy.com/organizing-pro-tips-declutter-cabinet-37701362) · Apartment Therapy · RSS · 13 de diciembre de 2026
+- [Snack energy, but make it a hat 🍟🐺🍊🥞 Embroidered dad hats with animals who have strong opinions about food. Which one are you? Shop: Stitch And Critter on Etsy (link in bio) \#dadhat \#embroideredha](https://www.tiktok.com/@stitchandcritter/video/7718457393817947414) · TikTok · Monid · 12 de diciembre de 2026
+- [My husband LOVED this dad hat for our announcement\! If your man loves camo \& being a dad he NEEDS\!\! 💚💛](https://www.tiktok.com/@kelsey_sharp/video/7717092205596249375) · TikTok · Monid · 9 de diciembre de 2026
+- [Free Cap Embroidery Until Christmas.](https://www.youtube.com/watch?v=Y3_OaPr8xhs) · YouTube · Monid · 10 de diciembre de 2026
 
-**Comparación en EE. UU. · Revisión manual del 13 de diciembre de 2026**
+## 4. Bolsa de lona con tomates ilustrados
 
-Michaels muestra cajas para manualidades a USD 9,99 por unidad. Tres suman USD 29,97 al precio minorista consultado. Sirven para preparar una muestra. Para vender el juego a USD 32 hace falta cotizar el conjunto al por mayor, con divisores y envío. [Michaels · Simply Tidy](https://www.michaels.com/shop/storage/craft-storage?brand=Simply+Tidy)
+**Accesorios** · Producto · Precio de prueba **USD 34**
 
-## 5. Salidas grupales por tiempo
-
-**Deportes** · Software · Precio de prueba **USD 19**
-
-- **Quién paga** · Clubes estadounidenses de corredores que organizan entrenamientos con ritmos distintos.
-- **Problema** · Una distancia fija puede dejar a los corredores más lentos entrenando mucho más tiempo que el resto.
-- **Oferta** · Planificador que convierte una duración común y los ritmos declarados en recorridos de ida y vuelta con horarios de reencuentro.
-- **Cómo se cobra** · USD 19 por club durante un mes de planificación.
-- **Qué sugieren las fuentes** · Una publicación cuestiona aplicar el mismo kilometraje a ritmos distintos y otra guía propone medir el nivel inicial, lo que sugiere organizar salidas por duración.
-- **Experimento de siete días** · En siete días, ofrecer un prototipo a 12 clubes por redes y seguir si dos pagan y organizan una salida con al menos tres ritmos.
-- **Riesgo** · Los coordinadores podrían resolverlo con un cronómetro y una hora de regreso acordada.
+- **Quién paga** · Quienes van a ferias de productores y usan la misma bolsa para las compras y las salidas por el barrio.
+- **Problema** · Compite con bolsas de supermercado muy económicas. Para pagar más, el comprador tiene que querer usar la estampa también fuera de la feria.
+- **Oferta** · Bolsa de algodón natural con asas largas y una ilustración botánica de tomates rojos en una cara, inspirada en los cajones de la feria.
+- **Cómo se cobra** · Por bolsa con impresión en una cara. Comparar la misma base de algodón y el costo de envío de una unidad.
+- **Qué sugieren las fuentes** · En Reddit alguien busca una bolsa de lona específica y otra persona destaca un estampado ilustrado. En TikTok se habla de límites de compra de otra marca. El atractivo del motivo de tomates sigue abierto.
+- **Experimento de siete días** · Mostrar en TikTok cómo la bolsa pasa del hombro al puesto de tomates y vuelve llena. Comparar contra una foto de estudio al mismo precio. Seguir si hay al menos 5 carritos por cada 100 visitas de EE. UU.
+- **Riesgo** · El interés por ediciones de marcas conocidas podría depender del precio bajo o la colección y no trasladarse a un diseño independiente.
 
 **Fuentes de la propuesta**
 
-- [This is a very cool look at training intensities for different speed runners. I can talk more about the upper zone work in this but please do not think that slower runners can do the same amount of mi](https://www.tiktok.com/@amywoodsfitness/video/7718093817039146271) · TikTok · Monid · 11 de diciembre de 2026
-- [Time Trials Provide the Perfect Way to Test Your Baseline Fitness—and Improve on It. Here’s How.](https://www.runnersworld.com/training/a74679567/time-trial-benefits-improvements/) · Runner’s World · RSS · 12 de diciembre de 2026
+- [Where can I get the Gap Waxed Canvas Tote Bag](https://www.reddit.com/comments/1y9o8ae/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [As a lover of ancient history, this new Versace tote bag with Roman fresco motif-printed canvas is making me rethink how I feel about Versace bags in general.](https://www.reddit.com/comments/1xzrvrk/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [Who got there set\! How many were you able to buy at once? My store was limit 3 \#canvastote\#traderjoe\#trendy\#traderjoesfinds](https://www.tiktok.com/@lizecsedy/video/7717058708701760799) · TikTok · Monid · 8 de diciembre de 2026
 
-## 6. Medición de abrigo empacado
+## 5. Neceser a rayas con base ancha
 
-**Viajes** · Servicio · Precio de prueba **USD 75**
+**Belleza** · Producto · Precio de prueba **USD 28**
 
-- **Quién paga** · Tiendas estadounidenses de indumentaria que venden abrigos para viajar.
-- **Problema** · Las fotos de un abrigo puesto dejan dudas sobre cuánto espacio ocupará en el equipaje.
-- **Oferta** · Servicio de medición que entrega fotos a escala, dimensiones y volumen de cada abrigo doblado con un procedimiento uniforme.
-- **Cómo se cobra** · USD 75 por lote inicial de cinco modelos medidos en una tienda.
-- **Qué sugieren las fuentes** · Una publicación señala el volumen incómodo de una campera y una reseña destaca otra por ocupar poco espacio, lo que sugiere comparar dimensiones reales.
-- **Experimento de siete días** · En siete días, preparar una ficha de muestra y ofrecerla a 15 tiendas por correo, con continuidad si dos contratan un lote.
-- **Riesgo** · Las diferencias entre talles y formas de doblado pueden volver poco representativa la medición.
-
-**Fuentes de la propuesta**
-
-- [awe I fricken love this jacket it’s just so bulky \#outfitinspo \#rippedjeans \#cool \#fyp \#ugg](https://www.tiktok.com/@avareeclittersparkles/video/7718524545136725278) · TikTok · Monid · 12 de diciembre de 2026
-- [The Lightweight, Packable Puffer Jacket of My Dreams](https://www.cntraveler.com/story/the-lightweight-packable-puffer-jacket-of-my-dreams) · Condé Nast Traveler · RSS · 12 de diciembre de 2026
-
-## 7. Conteo visual de bebidas
-
-**Tecnología** · Software · Precio de prueba **USD 15**
-
-- **Quién paga** · Administradores estadounidenses de oficinas pequeñas con heladeras de bebidas compartidas.
-- **Problema** · Un registro automático impreciso dificulta saber qué bebidas reponer antes de hacer un pedido.
-- **Oferta** · Aplicación que compara fotos de estantes con una grilla de posiciones y permite confirmar faltantes antes de generar la lista de reposición.
-- **Cómo se cobra** · USD 15 por heladera durante el primer mes.
-- **Qué sugieren las fuentes** · Una reseña cuestiona la precisión del seguimiento inteligente de una heladera de bebidas, lo que permite explorar una alternativa con confirmación manual.
-- **Experimento de siete días** · En siete días, probar una grilla interactiva con diez oficinas captadas por correo y seguir si dos pagan y completan tres conteos cada una.
-- **Riesgo** · Sacar fotos y corregir posiciones podría llevar más tiempo que contar directamente.
+- **Quién paga** · Quienes viajan con maquillaje y quieren encontrar los productos de uso diario sin vaciar el equipaje.
+- **Problema** · Las fotos de un neceser vacío dejan dudas sobre cuántos envases entran y si el cierre se traba al llenarlo.
+- **Oferta** · Neceser de base ancha con cierre superior y rayas verticales en rosa y rojo cereza, fácil de distinguir dentro de un bolso.
+- **Cómo se cobra** · Por neceser. Verificar tamaño y flete por unidad. La segunda tarifa de catálogo corresponde a un pedido mayorista de seis piezas iguales.
+- **Qué sugieren las fuentes** · Un TikTok destaca el estampado de un neceser. Un video de YouTube muestra cómo preparar el maquillaje para un viaje y una colaboración en TikTok pone el foco en la capacidad. Las rayas son una propuesta de diseño.
+- **Experimento de siete días** · Filmar en plano cenital qué entra en el neceser y cerrar la cremallera sin cortar la toma. Mostrar medidas y precio en la ficha. Seguir si 5 de cada 100 visitas desde Reels en EE. UU. lo agregan al carrito.
+- **Riesgo** · La capacidad y la estructura cambian entre modelos. La foto conceptual no confirma el acolchado ni el espacio interior.
 
 **Fuentes de la propuesta**
 
-- [Rocco Essential Fridge Review: Is the New Model Worth It?](https://www.wired.com/review/rocco-essential-fridge/) · WIRED Gear · RSS · 13 de diciembre de 2026
+- [my new makeup bag 🦌🪽 \#fawn \#deerprint \#makeupbag \#vintageaesthetic \#makeupclutch fawn deer print chic affordable storage makeup bag clutch princess vintage coquette shabby chic aesthetic](https://www.tiktok.com/@silkkittens/video/7716691161120869646) · TikTok · Monid · 7 de diciembre de 2026
+- [What I Pack In My Travel Makeup Bag \| Tips \& Tricks](https://www.youtube.com/watch?v=JOCTO6qEjPQ) · YouTube · Monid · 9 de noviembre de 2026
+- [Dover \#dagnedoverpartner 💗Wait until you see what fits 👀💗 I was pleasantly surprised by how much I could fit inside the Small Mila Toiletry Bag. I packed SO many of my beauty favorites, and there's](https://www.tiktok.com/@the_little_beannn/video/7716921635093155086) · TikTok · Monid · 8 de diciembre de 2026
 
-## 8. Calendario de segunda floración
+## 6. Bolso de escapada a rayas náuticas
 
-**Jardinería** · Producto · Precio de prueba **USD 35**
+**Viajes** · Producto · Precio de prueba **USD 68**
 
-- **Quién paga** · Viveros estadounidenses que venden plantas de interior de floración estacional.
-- **Problema** · Después de la primera floración, los compradores pueden confundir especies que requieren cuidados y tiempos diferentes.
-- **Oferta** · Etiquetas impresas por especie con calendario de cuidados posteriores a la floración y casilleros para registrar cambios visibles.
-- **Cómo se cobra** · USD 35 por lote de 50 etiquetas personalizadas para el vivero.
-- **Qué sugieren las fuentes** · Tres guías del mismo medio distinguen cuidados de amarilis, cactus festivos y orquídeas, lo que sugiere probar instrucciones específicas junto a cada maceta.
-- **Experimento de siete días** · En siete días, diseñar tres modelos y ofrecer muestras a 12 viveros por correo, con continuidad si dos compran un lote.
-- **Riesgo** · Los viveros podrían recibir instrucciones equivalentes incluidas con las plantas.
-
-**Fuentes de la propuesta**
-
-- [Amaryllis Care: How to Get Blooms Year After Year](https://gardenbetty.com/amaryllis/) · Garden Betty · RSS · 13 de diciembre de 2026
-- [Christmas Cactus Care: How to Keep Yours Alive for 100 Years](https://gardenbetty.com/christmas-cactus/) · Garden Betty · RSS · 10 de diciembre de 2026
-- [How to Care for Dendrobium Nobile Orchids (and Get Them to Rebloom)](https://gardenbetty.com/dendrobium-nobile-orchid/) · Garden Betty · RSS · 10 de diciembre de 2026
-
-## 9. Control de resúmenes de promociones
-
-**Comercio electrónico** · Servicio · Precio de prueba **USD 59**
-
-- **Quién paga** · Tiendas estadounidenses que envían promociones por correo electrónico.
-- **Problema** · Un resumen automático puede dejar afuera restricciones, fechas o condiciones esenciales de una promoción.
-- **Oferta** · Servicio que compara el correo original con resúmenes automáticos, marca omisiones y entrega una versión revisada para volver a probar.
-- **Cómo se cobra** · USD 59 por revisión de tres correos promocionales.
-- **Qué sugieren las fuentes** · Una publicación sectorial advierte que los asistentes pueden interpretar correos sin mostrarlos al comprador, lo que plantea una posible necesidad de revisión.
-- **Experimento de siete días** · En siete días, presentar una comparación de muestra a 20 tiendas por correo y seguir si dos pagan y se detecta una omisión relevante en cada lote.
-- **Riesgo** · Los resúmenes de prueba pueden diferir de los que recibe cada comprador.
+- **Quién paga** · Quienes se van dos noches en auto o tren y prefieren llevar un bolso blando en lugar de una valija.
+- **Problema** · Elegir el tamaño por una foto es difícil. Un bolso puede resultar incómodo si es muy grande o dejar afuera el segundo cambio de ropa.
+- **Oferta** · Bolso de fin de semana de base ancha, con franjas azul intenso y crema y dos asas de cuerda gruesa.
+- **Cómo se cobra** · Por bolso estampado. Medir el paquete y cotizar el envío antes de ofrecer una tarifa final, porque la diferencia entre precios base es pequeña.
+- **Qué sugieren las fuentes** · En Reddit se comparan materiales para viajes de dos noches y se consulta si un bolso de viaje sirve como equipaje de mano. En TikTok una persona destaca el espacio de otro modelo.
+- **Experimento de siete días** · En un video de TikTok, acomodar la ropa de dos noches y el neceser en una muestra. Llevar a una ficha con medidas y precio. Seguir con 3 inicios de checkout por cada 100 visitas de EE. UU.
+- **Riesgo** · El volumen puede encarecer el envío. La aceptación en cabina depende de las medidas y la aerolínea.
 
 **Fuentes de la propuesta**
 
-- [Email Marketing Faces an AI Gatekeeper](https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper) · Practical Ecommerce · RSS · 10 de diciembre de 2026
+- [Leather or canvas weekender bag for 2 night trips?](https://www.reddit.com/comments/1yb1qeq/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [not trying to be dramatic but id consider these coffin bags some of the best weekender bags ive ever owned, SO spacious 🖤🤍 Kill \#coffin \#weekenderbag \#darkaesthetic \#altfashion \#tiktokshopholidayhau](https://www.tiktok.com/@creations.vin/video/7716348142471499022) · TikTok · Monid · 7 de diciembre de 2026
+- [Weekender Bag as a carryon?](https://www.reddit.com/comments/1y6y5qb/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
 
-## 10. Recetas para aprovechar frascos abiertos
+## 7. Bandana para perros a cuadros amarillos
 
-**Cocina** · Software · Precio de prueba **USD 6**
+**Mascotas** · Producto · Precio de prueba **USD 29**
 
-- **Quién paga** · Hogares estadounidenses que cocinan entre semana y quieren aprovechar ingredientes disponibles.
-- **Problema** · Después de usar parte de una salsa o conserva, cuesta decidir cómo incorporar el resto en otra cena.
-- **Oferta** · Aplicación que recibe el ingrediente abierto, la cantidad restante y los comensales para proponer dos cenas con una lista breve de compras.
-- **Cómo se cobra** · USD 6 por acceso a un planificador de siete días.
-- **Qué sugieren las fuentes** · Dos medios presentan cenas rápidas con salsa en frasco y porotos en lata, lo que sugiere explorar la planificación según cantidades sobrantes.
-- **Experimento de siete días** · En siete días, ofrecer un prototipo con diez ingredientes en grupos de cocina y seguir si cuatro de 30 visitantes pagan y dos generan un segundo menú.
-- **Riesgo** · Las recetas gratuitas podrían resolver la necesidad sin justificar el pago.
+- **Quién paga** · Personas que fotografían a su perro en paseos, reuniones familiares y salidas al parque.
+- **Problema** · Al comprar por internet es difícil imaginar qué tamaño queda bien sobre el pelo y si el estampado se distingue en una foto.
+- **Oferta** · Pañuelo para perro con cuadros amarillos y blancos de estilo picnic. La ficha propone elegir el talle según el contorno del cuello.
+- **Cómo se cobra** · Por bandana estampada. La tarifa menor corresponde a un talle para mascotas pequeñas. Pedir el costo del talle elegido antes de comparar.
+- **Qué sugieren las fuentes** · En TikTok aparecen un golden retriever con una bandana y otro perro con una personalizada. En Reddit hay un ejemplo de confección casera. Falta probar el interés por el diseño a cuadros.
+- **Experimento de siete días** · En Reels, mostrar la medida del pañuelo y el resultado en un perro con el talle adecuado. Llevar a una ficha con precio por talle. Seguir si 4 de cada 100 visitas de EE. UU. agregan una bandana al carrito.
+- **Riesgo** · La foto conceptual muestra un perro grande. El talle pequeño de una de las fichas puede quedar corto y no sirve para presupuestar todos los tamaños.
 
 **Fuentes de la propuesta**
 
-- [5 Easy Ways Our Editors Turn a Jar of Marinara Into Dinner](https://www.bonappetit.com/story/easy-dinners-our-editors-make-with-marinara) · Bon Appétit · RSS · 13 de diciembre de 2026
-- [Italian Braised Chicken and White Beans](https://www.thekitchn.com/italian-braised-chicken-and-white-beans-recipe-23853629) · The Kitchn · RSS · 13 de diciembre de 2026
+- [Do you like my new bandana❤️ \#dogsoftiktok \#dogs \#goldenretriever \#goldenretrieveroftiktok \#goldenretrieverlife](https://www.tiktok.com/@goldenlifebentley_bailey/video/7718798179881323790) · TikTok · Monid · 13 de diciembre de 2026
+- [Advent- day 8\! ❤️💚🛞 I’ve got on my new bandana (with my name on it\!) and am hopping one day closer to Christmas\! \#ivdd \#dogwheelchair \#christmas \#adventcalendar \#dachshund](https://www.tiktok.com/@dockers_on_wheels/video/7717092868468247839) · TikTok · Monid · 9 de diciembre de 2026
+- [Dog Bandanas](https://www.reddit.com/comments/1y8hqwb/) · Reddit · Monid · 29 de noviembre de 2026
+
+## 8. Vaso térmico de acero color lavanda
+
+**Cocina** · Producto · Precio de prueba **USD 39**
+
+- **Quién paga** · Quienes llevan una bebida al escritorio y eligen accesorios de uso diario por el color y el acabado.
+- **Problema** · Vasos de aspecto similar cambian en capacidad, tipo de tapa y terminación. El comprador necesita ver esos detalles antes de elegir.
+- **Oferta** · Vaso térmico de acero de doble pared de 20 oz con tapa transparente y exterior lavanda. El sorbete de la foto es ilustrativo.
+- **Cómo se cobra** · Por vaso con tapa. Confirmar flete y terminación. Ambas plataformas podrían usar el mismo fabricante, por lo que conviene verificar el origen.
+- **Qué sugieren las fuentes** · Una publicación muestra cómo se personaliza un vaso de acero y otra destaca el color de un modelo comercial. Una comparativa de YouTube reúne varias marcas. Falta probar el lavanda a este precio.
+- **Experimento de siete días** · Filmar en TikTok el vaso en luz natural, la tapa y una bebida servida con una jarra medidora. Mostrar el precio antes del clic y avanzar con 4 carritos por cada 100 visitas de EE. UU.
+- **Riesgo** · La ficha no confirma que incluya sorbete. Probar el cierre y la muestra de color antes de hacer afirmaciones sobre el producto.
+
+**Fuentes de la propuesta**
+
+- [How beautiful did this one turn out\! 😍 20oz leakproof stainless steel tumbler, handmade by me using alcohol inks, a little bit of sparkle and finished with a beautiful glossy epoxy coating. I absolut](https://www.tiktok.com/@dustandridge/video/7717097574628576519) · TikTok · Monid · 9 de diciembre de 2026
+- [Finally\! A Tumbler That Destroys the Stanley\!](https://www.youtube.com/watch?v=w0xWt64Sd08) · YouTube · Monid · 13 de diciembre de 2026
+- [For the neutral girlies who love a creamy, understated aesthetic, HydroJug understood the assignment with Boston Cream\! 😭🤍✨ The HydroJug Traveler in Boston Cream is giving timeless neutrals, quiet l](https://www.tiktok.com/@kierra_b_lifestyle/video/7716351838051945742) · TikTok · Monid · 7 de diciembre de 2026
+
+## 9. Buzo gris con cerezas bordadas
+
+**Indumentaria** · Producto · Precio de prueba **USD 54**
+
+- **Quién paga** · Quienes prefieren buzos básicos de cuello redondo con un detalle discreto en el pecho.
+- **Problema** · En una foto de cuerpo entero es difícil distinguir la calidad de las puntadas o cómo queda el bordado después del lavado.
+- **Oferta** · Buzo gris jaspeado de cuello redondo con dos cerezas rojas y un tallo verde bordados en el lado izquierdo del pecho.
+- **Cómo se cobra** · Por buzo con bordado de pecho. Cotizar la digitalización y confirmar el costo por talle y color, con una reserva para cambios.
+- **Qué sugieren las fuentes** · En Reddit se piden recomendaciones de buzos bordados de calidad y se describe la duración de otras prendas. TikTok muestra un trabajo de bordado. Las cerezas son una interpretación propia.
+- **Experimento de siete días** · Grabar para Reels una muestra antes y después de lavarla, acercando la cámara a las puntadas. En la ficha incluir medidas y precio. Continuar con 3 inicios de checkout por cada 100 visitas de EE. UU.
+- **Riesgo** · El bordado puede fruncir la tela. Comparar el frente y el reverso de una muestra antes de ofrecer variantes.
+
+**Fuentes de la propuesta**
+
+- [Rec for quality embroidered NYC sweatshirt?](https://www.reddit.com/comments/1ycahjv/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [Embroidered these 2 sweatshirts in 2023, and they have held up remarkably well](https://www.reddit.com/comments/1yhkwm0/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [Embroidering a custom appliqué sweatshirt\! \#foryou \#embroidery](https://www.tiktok.com/@britlee.adkins/video/7717408340623543566) · TikTok · Monid · 9 de diciembre de 2026
+
+## 10. Riñonera negra para llevar el celular
+
+**Deportes** · Producto · Precio de prueba **USD 44**
+
+- **Quién paga** · Quienes salen a caminar o trotar y prefieren llevar el teléfono y las llaves en la cintura.
+- **Problema** · El celular puede moverse al trotar y una funda gruesa puede impedir que cierre el bolsillo.
+- **Oferta** · Riñonera negra con bolsillo con cierre y correa ajustable. La propuesta es probarla con teléfonos de distintos tamaños y sus fundas.
+- **Cómo se cobra** · Por riñonera. Validar una muestra y el costo de envío antes de evaluar el margen de una versión para correr.
+- **Qué sugieren las fuentes** · Un TikTok plantea cómo correr sin llevar el teléfono en la mano. En Reddit se discuten cinturones de running y en YouTube se reseña uno de trail. Las fichas encontradas corresponden a riñoneras convencionales.
+- **Experimento de siete días** · Filmar de costado una caminata y un trote con el teléfono guardado. Descartar el modelo si rebota o no cierra. Si pasa la prueba, publicar medidas y precio en una ficha y buscar 4 carritos por cada 100 visitas de EE. UU. desde el video.
+- **Riesgo** · La forma y el volumen de una riñonera convencional pueden no servir para correr. No se verificaron el ajuste ni la compatibilidad con modelos de teléfono.
+
+**Fuentes de la propuesta**
+
+- [No more holding your phone and water bottle while running. \#Running \#jogging \#runningbag \#runningbeltbag \#fyp](https://www.tiktok.com/@eellavldz/video/7717106499994062081) · TikTok · Monid · 9 de diciembre de 2026
+- [Best Running Belts](https://www.reddit.com/comments/1ygo0f0/) · Reddit · Monid · Filtro del último mes, sin fecha exacta
+- [Is This My NEW Favourite Running Belt? \| Kailas FUGA VITA Trail Running Waist Pack Review](https://www.youtube.com/watch?v=GbjI4YFxDWs) · YouTube · Monid · 11 de noviembre de 2026

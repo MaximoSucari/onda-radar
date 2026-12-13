@@ -80,13 +80,15 @@ try {
     }
   }
   try {
-    await p.goto(origin)
-    await click(/^Ver demo$/)
+    await p.goto(origin + '/?catalog=1')
+    await click(/^Simulador$/)
     await wait('.pf-s0')
     assert.match(await body(), /The Handoff Board/)
     await widths('señales', '.pf-bottom .primary')
     await step()
     await widths('proveedor', '.pf-bottom .primary')
+    // Choose the reference offer explicitly. Reachability can change the default order.
+    await click(/4AllPromos/)
     assert.match(await body(), /USD 680/)
     await click(/Simular negociación/)
     assert.match(await body(), /USD 705/)

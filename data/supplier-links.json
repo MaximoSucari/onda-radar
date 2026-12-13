@@ -1,0 +1,624 @@
+{
+  "https://about.google/company-info/locations/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.049Z"
+  },
+  "https://allenscamera.com/lst60-portable-triple-led-light-tent-24/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://allenscamera.com/order-shipping-information/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.222Z"
+  },
+  "https://allstitch.com/pages/contact-us": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://allstitch.com/pages/faqs": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.648Z"
+  },
+  "https://allstitch.com/products/adjustable-storage-box-with-dividers": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.075Z"
+  },
+  "https://api-ninjas.com/api/recipe": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://api-ninjas.com/pricing": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.539Z"
+  },
+  "https://api-ninjas.com/privacy": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.283Z"
+  },
+  "https://api-ninjas.com/tos": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.250Z"
+  },
+  "https://artofwhere.com/info/production-and-shipping": {
+    "status": "unknown",
+    "checkedAt": "2026-12-13T21:00:42.876Z",
+    "reason": "Tiempo de espera agotado"
+  },
+  "https://artofwhere.com/products/bags-and-totes/purses-and-pouches/makeup-bags": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:50.883Z"
+  },
+  "https://designedbyyou.ai/custom-embroidered-sweatshirts": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:42.877Z"
+  },
+  "https://developer.edamam.com/api/faq": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://developer.edamam.com/edamam-recipe-api": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.322Z"
+  },
+  "https://developer.mapquest.com/documentation/api/directions/route/get.html": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://developer.mapquest.com/plans": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.364Z"
+  },
+  "https://developers.google.com/apps-script/guides/services/quotas": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://developers.google.com/apps-script/samples/automations/import-csv-sheets": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.593Z"
+  },
+  "https://docs.stadiamaps.com/routing/standard-routing/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.051Z"
+  },
+  "https://docs.stadiamaps.com/upgrading-subscription/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.668Z"
+  },
+  "https://gardenware.com/contact/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:31.529Z"
+  },
+  "https://gardenware.com/products/tag-pricing/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.171Z"
+  },
+  "https://gramcoschoolsupplies.com/pages/about-us": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:22.564Z"
+  },
+  "https://gramcoschoolsupplies.com/policies/shipping-policy": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:23.147Z"
+  },
+  "https://gramcoschoolsupplies.com/products/cardboard-color-your-own-zoo-animal-masks-12-pkg": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:23.595Z"
+  },
+  "https://growers-inc.com/contact/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.626Z"
+  },
+  "https://growers-inc.com/gardenware-laser-strip-tags/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.335Z"
+  },
+  "https://growers-inc.com/ordering-options/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.120Z"
+  },
+  "https://hello.mapquest.com/terms-of-use": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:32.776Z"
+  },
+  "https://help.smartsheet.com/articles/504553-import-files-to-create-new-sheets": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.168Z"
+  },
+  "https://jlcprinting.com/products/business-cards/plastic-business-cards": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.220Z"
+  },
+  "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.602Z"
+  },
+  "https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.292Z"
+  },
+  "https://knowledge.workspace.google.com/admin/domains/verify-your-domain-with-a-txt-record": {
+    "status": "blocked",
+    "code": 200,
+    "reason": "Requiere verificación en navegador",
+    "checkedAt": "2026-12-13T20:54:34.924Z"
+  },
+  "https://knowledge.workspace.google.com/admin/getting-started/editions/business-editions": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:35.617Z"
+  },
+  "https://learn.microsoft.com/en-us/troubleshoot/exchange/user-and-shared-mailboxes/delays-provision-mailbox-sync-changes": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:33.698Z"
+  },
+  "https://mcauleylabels.com/pages/faq-mcauley-labels": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.186Z"
+  },
+  "https://mcauleylabels.com/products/laser-printable-plant-tags-hang-tags": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.927Z"
+  },
+  "https://printify.com/app/products/1447/yupoong/classic-dad-cap": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:42.877Z"
+  },
+  "https://printify.com/app/products/1920/econscious/eco-tote-bag/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:43.763Z"
+  },
+  "https://printify.com/app/products/326/genericbrand/weekender": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.176Z"
+  },
+  "https://printify.com/app/products/353/generic-brand/tumbler-20oz": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.424Z"
+  },
+  "https://printify.com/app/products/357/generic-brand/accessory-pouch-w-t-bottom": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.698Z"
+  },
+  "https://printify.com/app/products/468/generic-brand/fanny-pack/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.048Z"
+  },
+  "https://printify.com/app/products/562/evergreen/pet-bandana": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.321Z"
+  },
+  "https://printify.com/app/products/706/comfort-colors/unisex-garment-dyed-t-shirt/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.581Z"
+  },
+  "https://printify.com/custom-bags/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.828Z"
+  },
+  "https://printify.com/custom-dog-bandanas/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:47.352Z"
+  },
+  "https://printify.com/custom-fanny-packs/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:49.529Z"
+  },
+  "https://printify.com/custom-hats/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:50.513Z"
+  },
+  "https://printify.com/custom-tote-bags/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:53.522Z"
+  },
+  "https://printify.com/custom-tumblers-travel-mugs/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:56.196Z"
+  },
+  "https://printify.com/make-your-own-shirt/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:57.841Z"
+  },
+  "https://printify.com/printify-customization-methods/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:01:01.284Z"
+  },
+  "https://products.fourthwall.com/20oz-stainless-steel-tumbler": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:42.877Z"
+  },
+  "https://products.fourthwall.com/all-over-print-fanny-pack-all-over-print": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.282Z"
+  },
+  "https://products.fourthwall.com/comfort-colors-garment-dyed-heavyweight-t-shirt-dtg?selectedColor=White": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.964Z"
+  },
+  "https://products.fourthwall.com/econscious-eco-friendly-tote-bag": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.752Z"
+  },
+  "https://products.fourthwall.com/gildan-classic-crewneck-sweatshirt-embroidery?selectedColor=Ash": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:46.796Z"
+  },
+  "https://products.fourthwall.com/otto-distressed-dad-hat-1": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:47.515Z"
+  },
+  "https://roboflow.com/pricing": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.189Z"
+  },
+  "https://roboflow.com/terms": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.726Z"
+  },
+  "https://stadiamaps.com/pricing/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.268Z"
+  },
+  "https://stadiamaps.com/privacy/privacy-policy/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:35.591Z"
+  },
+  "https://stadiamaps.com/terms-of-service/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.642Z"
+  },
+  "https://support.airtable.com/articles/2277136852-airtable-plans-overview": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.369Z"
+  },
+  "https://support.google.com/mail/answer/16831098?hl=en": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:34.566Z"
+  },
+  "https://support.microsoft.com/en-us/outlook/copilot-pages/summarize-an-email-thread-with-copilot-in-outlook": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:35.075Z"
+  },
+  "https://workspace.google.com/pricing.html": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:35.116Z"
+  },
+  "https://www.4allpromos.com/category/dry-erase-boards": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.209Z"
+  },
+  "https://www.4allpromos.com/frequently-asked-questions": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.951Z"
+  },
+  "https://www.4allpromos.com/product/laminated-memo-board-8-12-x-11-magnetic": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.640Z"
+  },
+  "https://www.4imprint.com/info/contactus": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:22.565Z"
+  },
+  "https://www.4imprint.com/product/172278/Mini-Clear-Stadium-Tote": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:23.011Z"
+  },
+  "https://www.airtable.com/about": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:35.366Z"
+  },
+  "https://www.bhphotovideo.com/c/product/1558599-REG/godox_lst60_power_60w_cri.html": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.427Z"
+  },
+  "https://www.bhphotovideo.com/find/HelpCenter/Shipping.jsp": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.648Z"
+  },
+  "https://www.faire.com/brand/b_d52712a5": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.773Z"
+  },
+  "https://www.faire.com/product/p_2bhhs2sr9e": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.924Z"
+  },
+  "https://www.gimmees.com/591/dry-erase-memo-board-8-5-x-11": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:35.972Z"
+  },
+  "https://www.gimmees.com/category/24/2/memo-boards": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.109Z"
+  },
+  "https://www.gimmees.com/contact.asp": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.218Z"
+  },
+  "https://www.gimmees.com/faq-bulk-pricing-minimums.asp": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.354Z"
+  },
+  "https://www.gimmees.com/faq-turnaround-shipping.asp": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.458Z"
+  },
+  "https://www.harborfreight.com/24-divider-storage-container-94458.html": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.135Z"
+  },
+  "https://www.harborfreight.com/about-us": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.458Z"
+  },
+  "https://www.harborfreight.com/customer-support/orders/delivery-times": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.858Z"
+  },
+  "https://www.harborfreight.com/customer-support/orders/shipping-methods": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.219Z"
+  },
+  "https://www.identity-links.com/desktop-office/dry-erase-boards": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.137Z"
+  },
+  "https://www.identity-links.com/desktop-office/dry-erase-boards/laminated-magnetic-memo-board": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.803Z"
+  },
+  "https://www.identity-links.com/faq": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.308Z"
+  },
+  "https://www.linkedin.com/company/edamam": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.238Z"
+  },
+  "https://www.linkedin.com/company/nyckelai": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.287Z"
+  },
+  "https://www.michaels.com/product/6-pack-bead-storage-box-with-adjustable-compartments-by-bead-landing-MP152233": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.261Z"
+  },
+  "https://www.michaels.com/rewards/terms?lang=default": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.527Z"
+  },
+  "https://www.michaels.com/shipping-policy": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.763Z"
+  },
+  "https://www.michaels.com/shop/seo/beads-jewelry/bead-jewelry-storage/plastic-bead-storage?Retailers=Michaels+Pro+-+Buy+in+Bulk": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:36.951Z"
+  },
+  "https://www.microsoft.com/en-us/about/office-locations": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.383Z"
+  },
+  "https://www.microsoft.com/en-us/copilot/pricing/business": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.357Z"
+  },
+  "https://www.nyckel.com/pricing/": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:36.644Z"
+  },
+  "https://www.nyckel.com/terms": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.289Z"
+  },
+  "https://www.partyinnovations.com/page/CTUS": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.044Z"
+  },
+  "https://www.partyinnovations.com/page/PROD/6_inch_plastic_ruler_28": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.411Z"
+  },
+  "https://www.printful.com/custom/accessories/all/weekender-bag": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:42.877Z"
+  },
+  "https://www.printful.com/custom/pet-products/personalized/all-over-print-bandana": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.253Z"
+  },
+  "https://www.printful.com/payments-guide": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:44.893Z"
+  },
+  "https://www.printful.com/shipping": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:00:45.509Z"
+  },
+  "https://www.promotionalproductinc.com/6-plastic-ruler-with-standard-and-metric-measurement-scales": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.338Z"
+  },
+  "https://www.promotionalproductinc.com/help-center": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.732Z"
+  },
+  "https://www.promotionalproductinc.com/memo-board-8-1-2-x-11-w-mag": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.891Z"
+  },
+  "https://www.promotionsnow.com/content/contactus": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:22.565Z"
+  },
+  "https://www.promotionsnow.com/products/small-clear-pvc-stadium-tote_1018753": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:23.516Z"
+  },
+  "https://www.smartsheet.com/contact": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.479Z"
+  },
+  "https://www.smartsheet.com/pricing": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.768Z"
+  },
+  "https://www.staples.com/educraft-animal-color-me-masks-craft-kit-24-pack/product_13078": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:22.565Z"
+  },
+  "https://www.staples.com/sbd/content/about/investorcontact": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T21:15:23.602Z"
+  },
+  "https://www.thomasnet.com/suppliers/usa/magnetic-boards-5951801": {
+    "status": "blocked",
+    "code": 403,
+    "reason": "Acceso restringido",
+    "checkedAt": "2026-12-13T20:54:37.565Z"
+  },
+  "https://www.ycombinator.com/companies/nyckel": {
+    "status": "ok",
+    "code": 200,
+    "checkedAt": "2026-12-13T20:54:37.728Z"
+  }
+}

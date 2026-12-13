@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "Fourthwall",
+    "item": "Sublicolor 605 · Riñonera con estampa integral",
+    "url": "https://products.fourthwall.com/all-over-print-fanny-pack-all-over-print",
+    "us": "Despacho disponible desde EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 21.37
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar. La ficha no indica un plazo regular para este producto.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Poliéster de 33 × 16 × 7 cm, cierre superior con dos deslizadores y dos talles de correa. Verificar que entre el teléfono con funda.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Printify",
+    "item": "Fanny Pack · Riñonera sublimada de tres bolsillos",
+    "url": "https://printify.com/app/products/468/generic-brand/fanny-pack/",
+    "us": "Ensamblada en EE. UU. con componentes de varios países",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 24.01
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de 2,2 días según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Talle único. Tres bolsillos con cierre. Verificar la abertura y el espacio para el celular con funda. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-fanny-packs/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

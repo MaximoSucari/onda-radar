@@ -8,6 +8,7 @@ export type Vendor = {
   url: string
   us: string
   basis: 'component' | 'finished' | 'monthly' | 'once'
+  pod?: boolean
   pack: number
   perSale: number
   minimum: number | null
@@ -23,12 +24,38 @@ export type Vendor = {
   sources: string[]
   checked: string
 }
+export type SupplierLink = {
+  status: 'ok' | 'gone' | 'blocked' | 'unknown'
+  checkedAt: string
+  code?: number
+  reason?: string
+}
 export type SupplyState = {
+  links?: Record<string, SupplierLink>
   offers: Vendor[]
   running: boolean
   domains?: string[]
   updated?: number
   error?: string
+}
+export function supplierStatus(check?: SupplierLink) {
+  switch (check?.status) {
+    case 'ok':
+      return 'Enlace accesible'
+    case 'blocked':
+      return 'Acceso restringido'
+    case 'gone':
+      return 'Ficha retirada'
+    default:
+      return 'Enlace sin confirmar'
+  }
+}
+export function availableOffers(offers: Vendor[], links: SupplyState['links']) {
+  if (!links) return offers
+  const available = (url: string) => links[url]?.status !== 'gone'
+  return offers
+    .filter((v) => available(v.url))
+    .map((v) => (v.sources.every(available) ? v : { ...v, sources: v.sources.filter(available) }))
 }
 const round = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 export function assumptions(o: Opportunity, production: number) {
@@ -126,13 +153,15 @@ export function estimate(v: Vendor, a: Inputs) {
   }
 }
 export type Estimate = NonNullable<ReturnType<typeof estimate>>
-export function compare(offers: Vendor[], a: Inputs) {
-  return offers
+export function compare(offers: Vendor[], a: Inputs, links?: SupplyState['links']) {
+  const accessible = (v: Vendor) => Number(links?.[v.url]?.status === 'ok')
+  return availableOffers(offers, links)
     .map((v) => ({ v, result: estimate(v, a) }))
-    .sort((x, y) =>
-      x.result && y.result
-        ? y.result.cash - x.result.cash || y.result.profit - x.result.profit
-        : Number(!!y.result) - Number(!!x.result),
+    .sort(
+      (x, y) =>
+        Number(!!y.result) - Number(!!x.result) ||
+        accessible(y.v) - accessible(x.v) ||
+        (x.result && y.result ? y.result.cash - x.result.cash || y.result.profit - x.result.profit : 0),
     )
 }
 export function adopt(o: Opportunity, v: Vendor, a: Inputs, project?: Project): Project {

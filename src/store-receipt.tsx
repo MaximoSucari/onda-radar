@@ -7,7 +7,14 @@ import { Modal } from './ui.tsx'
 import { hosted } from './hosted.ts'
 import './store-receipt.css'
 
-type Proof = { product: StoreProduct; checkedAt: string; units: number; images: number; url: string }
+type Proof = {
+  status?: 'ACTIVE' | 'DRAFT'
+  product: StoreProduct
+  checkedAt: string
+  units: number
+  images: number
+  url: string
+}
 function asDate(stamp: string) {
   return new Intl.DateTimeFormat('es-AR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(stamp))
 }
@@ -55,12 +62,17 @@ export function ShopProof({ plan, proof }: { plan: PilotPlan; proof?: Proof }) {
         <CheckCircle2 size={19} />
       </span>
       <span>
-        <b>Shopify · Borrador verificado</b>
+        <b>Shopify · {proof.status === 'ACTIVE' ? 'Producto activo' : 'Borrador verificado'}</b>
         <small>
           {proof.images} imágenes · {money(proof.product.price)} · {proof.units} unidades
         </small>
         <small>
-          {same ? 'Sin publicar' : 'La edición local difiere del borrador'} · {asDate(proof.checkedAt)}
+          {proof.status === 'ACTIVE'
+            ? 'Última verificación'
+            : same
+              ? 'Sin publicar'
+              : 'La simulación difiere del borrador'}{' '}
+          · {asDate(proof.checkedAt)}
         </small>
       </span>
       <strong>

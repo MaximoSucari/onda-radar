@@ -85,6 +85,36 @@ export const photoIndex = [
   'Open Jar Dinner Planner',
 ]
 
+// Coordinates within the 3 × 3 concept sheet. Browser previews and the PNGs
+// exported to stores use the same frames. Keep a small inset at every seam.
+export const marketTile = 418
+const marketPhotos: [name: string, detailX: number, detailY: number, width: number, backdrop: string][] = [
+  ['Sunset Graphic Tee', 80, 45, 256, '#fae9d6'],
+  ['Croissant Dad Hat', 161, 77, 210, '#fccab7'],
+  ['Market Tomato Tote', 85, 133, 244, '#b0d9ef'],
+  ['Cherry Stripe Pouch', 14, 62, 237, '#fee7af'],
+  ['Coast Weekender', 70, 75, 272, '#f1ddc8'],
+  ['Picnic Dog Bandana', 101, 72, 229, '#cfebcd'],
+  ['Lilac Steel Tumbler', 93, 38, 230, '#fcd2c6'],
+  ['Cherry Crewneck', 153, 36, 211, '#b3d5ec'],
+  ['Pace Belt Bag', 59, 59, 277, '#def3bc'],
+]
+export function marketBackdrop(name: string) {
+  return marketPhotos.find(([product]) => product === name)?.[4]
+}
+export function marketPhoto(name: string, detail = false) {
+  const index = marketPhotos.findIndex(([product]) => product === name)
+  if (index < 0) return
+  const [, x, y, size] = marketPhotos[index]
+  const width = detail ? size : marketTile - 8
+  return {
+    left: (index % 3) * marketTile + (detail ? x : 4),
+    top: Math.floor(index / 3) * marketTile + (detail ? y : 4),
+    width,
+    height: width,
+  }
+}
+
 export const campaignStorage = 'onda-campaign:v1:'
 // A storefront experiment must never overwrite the idea's original creator brief.
 export function campaignKey(id: string, variant?: string | null) {

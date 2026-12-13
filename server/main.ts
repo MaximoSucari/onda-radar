@@ -1,3 +1,5 @@
+import { checkMarkets } from './market-check.ts'
+import { catalog as marketCases } from '../src/markets.ts'
 import { createServer, type ServerResponse } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
@@ -9,7 +11,7 @@ import { signals, editorial } from './signals.ts'
 import { prices } from './catalog.ts'
 import { shopify } from './shopify.ts'
 import { pilotRoutes, type PilotEngine } from './pilot.ts'
-import { shopifyDraftRoutes } from './shopify-draft.ts'
+import { shopifyDraftRoutes, shopifyLive } from './shopify-draft.ts'
 import { readShopProof } from './shop-proof.ts'
 import { shiftRoutes } from './shift-routes.ts'
 import { sideShift } from './sideshift.ts'
@@ -33,6 +35,7 @@ function cached<T>(task: () => Promise<T>, ms: number) {
   }
 }
 const catalog = cached(prices, 900000)
+const marketChecks = cached(() => checkMarkets(marketCases), 300000)
 const snapshot = cached(async (): Promise<Snapshot> => {
   const [trends, news, quotes] = await Promise.all([signals(), editorial(), catalog()])
   return {
@@ -73,6 +76,7 @@ const mime: Record<string, string> = {
   '.woff2': 'font/woff2',
 }
 const server = createServer(async (req, res) => {
+  res.setHeader('X-Frame-Options', 'DENY')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Referrer-Policy', 'no-referrer')
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
@@ -83,6 +87,33 @@ const server = createServer(async (req, res) => {
     return json(res, {}, 403)
   try {
     const url = new URL(req.url || '/', 'http://localhost')
+    if (url.pathname === '/api/market-checks' && req.method === 'GET') return json(res, await marketChecks())
+    const shopLookup = /^\/api\/shopify-live\/([a-f0-9]{12})$/.exec(url.pathname)
+    if (shopLookup) {
+      if (
+        req.method !== 'POST' ||
+        req.headers.origin !== 'http://' + req.headers.host ||
+        req.headers['x-onda-store'] !== '1'
+      )
+        return json(res, {}, 403)
+      if (!(await lookup(shopLookup[1]))) return json(res, { error: 'Producto desconocido.' }, 404)
+      try {
+        const live = await shopifyLive('ONDA-' + shopLookup[1].toUpperCase())
+        return json(res, { ...live, checkedAt: new Date().toISOString() })
+      } catch (err) {
+        const status = err && typeof err === 'object' && 'status' in err ? Number(err.status) : 502
+        return json(
+          res,
+          {
+            error:
+              status === 409
+                ? 'Revisá la autorización, el plan y la moneda de tu tienda en Shopify.'
+                : 'No pudimos consultar Shopify. Volvé a conectar la tienda en Onda.',
+          },
+          status === 409 ? 409 : 502,
+        )
+      }
+    }
     const proof = /^\/api\/store-proof\/([a-f0-9]{12})$/.exec(url.pathname)
     if (proof && req.method === 'GET') return json(res, await readShopProof(proof[1]))
     if (url.pathname === '/api/pilots' || url.pathname.startsWith('/api/pilots/'))

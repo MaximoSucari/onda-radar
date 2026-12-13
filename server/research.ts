@@ -8,9 +8,11 @@ import {
   codexGenerator,
   fingerprint,
   planQueries,
+  signalPriority,
   synthesize,
   type Candidate,
   type Generator,
+  type Topic,
 } from './synthesis.ts'
 import type { ResearchRun, Platform, SourceReport, ResearchState, Channel } from '../src/research.ts'
 
@@ -31,7 +33,6 @@ type SourceItem = {
 }
 type Progress = (s: string) => void
 type Search = typeof monidSearch
-type Topic = { term: string; sector: string }
 const readJson = async <T>(file: string, empty: T): Promise<T> => {
   try {
     return JSON.parse(await readFile(file, 'utf8'))
@@ -128,7 +129,13 @@ export async function runSocial(
       })
     return { items, sources }
   }
-  const tasks = queries.slice(0, 10).flatMap((q) => platforms.map((platform) => ({ ...q, platform })))
+  const tasks = queries.slice(0, 10).flatMap(({ term, video, sector }) =>
+    platforms.map((platform) => ({
+      platform,
+      sector,
+      term: platform === 'Reddit' ? term : (video ?? term),
+    })),
+  )
   // Charge the shared free budget before each network operation, even if the response fails.
   let stopped: 'auth' | 'limited' | undefined
   let localLimit = false
@@ -155,7 +162,7 @@ export async function runSocial(
         'Monid',
         seen,
       )
-      items.push(...fresh)
+      items.push(...fresh.map((item) => ({ ...item, query: t.term })))
       sources.push({
         channel: 'Monid',
         name: t.platform,
@@ -179,22 +186,15 @@ export async function runSocial(
   return { sources, items }
 }
 
-function selectPool(items: Candidate[]) {
+export function selectPool(items: Candidate[]) {
   const bySource = new Map<string, number>()
   return items
-    .slice()
-    .sort((a, b) => {
-      const relevance = (i: Candidate) =>
-        (i.region === 'US' ? 3 : 0) +
-        (/worth|reviews?|how to|problem|frustrat|help|can't|struggl|wish|looking for|tips|trick|fix|wrong|need|pain|trouble/i.test(
-          i.title,
-        )
-          ? 1
-          : 0)
-      return relevance(b) - relevance(a) || b.date.localeCompare(a.date)
-    })
+    .map((item) => ({ item, priority: signalPriority(item) }))
+    .sort((a, b) => b.priority - a.priority || b.item.date.localeCompare(a.item.date))
+    .map(({ item }) => item)
     .filter((i) => {
-      const k = i.source + '|' + i.sector,
+      // Distinct products in the same sector must each reach the analysis.
+      const k = i.source + '|' + i.sector + '|' + (i.query ?? ''),
         n = bySource.get(k) || 0
       bySource.set(k, n + 1)
       return n < (i.channel === 'Monid' ? 4 : 6)
@@ -223,14 +223,14 @@ export async function investigate(
     sources.push({ name: feed.name, state: feed.state, channel: 'RSS', count: results.length })
     return results
   })
+  const extra = collect(web, 'Web', seen)
   let queries: Topic[] = []
   if (key) {
-    progress('Formulando búsquedas en inglés a partir de los temas de hoy')
-    queries = await planQueries(selectPool(pool), generate)
+    progress('Buscando productos de consumo para contrastar en redes')
+    queries = await planQueries(selectPool([...extra, ...pool]), generate)
   }
   const social = await runSocial(queries, key, seen, progress)
   sources.push(...social.sources)
-  const extra = collect(web, 'Web', seen)
   for (const s of new Set(extra.map((i) => i.source))) {
     sources.push({ channel: 'Web', name: s, state: 'ok', count: extra.filter((i) => i.source === s).length })
   }
@@ -250,7 +250,7 @@ type Collection = {
 }
 async function finish(input: Collection, progress: Progress, generate: Generator): Promise<ResearchRun> {
   const { candidates, sources, signals, previous } = input
-  progress('Generando y verificando diez ideas a partir de ' + candidates.length + ' señales')
+  progress('Comparando productos y señales de compra entre ' + candidates.length + ' publicaciones')
   const ideas = await synthesize(candidates, generate, previous)
   return {
     id: String(Date.now()),

@@ -1,0 +1,60 @@
+[
+  {
+    "vendor": "Printify",
+    "item": "Weekender · Bolso sublimado con asas de cuerda",
+    "url": "https://printify.com/app/products/326/genericbrand/weekender",
+    "us": "Ensamblado en EE. UU. con componentes de varios países",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 31.6
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de 1,5 días según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Modelo con base ancha y asas gruesas. Confirmar tamaño y costo del envío al destino. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-tote-bags/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Printful",
+    "item": "Weekender Bag · Bolso sublimado de 24 × 13″",
+    "url": "https://www.printful.com/custom/accessories/all/weekender-bag",
+    "us": "Entrega en EE. UU. · Origen del envío por confirmar",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 31.63
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción habitual del catálogo de 2 a 5 días hábiles. Tránsito aparte, sujeto al destino.",
+    "stage": "production",
+    "daysMin": 2,
+    "daysMax": 5,
+    "note": "Estampa incluida y asas de cuerda. La ficha indica envío a EE. UU. desde USD 8,29. No se aplica esa tarifa al lote completo.",
+    "sources": [
+      "https://www.printful.com/payments-guide",
+      "https://www.printful.com/shipping"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

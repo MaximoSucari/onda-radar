@@ -9,7 +9,7 @@ export function Art({ o, life = false }: { o: Opportunity; life?: boolean }) {
       alt={life ? 'A parent moving a task card on the board' : 'Magnetic family board on a refrigerator'}
     />
   ) : (
-    <Photo o={o} />
+    <Photo o={o} detail={life} />
   )
 }
 export function Wordmark({ brand }: { brand: string }) {

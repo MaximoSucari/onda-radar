@@ -167,7 +167,6 @@ async function fixture(t: TestContext) {
         variants: [
           {
             ...variant,
-            published: false,
             inventoryItem: { tracked: true },
             inventoryPolicy: 'DENY',
             inventoryQuantities: [{ locationId: location.id, name: 'available', quantity: inventory.units }],

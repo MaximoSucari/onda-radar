@@ -1,14 +1,31 @@
-# Onda · Radar de negocios en Estados Unidos
+# Onda · Oportunidades para Estados Unidos
 
-[Ver las diez ideas del 13 de diciembre de 2026](planes/usa/ideas.md) · [Cómo funciona Monid](docs/monid.md) · [Vista de escritorio](docs/radar-usa.png)
+[Ver el ranking](https://onda-radar.vercel.app/) · [Preparar el primer producto](https://onda-radar.vercel.app/?sell=2b2c18e1b4da) · [Abrir el laboratorio de señales](https://onda-radar.vercel.app/?catalog=1)
 
-La pantalla principal abre el último informe disponible. Para cada idea se puede revisar quién paga, qué problema resuelve, el precio a probar, las fuentes, un experimento de siete días y el principal riesgo. El botón **Crear proyecto** guarda una copia local editable. Los productos habilitan costos, búsqueda de proveedores e inventario. Los servicios y el software permiten estimar capacidad y costos operativos.
+La portada compara negocios existentes por evidencia económica en el mercado original. Los diez casos iniciales son preventas financiadas. Para cada una se muestra el monto, los apoyos a ese nivel, qué incluye, la página original y una ciudad donde probar una adaptación. Varias contribuciones pueden pertenecer a una misma persona. El interés local, el costo final, la facturación y la entrega al cliente requieren verificación por separado.
 
-## Demo web en Vercel
+[El conjunto editorial](data/markets.json) incluye las fuentes, el tipo de cambio y las hipótesis de adaptación. El ranking excluye datos incompletos, duplicados y referencias de más de dos años. Ordena primero compras documentadas y después preventas, por cantidad de apoyos y luego por fecha. La conversión a USD es orientativa. El laboratorio de redes sociales sigue separado del ranking.
 
-La versión pública tiene el radar y los precios del informe incluido, comparación de proveedores, cotizaciones de ejemplo, tiendas, creación de briefs UGC, proyección de Ads y pedidos de prueba. Cada visitante guarda el stock, los borradores y los pedidos en su navegador. Los enlaces a tiendas individuales se abren en ese perfil. Para compartir el recorrido usá la ruta `/?demo=completa`, o `/?demo=completa&step=ugc` para abrir directamente la campaña.
+- **Revisar fuentes** compara moneda, importe y cantidad en la misma recompensa de cada campaña. La función pública de Vercel solo consulta el catálogo permitido. Los cambios detectados excluyen el caso de la sesión y un sitio inaccesible queda identificado. Para renovar [el informe de comprobación](data/market-checks.json) ejecutá `node scripts/check-markets.ts` y revisá las diferencias antes de desplegar.
+- **Proveedores** muestra opciones de catálogo cuando existen y distingue los componentes sueltos del producto completo. `node scripts/check-suppliers.ts --missing` comprueba las fichas nuevas. Sin ese argumento vuelve a verificar el índice. La búsqueda de ofertas nuevas usa la instalación privada.
+- **Pruebas**. Ejecutá `npm run build:hosted` y `node scripts/smoke-markets.mjs` para verificar el recorrido y seis anchos de pantalla sin tocar cuentas.
 
-Vercel compila `npm run build:hosted` con Node.js 24 y publica únicamente `dist-web/`. El sitio funciona sin claves, servidor local ni acceso a las cuentas privadas. La búsqueda en vivo, el correo, las escrituras en Shopify y SideShift y la base de Vendure están disponibles en la instalación local. Para comprobar el sitio después de instalar las dependencias, ejecutá `npm run build:hosted` y `npm run smoke:hosted` con Chrome. Con `npm run preview:hosted` podés abrirlo en el puerto 4174.
+## Shopify en vivo
+
+En el radar elegí **Preparar producto**. Desde la web, **Abrir agente de Shopify** lleva el identificador a Onda en el equipo vinculado. En la instalación privada se conecta directamente. El servidor consulta por SKU la tienda autorizada, muestra estado, inventario y medios, y ofrece abrir el producto existente o revisar un borrador nuevo. Solo un clic explícito tras revisar la ficha y las imágenes permite crearlo. Las imágenes conceptuales subidas pueden ser accesibles a quien tenga la URL. Onda no publica productos automáticamente.
+
+El agente de esta versión requiere Node.js 24, el proyecto en ejecución en `127.0.0.1:4173` y una sesión local de [Shopify CLI](https://shopify.dev/docs/api/shopify-cli/store/store-auth) autorizada por el titular para la tienda en USD. Abrí `Onda.command` o ejecutá `npm run build` y `npm start`. Vercel no recibe las credenciales, los datos privados del administrador ni las solicitudes de escritura. Desde otro equipo sin agente podés consultar fuentes y fichas, pero no operar la cuenta.
+
+Para conectar una instalación nueva, instalá Shopify CLI en `.onda/cli`, autenticá el dominio de la tienda con permisos `write_products,write_files,write_inventory,read_locations` y consultá su identificador con `shop { id myshopifyDomain currencyCode }`. Guardá en `.onda/shopify-trial.json` con permisos 0600 los campos `store` (dominio myshopify.com), `shopId` (GID exacto), `expiresAt` (vencimiento en milisegundos) y `allowBasic` con valor `true`. Este perfil limita los borradores a stock cero con inventario rastreado y sin reservas por encima del stock en Trial y Basic. Si la sesión vence, volvé a autenticar y verificá el dominio y el identificador antes de renovar la fecha.
+
+La publicación, el procesamiento de pagos, las tarifas de envío y el stock se administran en Shopify. Antes de publicar validá la muestra, el proveedor y las fotos definitivas. Los pedidos del simulador nunca modifican esta tienda.
+
+## Laboratorio y simulador en Vercel
+
+[Señales de Monid](planes/usa/ideas.md) · [Cómo funciona Monid](docs/monid.md)
+
+El laboratorio tiene el informe social guardado, comparación de proveedores y proyectos editables. El simulador permite probar en el navegador los flujos de cotización, creación de tienda, guiones UGC, anuncios y pedidos. La ruta `/?demo=completa` abre el recorrido y `/?demo=completa&step=ugc` lleva directamente a la campaña. `npm run smoke:hosted` verifica ese recorrido sin cuentas privadas.
+
 
 ## Demo completa local
 
@@ -16,11 +33,11 @@ Abrí [la demo completa](http://127.0.0.1:4173/?demo=completa). No hace falta es
 
 Las ideas de productos también se pueden cargar como borrador en una tienda de prueba de Shopify. Onda muestra el último borrador verificado de Shopify y el de SideShift en Kora Creators cuando existen comprobantes locales. La demo funciona sin cuentas externas. No publica, contrata creadores, activa anuncios ni cobra. [Guion de 90 segundos y configuración de Shopify](docs/demo-completa.md) · [Demanda](docs/demanda.png) · [Tienda](docs/tienda.png) · [Ventas](docs/ventas.png).
 
-En las diez ideas del informe, **Probar esta idea** abre el recorrido con la ficha correspondiente. En **Proyectos → Mis tiendas** se guardan accesos a las tiendas abiertas en ese navegador.
+En las diez ideas del informe, **Simular lanzamiento** abre el recorrido con la ficha correspondiente. En **Proyectos → Mis tiendas** se guardan accesos a las tiendas abiertas en ese navegador.
 
 ## Proveedores y rentabilidad
 
-Elegí una idea en el radar para que el agente investigue proveedores en EE. UU. Tocá **Comparar proveedores** para ver precios, mínimos, plazos y la rentabilidad proyectada. La [demo del tablero](http://127.0.0.1:4173/?suppliers=8bad003c3674) permite pasar de 100 a 250 ventas y ver cuándo conviene comprar más unidades. **Buscar en Shopify** busca muestras a pedido. La [guía de proveedores](docs/proveedores.md) explica las fuentes, las limitaciones y los supuestos. Las diez ideas incluyen ofertas con fecha y fuente para poder mostrar la demo sin conexión.
+Elegí una idea en el radar para que el agente investigue proveedores en EE. UU. Tocá **Comparar proveedores** para ver precios, mínimos, plazos y la rentabilidad proyectada. La [demo del tablero](http://127.0.0.1:4173/?suppliers=8bad003c3674) permite pasar de 100 a 250 ventas y ver cuándo conviene comprar más unidades. **Buscar en Shopify** busca muestras a pedido. La [guía de proveedores](docs/proveedores.md) explica las fuentes, las limitaciones y los supuestos. Las diez ideas del laboratorio social incluyen ofertas con fecha y fuente.
 
 ## Pedir cotizaciones y negociar
 

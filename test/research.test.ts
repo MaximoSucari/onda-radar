@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { budget, collect, runSocial } from '../server/research.ts'
+import { budget, collect, runSocial, selectPool } from '../server/research.ts'
 import {
   planQueries,
   synthesize,
@@ -25,11 +25,24 @@ const sectors = [
   'Eventos',
   'Camping',
 ]
-const topics = sectors.map((sector, i) => ({ sector, term: 'customer problem ' + i }))
+const items = [
+  'silicone lids',
+  'foldable basket',
+  'zippered pouch',
+  'pet carrier',
+  'garden gloves',
+  'guitar strap',
+  'yoga mat',
+  'canvas bag',
+  'puzzle trays',
+  'embroidered cap',
+  'camping blanket',
+]
+const topics = sectors.map((sector, i) => ({ sector, term: items[i] }))
 const signals: Candidate[] = sectors.map((sector, i) => ({
   sector,
   id: 'id' + i,
-  title: 'Necesidad en ' + sector,
+  title: 'How to choose ' + items[i],
   channel: 'RSS',
   source: 'Medio ' + i,
   url: 'https://example.org/news/' + i,
@@ -37,20 +50,20 @@ const signals: Candidate[] = sectors.map((sector, i) => ({
   description: 'Contexto de la noticia. '.repeat(12),
 }))
 const proposals = signals.slice(0, 10).map((s, i) => ({
-  title: 'Solución para ' + s.sector,
+  title: 'Producto para ' + s.sector,
   sector: s.sector,
-  kind: 'Servicio',
+  kind: 'Producto',
   price: 15 + i,
   customer: 'Aficionados de EE. UU.',
   problem: 'Faltan opciones cerca.',
-  offer: 'Taller con reserva local.',
-  rationale: 'La nota sugiere una dificultad de acceso.',
-  pricing: 'Por persona.',
-  pilot: 'Probar con 5 reservas.',
-  risk: 'Puede haber poca asistencia.',
-  en: 'Local workshop',
-  hook: 'Learn by doing.',
-  sourcing: 'Local workshop spaces',
+  offer: 'Artículo de tela lavable.',
+  rationale: 'La nota compara opciones del producto. Falta validar la demanda.',
+  pricing: 'Por unidad, sujeto a cotizar flete y devoluciones.',
+  pilot: 'Probar un video en TikTok y seguir si se logran 5 carritos cada cien visitas.',
+  risk: 'El envío puede ser caro.',
+  en: items[i],
+  hook: 'See how this works.',
+  sourcing: items[i] + ' wholesale USA',
   citations: [s.id],
 }))
 const noop = () => {}
@@ -116,7 +129,11 @@ test('La misma publicación cuenta una vez aunque cambien canal, rastreo, títul
     ).length,
     0,
   )
-  const post = { ...signals[1]!, url: 'https://www.reddit.com/r/crafts/comments/abc123/example/' }
+  const post = {
+    ...signals[1]!,
+    title: 'Craft ideas',
+    url: 'https://www.reddit.com/r/crafts/comments/abc123/example/',
+  }
   assert.equal(
     collect([post, { ...post, url: 'https://www.reddit.com/comments/abc123/' }], 'Monid', seen, now).length,
     1,
@@ -250,14 +267,14 @@ test('El plan descarta operadores, términos duplicados y rubros ausentes antes 
   const generate: Generator = async (_, data) => {
     assert.deepEqual(
       data,
-      signals.map((s) => [s.sector, s.title]),
+      signals.map((s) => [s.sector, s.title, s.description?.slice(0, 100)]),
     )
     return {
       queries: [
         ...invalid.map((term) => ({ sector: sectors[0], term })),
         { sector: 'Otro', term: 'unknown industry' },
         topics[0],
-        { sector: sectors[0], term: 'different term' },
+        { sector: sectors[0], term: 'customer problem' },
         { sector: sectors[1], term: topics[0]!.term.toUpperCase() },
         ...topics.slice(1),
       ],
@@ -266,13 +283,129 @@ test('El plan descarta operadores, términos duplicados y rubros ausentes antes 
   assert.deepEqual(await planQueries(signals, generate), topics.slice(0, 10))
 })
 
-test('Se validan diez rubros con citas verificables y sin publicar el texto de contexto', () => {
+test('Reddit busca el artículo y los videos su uso. Se conservan búsquedas de productos del mismo rubro', async () => {
+  const sector = 'Indumentaria'
+  const queries = await planQueries([{ ...signals[0], sector }], async () => ({
+    queries: [
+      { sector, term: 'puffer jacket', video: 'puffer jacket try on' },
+      { sector, term: 'jackets puffer', video: 'puffer jacket review' },
+      { sector, term: 'velvet skirt', video: 'unrelated item review' },
+      { sector, term: 'canvas tote', video: 'canvas tote site:bad' },
+      { sector, term: 'fashion planner' },
+      { sector, term: 'viral things' },
+    ],
+  }))
+  assert.deepEqual(queries, [
+    { sector, term: 'puffer jacket', video: 'puffer jacket try on' },
+    { sector, term: 'velvet skirt' },
+    { sector, term: 'canvas tote' },
+  ])
+  const calls: string[] = []
+  await runSocial(
+    queries.slice(0, 1),
+    'fake',
+    new Set(),
+    noop,
+    async () => true,
+    async (network, term) => {
+      calls.push(network + ' ' + term)
+      return { state: 'ok', items: [] }
+    },
+  )
+  assert.deepEqual(calls, [
+    'TikTok puffer jacket try on',
+    'Reddit puffer jacket',
+    'YouTube puffer jacket try on',
+  ])
+})
+
+test('El filtro conserva artículos distintos del mismo medio y prioriza intención de compra sobre publicidad viral', () => {
+  const source: Candidate = { ...signals[0], source: 'TikTok', channel: 'Monid', query: 'puffer jacket' }
+  const promos = Array.from({ length: 5 }, (_, i) => ({
+    ...source,
+    id: 'ad' + i,
+    title: 'Puffer jacket review #ad',
+    views: 10000000,
+  }))
+  const buyer = { ...source, id: 'buyer', title: 'Where can I buy this puffer jacket?' }
+  const other = { ...source, id: 'other', query: 'linen pants', title: 'Linen pants' }
+  const ranked = selectPool([...promos, buyer, other])
+  assert.equal(ranked[0].id, 'buyer')
+  assert.ok(ranked.includes(other))
+  assert.equal(ranked.length, 5)
+})
+
+test('Se validan diez productos con citas verificables y sin publicar el texto de contexto', () => {
   const output = validateIdeas({ ideas: proposals }, signals)
   assert.equal(new Set(output.map((i) => i.sector)).size, 10)
   assert.equal(new Set(output.map((i) => i.id)).size, 10)
-  for (const [i, idea] of output.entries()) {
-    assert.equal(idea.evidence[0]!.url, signals[i]!.url)
+  for (const idea of output) {
+    assert.equal(idea.evidence[0]!.url, signals[items.indexOf(idea.en)]!.url)
     assert.ok(!('description' in idea.evidence[0]!))
+  }
+})
+
+test('Puede repetir sectores y ordena todos los candidatos por la señal de compra y el cruce de fuentes', () => {
+  const sameSector = signals.map((s) => ({ ...s, sector: 'Hogar' }))
+  const buyer: Candidate = {
+    ...sameSector[10],
+    source: 'Reddit',
+    channel: 'Monid',
+    region: 'US',
+    query: 'camping blanket',
+    title: 'Where can I buy a camping blanket?',
+  }
+  const demo: Candidate = {
+    ...buyer,
+    id: 'extra',
+    channel: 'RSS',
+    source: 'Medio de camping',
+    title: 'Camping blanket review',
+    url: 'https://example.org/extra',
+  }
+  const ideas = [
+    ...proposals.map((o) => ({ ...o, sector: 'Hogar' })),
+    {
+      ...proposals[0],
+      sector: 'Hogar',
+      en: 'camping blanket',
+      title: 'Manta de camping plegable',
+      sourcing: 'US camping blanket dropshipping',
+      citations: [buyer.id, demo.id],
+    },
+  ]
+  const output = validateIdeas({ ideas }, [...sameSector.slice(0, 10), buyer, demo])
+  assert.equal(output.length, 10)
+  assert.equal(new Set(output.map((o) => o.sector)).size, 1)
+  assert.equal(output[0].en, 'camping blanket')
+  assert.ok(output[0].evidence.every((s) => !('query' in s)))
+})
+
+test('No completa la lista con servicios, productos de relleno, costos inventados ni metas de vanidad', () => {
+  const invalid = [
+    { kind: 'Servicio' },
+    { kind: 'Software' },
+    { title: 'Planificador de cocina' },
+    { title: 'Auditoría de compras' },
+    { title: 'Ficha de conservación' },
+    { title: 'Checklist de recetas' },
+    { sourcing: 'US wholesale contrast belts' },
+    { sourcing: 'silicone lids' },
+    { pricing: 'El margen está garantizado.' },
+    { pricing: 'Por tapa con 80% de margen.' },
+    { rationale: 'Hubo 300 compras por video.' },
+    { pilot: 'Medir si se consiguen 50 likes por video.' },
+    { pilot: 'Medir si se agregan artículos al carrito.' },
+  ]
+  for (const patch of invalid) {
+    const ideas = [{ ...proposals[0], ...patch }, ...proposals.slice(1)]
+    assert.throws(() => validateIdeas({ ideas }, signals), /validar/, JSON.stringify(patch))
+  }
+  for (const title of ['Great silicone lids #ad', 'Guitar strap review']) {
+    assert.throws(
+      () => validateIdeas({ ideas: proposals }, [{ ...signals[0], title }, ...signals.slice(1)]),
+      /validar/,
+    )
   }
 })
 
@@ -293,7 +426,7 @@ test('La validación rechaza citas inventadas, repetidas, de otro rubro o por en
   }
 })
 
-test('Los títulos equivalentes, rubros repetidos y campos inválidos no completan el cupo', () => {
+test('Los títulos equivalentes y campos inválidos no completan el cupo', () => {
   const invalid = [
     { title: proposals[1]!.title.toUpperCase() + '!' },
     { offer: 'https://example.org' },
@@ -309,14 +442,11 @@ test('Los títulos equivalentes, rubros repetidos y campos inválidos no complet
       /validar/,
     )
   }
-  const repeated = signals.map((s, i) => (i === 0 ? { ...s, sector: sectors[1]! } : s))
-  const ideas = [{ ...proposals[0], sector: sectors[1] }, ...proposals.slice(1)]
-  assert.throws(() => validateIdeas({ ideas }, repeated), /validar/)
 })
 
-test('Con menos de diez rubros la síntesis conserva el informe previo sin convocar al generador', async () => {
+test('Con menos de diez señales la síntesis conserva el informe previo sin convocar al generador', async () => {
   const generate: Generator = async () => assert.fail('No corresponde generar')
-  await assert.rejects(synthesize(signals.slice(0, 9), generate, []), /diez rubros/)
+  await assert.rejects(synthesize(signals.slice(0, 9), generate, []), /diez señales/)
 })
 
 test('La síntesis pide una sola corrección, transmite solo contexto breve y respeta las referencias', async () => {
@@ -332,15 +462,14 @@ test('La síntesis pide una sola corrección, transmite solo contexto breve y re
     assert.deepEqual(payload.excludePreviousTitles, ['Idea anterior'])
     assert.ok(payload.signals.every((s) => !('url' in s) && s.context.length <= 145))
     return {
-      ideas: (prompts.length === 1 ? proposals.slice(0, 9) : proposals).map((o, i) => ({
-        ...o,
-        citations: [payload.signals[i].id],
-      })),
+      ideas: proposals
+        .map((o, i) => ({ ...o, citations: [payload.signals[i].id] }))
+        .filter((_, i) => (prompts.length === 1 ? i < 9 : i === 9)),
     }
   }
   const batch = await synthesize(signals, generate, ['Idea anterior'])
   assert.equal(batch.length, 10)
-  assert.equal(batch[0].evidence[0].id, signals[0].id)
+  assert.equal(batch.find((o) => o.en === items[0])?.evidence[0].id, signals[0].id)
   assert.equal(prompts.length, 2)
   assert.notEqual(prompts[0], prompts[1])
 })

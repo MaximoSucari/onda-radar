@@ -6,7 +6,7 @@ import { shopDraftCSV, type StoreProduct } from './shop-export-csv.ts'
 import { hosted } from './hosted.ts'
 import './shop-export.css'
 
-type Shop = { configured: boolean; store: string; trial?: true }
+type Shop = { configured: boolean; store: string; trial?: true; zeroStock?: boolean }
 type Stock = { ideaId: string; units: number }
 type Inventory = Stock & {
   trial?: true
@@ -30,7 +30,13 @@ type Receipt = {
   reused: boolean
   inventory?: Inventory
 }
-type Options = { saved?: string; product: StoreProduct; close: () => void; inventory?: Stock }
+type Options = {
+  reviewOnOpen?: boolean
+  saved?: string
+  product: StoreProduct
+  close: () => void
+  inventory?: Stock
+}
 const endpoint = '/api/shopify-draft'
 const validStore = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(value)
@@ -122,7 +128,7 @@ function PreviewCSV({ product, close }: Options) {
     </Modal>
   )
 }
-function AccountExport({ product, close, inventory, saved }: Options) {
+function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Options) {
   const [shop, setShop] = useState<Shop>()
   const [review, setReview] = useState<Review>()
   const [approval, approve] = useState(false)
@@ -152,6 +158,13 @@ function AccountExport({ product, close, inventory, saved }: Options) {
       })
     return () => controller.abort()
   }, [])
+  const started = useRef(false)
+  useEffect(() => {
+    if (reviewOnOpen && !started.current && shop?.configured && inventory && !saved) {
+      started.current = true
+      void preview(inventory)
+    }
+  }, [shop])
   function exportCSV() {
     try {
       downloadCSV(product)
@@ -242,7 +255,7 @@ function AccountExport({ product, close, inventory, saved }: Options) {
           <div>
             <ShoppingBag size={19} />
             <strong>{card.title}</strong>
-            <span>Borrador</span>
+            <span>{saved ? 'Versión local' : 'Borrador'}</span>
           </div>
           <p>{card.description}</p>
           <div>
@@ -285,11 +298,11 @@ function AccountExport({ product, close, inventory, saved }: Options) {
               <div className="sx-test-store">
                 <p>
                   <b>
-                    {review.inventory.trial ? 'Tienda de prueba · Shopify Trial' : 'Tienda de desarrollo'} ·{' '}
+                    {review.inventory.trial ? 'Tienda vinculada · Shopify' : 'Tienda de desarrollo'} ·{' '}
                     {review.inventory.location.name}
                   </b>
                 </p>
-                <p>Stock inicial de prueba · {review.inventory.units} unidades</p>
+                <p>Stock inicial · {review.inventory.units} unidades</p>
                 <div className="sx-images">
                   {review.inventory.images.map((image, i) => {
                     const src = endpoint + '/image/' + review.inventory!.ideaId + '/' + i + '/' + image.hash
@@ -327,7 +340,7 @@ function AccountExport({ product, close, inventory, saved }: Options) {
                 onChange={(e) => approve(e.target.checked)}
               />
               {review.inventory
-                ? 'Autorizo guardar este borrador con el stock de prueba y subir las imágenes a Shopify con acceso por enlace.'
+                ? 'Autorizo guardar este borrador con el stock indicado y subir las imágenes a Shopify con acceso por enlace.'
                 : 'Revisé esta ficha y autorizo guardar un borrador en esta tienda.'}
             </label>
             <div className="sx-actions">
@@ -358,13 +371,13 @@ function AccountExport({ product, close, inventory, saved }: Options) {
               <div className="sx-success">
                 <h3>
                   <CheckCircle2 size={18} />
-                  Borrador registrado para este SKU
+                  Producto registrado para este SKU
                 </h3>
                 <p>
                   La ficha de arriba es la versión local. Podés abrir el producto guardado en Shopify. Los
                   cambios locales no lo sobrescriben.
                 </p>
-                <External href={saved}>Ver borrador en Shopify</External>
+                <External href={saved}>Ver producto en Shopify</External>
               </div>
             ) : shop?.configured ? (
               <div className="sx-review">
@@ -374,9 +387,9 @@ function AccountExport({ product, close, inventory, saved }: Options) {
                 </h3>
                 {inventory ? (
                   <p>
-                    Prepará un producto nuevo con imágenes, precio y {inventory.units} unidades de prueba.{' '}
+                    Prepará un producto nuevo con imágenes, precio y {inventory.units} unidades.{' '}
                     {shop.trial
-                      ? 'Onda verificará la tienda autorizada, el plan Trial y la moneda USD antes de subir archivos.'
+                      ? 'Onda verificará la tienda autorizada, el plan y la moneda USD antes de subir archivos.'
                       : 'Onda verificará que sea una tienda de desarrollo en USD antes de subir archivos.'}
                   </p>
                 ) : (
@@ -388,7 +401,7 @@ function AccountExport({ product, close, inventory, saved }: Options) {
                 <button className="primary" disabled={!!pending} onClick={() => void preview(inventory)}>
                   {pending ? 'Verificando tienda…' : 'Revisar borrador'}
                 </button>
-                {inventory && (
+                {inventory && !shop.zeroStock && (
                   <button className="sx-basic" disabled={!!pending} onClick={() => void preview()}>
                     Revisar solo ficha y precio, sin imágenes ni stock
                   </button>

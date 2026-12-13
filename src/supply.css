@@ -628,3 +628,75 @@
 .supply-sources summary {
   font-size: 13px;
 }
+.supply .supplier-status {
+  width: fit-content;
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 6px;
+  background: #fff1d9;
+  border-radius: 6px;
+  color: #844810;
+  font-size: 11px;
+  font-weight: 600;
+}
+.supply .supplier-status[data-status='ok'] {
+  background: #ddf5ea;
+  color: #0d654b;
+}
+.supplier-action {
+  padding: 13px 22px;
+  font-size: 13px;
+  line-height: 1.45;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.supplier-action > div,
+.supplier-action a,
+.supplier-action button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.supplier-action > div {
+  justify-content: space-between;
+}
+.supplier-action a,
+.supplier-action button {
+  font-weight: 650;
+  color: var(--blue);
+  text-align: left;
+}
+.supplier-action a:hover,
+.supplier-action button:hover {
+  text-decoration: underline;
+}
+.supplier-action p,
+.supplier-action button {
+  margin-top: 7px;
+}
+.supplier-action time,
+.supplier-action p,
+.supply-assumed {
+  font-size: 12px;
+  color: #5a6880;
+}
+.supply-assumed {
+  margin-top: -6px;
+  line-height: 1.45;
+}
+.supply-insight strong {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #202d47;
+}
+@media (max-width: 685px) {
+  .supply-cols > span:first-child {
+    flex-wrap: wrap;
+  }
+  .supply-cols > span:first-child .supplier-status {
+    margin: 0;
+  }
+  .supply-tools > div {
+    flex-wrap: wrap;
+  }
+}

@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import type { StoreProduct } from '../src/shop-export-csv.ts'
 
 type Proof = {
+  status?: 'ACTIVE' | 'DRAFT'
   store: string
   productId: string
   ideaId: string
@@ -20,7 +21,8 @@ function valid(v: Proof) {
     Number.isInteger(v.images) &&
     v.images > 0 &&
     Number.isInteger(v.units) &&
-    v.units > 0 &&
+    v.units >= 0 &&
+    (v.status === undefined || v.status === 'ACTIVE' || v.status === 'DRAFT') &&
     v.product.price > 0 &&
     typeof v.product.title === 'string' &&
     typeof v.product.description === 'string'
@@ -42,6 +44,7 @@ export async function readShopProof(ideaId: string, dir = '.onda/shopify-draft')
     const saved = JSON.parse(await readFile(join(dir, 'proof-' + ideaId + '.json'), 'utf8'))
     if (!valid(saved) || saved.ideaId !== ideaId || !Number.isFinite(Date.parse(saved.checkedAt))) return {}
     return {
+      status: saved.status ?? 'DRAFT',
       checkedAt: saved.checkedAt,
       units: saved.units,
       product: saved.product,

@@ -1,0 +1,74 @@
+[
+  {
+    "vendor": "Fourthwall",
+    "item": "Gildan 18000 · Buzo cuello redondo con bordado",
+    "url": "https://products.fourthwall.com/gildan-classic-crewneck-sweatshirt-embroidery?selectedColor=Ash",
+    "us": "Despacho disponible desde EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 20.39
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar. La ficha no indica un plazo regular para este producto.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Precio inicial de la versión bordada. Ofrece pecho izquierdo, centro y puños. Confirmar el costo para la ubicación y el tamaño del diseño.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "DesignedByYou.ai",
+    "item": "Gildan 18000 · Buzo bordado en el pecho a la izquierda",
+    "url": "https://designedbyyou.ai/custom-embroidered-sweatshirts",
+    "us": "Envío estándar a EE. UU. · Origen del despacho por confirmar",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 34.99
+      },
+      {
+        "from": 25,
+        "price": 32.99
+      },
+      {
+        "from": 50,
+        "price": 30.99
+      },
+      {
+        "from": 100,
+        "price": 29.99
+      },
+      {
+        "from": 200,
+        "price": 27.99
+      },
+      {
+        "from": 500,
+        "price": 25.99
+      }
+    ],
+    "setup": 0,
+    "freight": null,
+    "lead": "Producción habitual de 2 a 5 días hábiles. El envío estándar a EE. UU. suma unos 3 a 4 días hábiles.",
+    "stage": "production",
+    "daysMin": 2,
+    "daysMax": 5,
+    "note": "Tarifas iniciales de 11 colores entre S y XL. Negro, blanco y azul marino parten de USD 37,99 por unidad. Sin cargo de preparación o digitalización.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

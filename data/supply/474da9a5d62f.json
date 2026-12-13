@@ -1,0 +1,60 @@
+[
+  {
+    "vendor": "Printify",
+    "item": "Pet Bandana · Pañuelo de poliéster sublimado de un lado",
+    "url": "https://printify.com/app/products/562/evergreen/pet-bandana",
+    "us": "Proveedor en EE. UU. · Prenda base de China",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 14.5
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de 2,8 días según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Dos tamaños disponibles. Confirmar el contorno y el ajuste para cada mascota. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-dog-bandanas/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Printful",
+    "item": "All-Over Print Bandana · Pañuelo para mascotas pequeñas en talle S",
+    "url": "https://www.printful.com/custom/pet-products/personalized/all-over-print-bandana",
+    "us": "Entrega en EE. UU. · Fabricación en México o Letonia",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 10.35
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción habitual del catálogo de 2 a 5 días hábiles. Tránsito aparte, sujeto al destino.",
+    "stage": "production",
+    "daysMin": 2,
+    "daysMax": 5,
+    "note": "Incluye estampa. La calculadora de la ficha muestra un precio orientativo de USD 9,63 al simular 25 unidades. Verificar talle y envío antes de decidir.",
+    "sources": [
+      "https://www.printful.com/payments-guide",
+      "https://www.printful.com/shipping"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

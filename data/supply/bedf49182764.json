@@ -1,0 +1,57 @@
+[
+  {
+    "vendor": "Fourthwall",
+    "item": "Spoke SP20030 · Vaso térmico de acero de 20 oz",
+    "url": "https://products.fourthwall.com/20oz-stainless-steel-tumbler",
+    "us": "Despacho desde EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 17.5
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Por confirmar. La ficha no indica un plazo regular para este producto.",
+    "stage": "unknown",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Sublimación, doble pared y tapa transparente a presión. Confirmar el área útil del diseño.",
+    "sources": [],
+    "checked": "2026-12-13",
+    "pod": true
+  },
+  {
+    "vendor": "Printify",
+    "item": "Tumbler 20 oz · Vaso térmico de acero con tapa transparente",
+    "url": "https://printify.com/app/products/353/generic-brand/tumbler-20oz",
+    "us": "SPOKE Custom Products · Proveedor en EE. UU.",
+    "basis": "finished",
+    "pack": 1,
+    "perSale": 1,
+    "minimum": 1,
+    "tiers": [
+      {
+        "from": 1,
+        "price": 24.97
+      }
+    ],
+    "setup": null,
+    "freight": null,
+    "lead": "Producción promedio de menos de 1 día según la ficha. El tránsito se calcula aparte.",
+    "stage": "production",
+    "daysMin": null,
+    "daysMax": null,
+    "note": "Doble pared con aislamiento al vacío y sublimación alrededor del exterior. El proveedor puede coincidir con el de Fourthwall. Tarifa inicial sin suscripción Premium.",
+    "sources": [
+      "https://printify.com/custom-tumblers-travel-mugs/",
+      "https://printify.com/printify-customization-methods/"
+    ],
+    "checked": "2026-12-13",
+    "pod": true
+  }
+]

@@ -17,10 +17,12 @@ import {
 import {
   assumptions,
   compare,
+  supplierStatus,
   type Inputs,
   type Vendor,
   type Estimate,
   type SupplyState,
+  type SupplierLink,
   type Key,
 } from './supply.ts'
 import { download, External } from './ui.tsx'
@@ -34,6 +36,9 @@ const count = (n: number) => n.toLocaleString('es-AR')
 const usd = (n: number) => 'USD ' + n.toLocaleString('es-AR', { maximumFractionDigits: 4 })
 const percent = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' %'
 const shortDate = (s: string) => s.split('-').reverse().join('/')
+const checkDate = (link: SupplierLink) => new Date(link.checkedAt).toLocaleDateString('es-AR')
+const podHint =
+  'El cálculo supone una compra por lote. Para envío directo, poné el flete de entrada en cero y ajustá el envío por venta. Confirmá personalización y preparación.'
 const segment = {
   production: 'Producción',
   dispatch: 'Despacho',
@@ -139,7 +144,8 @@ function defaults(o: Opportunity) {
 }
 export function SupplySummary({ o, state, open }: { o: Opportunity; state: SupplyState; open: () => void }) {
   const a = defaults(o)
-  const top = compare(state.offers, a)[0]
+  const rows = compare(state.offers, a, state.links)
+  const top = rows[0]
   return (
     <button className="supply-summary" onClick={open}>
       <Warehouse size={21} />
@@ -147,7 +153,7 @@ export function SupplySummary({ o, state, open }: { o: Opportunity; state: Suppl
         Comparar proveedores{' '}
         <small>
           {top?.result
-            ? `${state.offers.length} opciones · ${percent(top.result.margin)} de margen estimado con ${a.sales} ventas`
+            ? `${rows.length} opciones · ${percent(top.result.margin)} de margen estimado con ${a.sales} ventas`
             : state.running
               ? hosted
                 ? 'Cargando precios y plazos…'
@@ -159,7 +165,7 @@ export function SupplySummary({ o, state, open }: { o: Opportunity; state: Suppl
     </button>
   )
 }
-function report(o: Opportunity, a: Inputs, rows: ReturnType<typeof compare>) {
+function report(o: Opportunity, a: Inputs, rows: ReturnType<typeof compare>, links: SupplyState['links']) {
   return [
     '# Proveedores en EE. UU. · ' + o.title,
     o.offer,
@@ -173,10 +179,12 @@ function report(o: Opportunity, a: Inputs, rows: ReturnType<typeof compare>) {
         v,
     ),
     'Los importes de flete y preparación supuestos solo aplican si falta una tarifa. Los faltantes de producto solo aplican a componentes.',
-    'Orden por caja proyectada tras comprar el lote completo. Ganancia antes de impuestos = ventas menos desembolsos del mes más inventario sobrante al costo. No se verificó disponibilidad ni capacidad.',
+    'Se priorizan las fichas con precio y enlace accesible, luego la caja estimada. Ganancia antes de impuestos = ventas menos desembolsos del mes más inventario sobrante al costo. Falta confirmar tarifas, disponibilidad y capacidad con cada proveedor.',
+    ...(rows.some((row) => row.v.pod) ? [podHint] : []),
     ...rows.map(({ v, result: r }) =>
       [
         '## [' + v.vendor + '](' + v.url + ') · ' + v.checked,
+        supplierStatus(links?.[v.url]) + (links?.[v.url] ? ' · ' + checkDate(links[v.url]) : ''),
         v.us + ' · ' + v.item + ' · ' + kind[v.basis],
         v.note,
         'Mínimo ' + minimum(v) + ' · ' + v.lead,
@@ -214,7 +222,7 @@ function report(o: Opportunity, a: Inputs, rows: ReturnType<typeof compare>) {
                 (r.breakeven === null ? 'No se alcanza con esta compra' : r.breakeven + ' ventas'),
             ]
           : ['Falta cotizar']),
-        ...v.sources.map((s, i) => '[Referencia ' + (i + 1) + '](' + s + ')'),
+        ...v.sources.map((s, i) => '[Referencia ' + (i + 1) + '](' + s + ') · ' + supplierStatus(links?.[s])),
       ].join('\n\n'),
     ),
   ].join('\n\n')
@@ -276,13 +284,19 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
     if (patch.cac === undefined) a.cac = Math.round(a.price * 18) / 100
     if (patch.processing === undefined) a.processing = Math.round(30 + a.price * 3) / 100
   }
-  const rows = compare(state.offers, a)
+  const rows = compare(state.offers, a, state.links)
   const best = rows[0]
   const choice =
     rows.find((x) => (selected ? rowId(x.v) === selected : x.v.vendor === reorder?.vendor)) ?? best
   const r = choice?.result
   const v = choice?.v
-  const quantities = goods ? [25, 100, 250] : [10, 25, 100]
+  const pod = rows.some((row) => row.v.pod)
+  const quantities = goods ? (pod ? [1, 25, 100, 250] : [25, 100, 250]) : [10, 25, 100]
+  const accessible = rows.filter((row) => state.links?.[row.v.url]?.status === 'ok')
+  const alternative = accessible.find((row) => row.v !== v)?.v
+  const link = state.links?.[v?.url]
+  const highestCash = Math.max(...rows.map((x) => x.result?.cash ?? -Infinity))
+  const listing = v && <ListingAction v={v} link={link} alternative={alternative} select={select} />
   function field(k: Key) {
     const min = k === 'sales' ? 1 : k === 'price' ? 0.01 : 0
     const label = k === 'extra' && !goods ? 'Operación por venta' : fieldLabels[k]
@@ -326,7 +340,9 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
         {!inbox && (
           <button
             disabled={!rows.length}
-            onClick={() => download('proveedores-' + o.id + '.md', report(o, a, rows), 'text/markdown')}
+            onClick={() =>
+              download('proveedores-' + o.id + '.md', report(o, a, rows, state.links), 'text/markdown')
+            }
           >
             <Download size={15} />
             Descargar
@@ -404,6 +420,7 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
               : 'La operación incluye trabajo y consumo por venta. Revisá que el plan cubra el volumen.'}{' '}
             El cobro parte de 3 % + USD 0,30 y la publicidad de 18 % del precio. Los videos toman el
             presupuesto de la campaña. Podés cambiar cada supuesto.
+            {pod && ' ' + podHint}
           </p>
         </details>
       </section>
@@ -457,13 +474,15 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                     {goods ? 'en EE. UU.' : 'de herramientas'}
                   </h2>
                   <p>
-                    Ordenados por caja estimada tras pagar toda la compra. Elegí una fila para ver el cálculo.
+                    Primero las opciones con precio y ficha accesible. Dentro de cada grupo ordenamos por caja
+                    estimada.
                   </p>
                   <small>
-                    {hosted ? 'Precios guardados de' : state.running ? 'Buscando en' : 'El agente busca en'}{' '}
-                    {goods
-                      ? 'sitios oficiales, Faire y Thomasnet.'
-                      : 'sitios oficiales y catálogos de aplicaciones.'}{' '}
+                    {state.links
+                      ? `${accessible.length} de ${rows.length} fichas accesibles en la última revisión. `
+                      : ''}
+                    {pod ? 'Impresión bajo demanda. ' : ''}
+                    Las tarifas son de referencia.{' '}
                     {state.updated
                       ? 'Última consulta el ' +
                         new Date(state.updated).toLocaleString('es-AR', {
@@ -493,12 +512,20 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                       <span>
                         <strong>{item.vendor}</strong>
                         <small>
-                          {i === 0 && est && rows.filter((x) => x.result).length > 1
+                          {i === 0 &&
+                          est &&
+                          est.cash === highestCash &&
+                          rows.filter((x) => x.result).length > 1
                             ? est.cash >= 0
                               ? 'Mayor caja'
                               : 'Menor déficit'
-                            : (marketplace(item) ?? kind[item.basis])}
+                            : (marketplace(item) ?? (item.pod ? 'Bajo demanda' : kind[item.basis]))}
                         </small>
+                        {state.links && (
+                          <span className="supplier-status" data-status={state.links[item.url]?.status}>
+                            {supplierStatus(state.links[item.url])}
+                          </span>
+                        )}
                       </span>
                       <span data-label="Precio">
                         {est ? usd(est.rate) : 'A cotizar'}
@@ -521,7 +548,7 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                     </button>
                   </div>
                 ))}
-                <Offer v={v} r={r} />
+                <Offer v={v} r={r} links={state.links} />
                 {!!state.domains?.length && !state.running && (
                   <details className="supply-sources">
                     <summary>Ver los {state.domains.length} sitios consultados en la última búsqueda</summary>
@@ -544,6 +571,7 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                     <strong className={r.profit < 0 ? 'supply-loss' : ''}>{usd(r.profit)}</strong>
                     <span>{percent(r.margin)} de margen antes de impuestos</span>
                   </div>
+                  {listing}
                   <div className="supply-math">
                     <p>
                       Ingresos · {count(a.sales)} ventas <b>{usd(r.revenue)}</b>
@@ -551,6 +579,18 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                     <p>
                       Compra con flete y preparación <b>− {usd(r.purchase)}</b>
                     </p>
+                    {(v.freight === null || v.setup === null) && (
+                      <div className="supply-assumed">
+                        Incluye{' '}
+                        {[
+                          v.freight === null && usd(r.freight) + ' de flete',
+                          v.setup === null && usd(r.setup) + ' de preparación',
+                        ]
+                          .filter(Boolean)
+                          .join(' y ')}{' '}
+                        sin cotizar.
+                      </div>
+                    )}
                     <p>
                       {goods ? 'Armado, envío y cobro' : 'Operación y cobro'}{' '}
                       <b>− {usd(Math.round((r.extra + a.shipping + a.processing) * a.sales * 100) / 100)}</b>
@@ -571,15 +611,19 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                       </p>
                     )}
                     <div className="supply-insight">
+                      <strong>{usd(r.perSale)} por venta antes de costos fijos.</strong>
+                      <br />
                       <b>
                         {r.breakeven === null
                           ? 'La compra no se recupera con este lote'
-                          : `Recuperás el desembolso con ${count(r.breakeven)} ventas`}
+                          : `Recuperación estimada con ${count(r.breakeven)} ventas`}
                       </b>
                       <br />
-                      {r.goods
-                        ? `El lote permite armar ${count(r.capacity!)} ventas. La ganancia incluye el inventario restante al costo.`
-                        : 'Se asume capacidad suficiente durante el primer mes. Falta validar los límites del plan.'}
+                      {v.pod
+                        ? podHint
+                        : r.goods
+                          ? `El lote permite armar ${count(r.capacity!)} ventas. La ganancia incluye el inventario restante al costo.`
+                          : 'Se asume capacidad suficiente durante el primer mes. Falta validar los límites del plan.'}
                     </div>
                     <button
                       className="primary"
@@ -611,7 +655,10 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                   </div>
                 </aside>
               ) : (
-                <aside className="card supply-intro">Sin tarifa pública para calcular el margen.</aside>
+                <aside className="card supply-result">
+                  <div className="supply-intro">Sin tarifa pública para calcular el margen.</div>
+                  {listing}
+                </aside>
               )}
             </div>
           )}
@@ -620,7 +667,42 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
     </div>
   )
 }
-function Offer({ v, r }: { v: Vendor; r: Estimate | null }) {
+function ListingAction({
+  v,
+  link,
+  alternative,
+  select,
+}: {
+  v: Vendor
+  link?: SupplierLink
+  alternative?: Vendor
+  select: (id: string) => void
+}) {
+  const open = link?.status === 'ok'
+  return (
+    <div className="supplier-action">
+      <div>
+        <External href={v.url}>{open ? 'Ver ficha del proveedor' : 'Probar en el navegador'}</External>
+        {link && <time dateTime={link.checkedAt}>{checkDate(link)}</time>}
+      </div>
+      {!open && (
+        <p>
+          {link?.status === 'blocked'
+            ? 'El sitio restringió la consulta automática.'
+            : 'No pudimos confirmar el enlace.'}{' '}
+          Verificá el precio antes de decidir.
+        </p>
+      )}
+      {!open && alternative && (
+        <button type="button" onClick={() => select(rowId(alternative))}>
+          Ver alternativa · {alternative.vendor}
+          <ArrowRight size={14} />
+        </button>
+      )}
+    </div>
+  )
+}
+function Offer({ v, r, links }: { v: Vendor; r: Estimate | null; links: SupplyState['links'] }) {
   const amounts = (value: number | null, n: number) => usd(value ?? n) + (value === null ? ' (supuesto)' : '')
   return (
     <div className="supply-offer">
@@ -628,7 +710,7 @@ function Offer({ v, r }: { v: Vendor; r: Estimate | null }) {
         {v.vendor} · {v.item}
       </h3>
       <p>
-        {v.us} · Consultado el {shortDate(v.checked)}
+        {v.us} · Tarifa de referencia del {shortDate(v.checked)}
       </p>
       {r && (
         <div className="supply-order">
@@ -664,16 +746,16 @@ function Offer({ v, r }: { v: Vendor; r: Estimate | null }) {
           ))}
         </div>
       )}
-      <div className="supply-links">
-        <External href={v.url}>
-          {r ? 'Ver ficha y precio' : 'Ver ficha en ' + new URL(v.url).hostname.replace(/^www\./, '')}
-        </External>
-        {v.sources.map((s, i) => (
-          <External key={i} href={s}>
-            Fuente {i + 2}
-          </External>
-        ))}
-      </div>
+      {!!v.sources.length && (
+        <div className="supply-links">
+          {v.sources.map((s, i) => (
+            <External key={i} href={s}>
+              Referencia {i + 1}
+              {links?.[s]?.status === 'ok' ? '' : ' · ' + supplierStatus(links?.[s])}
+            </External>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

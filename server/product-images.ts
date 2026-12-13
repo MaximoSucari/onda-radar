@@ -1,7 +1,8 @@
+import { marketEntry } from '../src/markets.ts'
 import sharp from 'sharp'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { photoIndex } from '../src/campaign.ts'
+import { marketPhoto, photoIndex } from '../src/campaign.ts'
 import { sectors } from '../src/sector-index.ts'
 import { lookup } from './supply.ts'
 
@@ -31,6 +32,26 @@ export async function productImages(ideaId: string): Promise<ProductImage[]> {
   if (!/^[0-9a-f]{12}$/.test(ideaId)) throw new Error('Identificador de idea inválido.')
   const o = await lookup(ideaId)
   if (!o) throw new Error('Idea sin ficha.')
+  const entry = marketEntry(ideaId)
+  if (entry && /^[a-z-]+$/.test(entry.slug)) {
+    const bytes = await sharp(join(assets(), 'concepts', entry.slug + '.svg'), { density: 180 })
+      .resize(1200, 1200)
+      .png()
+      .toBuffer()
+    return [{ name: ideaId + '-concept.png', mime: 'image/png', bytes }]
+  }
+  const main = marketPhoto(o.en)
+  const detail = marketPhoto(o.en, true)
+  if (main && detail) {
+    const sheet = sharp(join(assets(), 'market.png'))
+    return Promise.all(
+      [main, detail].map(async (frame, i) => ({
+        name: ideaId + (i ? '-concept-detail.png' : '-concept.png'),
+        mime: 'image/png' as const,
+        bytes: await sheet.clone().extract(frame).png().toBuffer(),
+      })),
+    )
+  }
   if (o.en === 'Family Handoff Board') {
     return Promise.all(
       ['relay.png', 'relay-life.png'].map(async (name) => ({

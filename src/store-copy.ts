@@ -1,3 +1,4 @@
+import { marketEntry } from './markets.ts'
 import type { Opportunity } from './research.ts'
 
 export type StoreCopy = {
@@ -15,6 +16,123 @@ type Listing = Omit<StoreCopy, 'sku'>
 
 // The selling unit belongs to the offer. Supplier packs, fees and order minimums stay out of the listing.
 const listings = new Map<string, Listing>([
+  [
+    'Sunset Graphic Tee',
+    {
+      brand: 'Last Light',
+      title: 'Sunset Graphic Tee',
+      tagline: 'The view is on the back.',
+      description:
+        'A terracotta sun dips behind a mountain ridge on the back of this charcoal tee. The relaxed cut leaves room to wear it loose over your favorite jeans.',
+      benefits: ['Garment-dyed cotton', 'Relaxed fit', 'Large back graphic'],
+      includes: 'One short-sleeve cotton tee with a mountain sunset print.',
+      category: 'Graphic tees',
+    },
+  ],
+  [
+    'Croissant Dad Hat',
+    {
+      brand: 'Morning Crumb',
+      title: 'Croissant Dad Hat',
+      tagline: 'A little butter for your coffee run.',
+      description:
+        'A tiny cream croissant sits just above the brim of this pine green cotton cap. Adjust the back strap and head to your neighborhood bakery.',
+      benefits: ['Low crown', 'Adjustable back strap', 'Embroidered croissant'],
+      includes: 'One green cotton cap with a curved brim.',
+      category: 'Hats',
+    },
+  ],
+  [
+    'Market Tomato Tote',
+    {
+      brand: 'Vine & Vine',
+      title: 'Market Tomato Tote',
+      tagline: 'Bring tomatoes even in January.',
+      description:
+        'Three ripe tomatoes hang from a leafy vine on this natural cotton tote. Slip the long handles over your shoulder and leave both hands free to pick out produce.',
+      benefits: ['Cotton twill', 'Shoulder-length handles', 'Wide base for groceries'],
+      includes: 'One cotton tote with a tomato vine print.',
+      category: 'Market totes',
+    },
+  ],
+  [
+    'Cherry Stripe Pouch',
+    {
+      brand: 'Poppy Stripe',
+      title: 'Cherry Stripe Pouch',
+      tagline: 'Spot your essentials in a crowded bag.',
+      description:
+        'Cherry red and pink stripes make this little pouch easy to pick out. Unzip it on the counter and spread the base to see your daily essentials.',
+      benefits: ['Wide base', 'Zip closure', 'Bold two-tone stripes'],
+      includes: 'One red and pink striped zip pouch.',
+      category: 'Travel pouches',
+    },
+  ],
+  [
+    'Coast Weekender',
+    {
+      brand: 'Port Sunday',
+      title: 'Coast Weekender',
+      tagline: 'Friday night to Sunday morning.',
+      description:
+        'Blue and cream stripes bring a little beach to the train platform. The wide opening makes it easy to lay out a change of clothes and keep a book on top.',
+      benefits: ['Rope handles', 'Wide opening', 'Blue and cream stripes'],
+      includes: 'One striped weekend bag with rope handles.',
+      category: 'Travel bags',
+    },
+  ],
+  [
+    'Picnic Dog Bandana',
+    {
+      brand: 'Picnic Pup',
+      title: 'Picnic Dog Bandana',
+      tagline: 'Save a spot on the picnic blanket.',
+      description:
+        'Sunny yellow checks frame your pup’s face for a park photo. Measure your dog’s neck before choosing a size.',
+      benefits: ['Yellow gingham print', 'Soft fabric', 'Fold to adjust the drop'],
+      includes: 'One yellow and white dog bandana. Collar not included.',
+      category: 'Pet accessories',
+    },
+  ],
+  [
+    'Lilac Steel Tumbler',
+    {
+      brand: 'Lilac Day',
+      title: 'Lilac Steel Tumbler',
+      tagline: 'That lilac one on the desk is yours.',
+      description:
+        'Give your drink a spot of color with this lilac stainless steel tumbler. The clear lid lets you check how much is left between refills.',
+      benefits: ['20 oz capacity', 'Double-wall insulation', 'Clear press-in lid'],
+      includes: 'One 20 oz stainless steel tumbler with a lid. Straw shown for styling only.',
+      category: 'Drinkware',
+    },
+  ],
+  [
+    'Cherry Crewneck',
+    {
+      brand: 'Cherry Pair',
+      title: 'Cherry Crewneck',
+      tagline: 'Two little cherries on a gray day.',
+      description:
+        'A pair of cherries adds a flash of red to the left chest of this gray crewneck. Layer the cotton-blend sweatshirt over a tee or wear it on its own.',
+      benefits: ['Embroidered cherries', 'Classic unisex fit', 'Ribbed crew neckline'],
+      includes: 'One gray crewneck sweatshirt with cherry embroidery.',
+      category: 'Sweatshirts',
+    },
+  ],
+  [
+    'Pace Belt Bag',
+    {
+      brand: 'Pace Loop',
+      title: 'Pace Belt Bag',
+      tagline: 'A pocket for your pocketless shorts.',
+      description:
+        'Clip this black belt bag around your waist and zip your essentials inside. Adjust the strap before you head out and check the fit of your phone with its case.',
+      benefits: ['Adjustable strap', 'Zip pocket', 'Hands-free carry'],
+      includes: 'One black belt bag. Phone shown for scale only.',
+      category: 'Belt bags',
+    },
+  ],
   [
     'Shift Sales Reconciliation',
     {
@@ -177,7 +295,18 @@ function newListing(o: Opportunity): Listing {
 }
 
 export function storeCopy(o: Opportunity): StoreCopy {
-  const listing = listings.get(o.en) ?? newListing(o)
+  const entry = marketEntry(o.id)
+  const listing: Listing = entry
+    ? {
+        brand: 'Onda',
+        title: entry.en,
+        tagline: entry.en,
+        description: entry.copy,
+        includes: 'Concept illustration. Coming soon.',
+        benefits: ['New collection', 'Coming soon', 'Product details pending'],
+        category: 'Collection',
+      }
+    : (listings.get(o.en) ?? newListing(o))
   return {
     ...listing,
     benefits: [...listing.benefits],

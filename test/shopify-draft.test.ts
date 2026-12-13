@@ -196,7 +196,6 @@ test('Revisión y aprobación exactas, un único borrador sin publicación y sin
         {
           sku: product.sku,
           price: '24.00',
-          published: false,
           optionValues: [{ optionName: 'Title', name: 'Default Title' }],
         },
       ],

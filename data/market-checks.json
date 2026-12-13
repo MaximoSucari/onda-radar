@@ -1,0 +1,76 @@
+{
+  "https://www.zeczec.com/projects/peeps": {
+    "status": "unavailable",
+    "checkedAt": "2026-12-13T21:12:16.499Z",
+    "reason": "HTTP 403",
+    "code": 403
+  },
+  "https://www.zeczec.com/projects/dinoswing": {
+    "status": "unavailable",
+    "checkedAt": "2026-12-13T21:12:16.669Z",
+    "reason": "HTTP 403",
+    "code": 403
+  },
+  "https://www.zeczec.com/projects/hykc": {
+    "status": "unavailable",
+    "checkedAt": "2026-12-13T21:12:16.728Z",
+    "reason": "HTTP 403",
+    "code": 403
+  },
+  "https://www.verkami.com/locale/es/projects/40046-oido-cocina-menjar-dades": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:16.514Z",
+    "code": 200,
+    "currency": "EUR",
+    "amount": 38,
+    "buyers": 112
+  },
+  "https://www.verkami.com/locale/es/projects/41844-world-recipes-atlas": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:17.880Z",
+    "code": 200,
+    "currency": "EUR",
+    "amount": 30,
+    "buyers": 86
+  },
+  "https://www.verkami.com/locale/es/projects/43198-abrimos-brota-cosmetica-natural-ceramica-artesanal-y-experimentacion-artistica-en-tenerife": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:18.403Z",
+    "code": 200,
+    "currency": "EUR",
+    "amount": 45,
+    "buyers": 18
+  },
+  "https://camp-fire.jp/projects/954551/view": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:16.514Z",
+    "code": 200,
+    "currency": "JPY",
+    "amount": 13350,
+    "buyers": 203
+  },
+  "https://camp-fire.jp/projects/877511/view": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:18.631Z",
+    "code": 200,
+    "currency": "JPY",
+    "amount": 6600,
+    "buyers": 120
+  },
+  "https://camp-fire.jp/projects/890899/view": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:21.023Z",
+    "code": 200,
+    "currency": "JPY",
+    "amount": 10480,
+    "buyers": 33
+  },
+  "https://camp-fire.jp/projects/968828/view": {
+    "status": "ok",
+    "checkedAt": "2026-12-13T21:12:21.964Z",
+    "code": 200,
+    "currency": "JPY",
+    "amount": 5950,
+    "buyers": 21
+  }
+}
