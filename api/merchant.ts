@@ -1,13 +1,14 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { cookie, ideaId, init, nonce, origin, post, read, redirect, send } from '../server/cloud-session.ts'
+import { shopifyCloud } from '../server/shopify-cloud.ts'
 
 const cb = origin + '/api/merchant'
 const scopes = ['write_products', 'write_inventory', 'write_files', 'read_locations']
 const signIn = 'onda-store-login'
 const owner = 'onda-store'
 type Login = { state: string; back: string }
-type Session = { store: string; id: string }
+type Session = { store: string; id: string; session?: string }
 
 export function validCallback(params: URLSearchParams, secret: string) {
   const p = new URLSearchParams(params)
@@ -70,7 +71,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           !(grant.expires_in > 0)
         )
           return fail()
-        cookie(res, owner, { store, id }, Math.min(28800, Number(grant.expires_in)))
+        cookie(res, owner, { store, id, session: nonce() }, Math.min(28800, Number(grant.expires_in)))
         return redirect(res, pending.back)
       } catch {
         return fail()
@@ -113,50 +114,11 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       body.action === 'live' || body.action === 'status' ? 200 : 401,
     )
   try {
-    if (body.action !== 'live' || !ideaId(body.ideaId)) return send(res, { configured: false })
-    const grant = await fetch('https://' + store + '/admin/oauth/access_token', {
-      method: 'POST',
-      body: new URLSearchParams({
-        grant_type: 'client_credentials',
-        client_id: client,
-        client_secret: secret,
-      }),
-      redirect: 'error',
-      signal: AbortSignal.timeout(9000),
-    })
-    const token = (await grant.json()).access_token
-    if (!grant.ok || !token) throw Error()
-    const sku = 'ONDA-' + ideaId(body.ideaId).toUpperCase()
-    const response = await fetch('https://' + store + '/admin/api/2026-10/graphql.json', {
-      method: 'POST',
-      headers: { 'X-Shopify-Access-Token': token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query: `query ReadOndaProduct($filter: String!) {
-  shop { id name myshopifyDomain currencyCode plan { partnerDevelopment publicDisplayName } }
-  productVariants(first: 2, query: $filter) {
-    nodes { sku price inventoryQuantity inventoryPolicy
-      product { id title description status handle publishedAt onlineStoreUrl
-        media(first: 10) { nodes { status } }
-      }
+    if (!session.session) {
+      session.session = nonce()
+      cookie(res, owner, session, 1800)
     }
-  }
-}`,
-        variables: { filter: 'sku:"' + sku + '"' },
-      }),
-      redirect: 'error',
-      signal: AbortSignal.timeout(9000),
-    })
-    const { data, errors } = await response.json()
-    if (
-      !response.ok ||
-      errors ||
-      data?.shop?.id !== id ||
-      data.shop.currencyCode !== 'USD' ||
-      data.shop.myshopifyDomain !== store ||
-      !data.productVariants.nodes.every((v: { sku: string }) => v.sku === sku)
-    )
-      throw Error()
-    return send(res, { ...data, checkedAt: new Date().toISOString() })
+    return send(res, await shopifyCloud(body, session.session))
   } catch (e) {
     const err = e as { status?: number; message?: string; uncertain?: boolean }
     const status = err.status && err.status >= 400 && err.status < 600 ? err.status : 502

@@ -5,7 +5,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { isDeepStrictEqual, promisify } from 'node:util'
-import { productImages, type ProductImage as Image } from './product-images.ts'
+import type { ProductImage as Image } from './product-images.ts'
 import { saveShopProof } from './shop-proof.ts'
 
 type Send = (response: ServerResponse, value: unknown, status?: number) => void
@@ -415,8 +415,12 @@ async function receipt(path: string): Promise<Receipt | undefined> {
   }
 }
 
-async function devLocation(auth: Account, data: Check): Promise<Location> {
-  if (!('root' in auth) && data.shop.plan?.partnerDevelopment !== true)
+async function devLocation(auth: Account, data: Check, pinnedShop?: string): Promise<Location> {
+  if (
+    !('root' in auth) &&
+    data.shop.plan?.partnerDevelopment !== true &&
+    (!pinnedShop || pinnedShop !== data.shop.id)
+  )
     throw new DraftError(
       409,
       'Las imágenes y el stock solo se pueden cargar en una tienda de desarrollo de Shopify.',
@@ -465,12 +469,19 @@ export async function shopifyLive(sku: string, root = resolve('.onda')): Promise
   if (!/^ONDA-[0-9A-F]{12}$/.test(sku)) throw new DraftError(400, 'SKU inválido.')
   const auth = await trialAccount(root)
   if (!auth) throw new DraftError(409, 'Falta vincular la tienda de Shopify o la autorización venció.')
-  const { shop, productVariants } = await viaCLI<ShopifyLive & { shop: Check['shop'] }>(auth, liveQuery, {
+  return readShopProduct(sku, auth, (shop) => requirePinnedStore(auth, shop))
+}
+export async function readShopProduct(
+  sku: string,
+  auth: Account,
+  validate: (s: Check['shop']) => void | Promise<void>,
+): Promise<ShopifyLive> {
+  const { shop, productVariants } = await graphql<ShopifyLive & { shop: Check['shop'] }>(auth, liveQuery, {
     filter: 'sku:"' + sku + '"',
   }).catch(() => {
     throw new DraftError(502, 'No se pudo consultar el producto en Shopify.')
   })
-  await requirePinnedStore(auth, shop)
+  await validate(shop)
   if (
     !Array.isArray(productVariants?.nodes) ||
     productVariants.nodes.length > 2 ||
@@ -727,7 +738,7 @@ export function shopifyDraftRoutes(
   send: Send,
   dir = '.onda/shopify-draft',
   env: NodeJS.ProcessEnv = process.env,
-  load: LoadImages = productImages,
+  load: LoadImages = async (id) => (await import('./product-images.ts')).productImages(id),
   trialRoot: string | undefined = env === process.env ? resolve('.onda') : undefined,
 ) {
   const reviews = new Map<string, Review>()
@@ -863,3 +874,20 @@ export function shopifyDraftRoutes(
     }
   }
 }
+
+export {
+  DraftError,
+  checkQuery,
+  graphql,
+  devLocation,
+  stockInput,
+  productInput,
+  resolveImages,
+  draftInput,
+  mutation,
+  matches,
+  verifyInventory,
+  uncertain,
+  expired,
+}
+export type { Inventory, Product, Create, Check }

@@ -5,17 +5,22 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const outDir = process.argv[2] || 'dist-web'
+const production = process.argv[2] === '--production'
+const outDir = production ? 'dist-web' : process.argv[2] || 'dist-web'
 const config = JSON.parse(await readFile('vercel.json', 'utf8'))
 const csp = config.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy').value
-const worker = await readFile(join(outDir, 'onda-sw.js'), 'utf8')
+const worker = production
+  ? await (await fetch('https://onda-radar.vercel.app/onda-sw.js')).text()
+  : await readFile(join(outDir, 'onda-sw.js'), 'utf8')
 const manifest = JSON.parse(worker.split('\n')[1].replace('const assets = ', ''))
 const build = await preview({
   build: { outDir },
   preview: { host: '127.0.0.1', port: 0, headers: { 'Content-Security-Policy': csp } },
   appType: 'mpa',
 })
-const origin = 'http://127.0.0.1:' + build.httpServer.address().port
+const origin = production
+  ? 'https://onda-radar.vercel.app'
+  : 'http://127.0.0.1:' + build.httpServer.address().port
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,

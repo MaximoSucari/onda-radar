@@ -648,8 +648,11 @@ function Merchant({ id }: { id: string }) {
                           {actual} · {money(remotePrice!)}
                         </strong>
                         <p>
-                          {p.media.nodes.filter((m) => m.status === 'READY').length} imágenes listas · Stock{' '}
-                          {v?.inventoryQuantity ?? 'sin confirmar'}
+                          {p.media.nodes.filter((m) => m.status === 'READY').length}{' '}
+                          {p.media.nodes.filter((m) => m.status === 'READY').length === 1
+                            ? 'imagen lista'
+                            : 'imágenes listas'}{' '}
+                          · Stock {v?.inventoryQuantity ?? 'sin confirmar'}
                         </p>
                         <small>
                           {p.publishedAt ? 'Publicado en Shopify' : 'Sin publicar'}
