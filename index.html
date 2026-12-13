@@ -3,13 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8fb" />
+    <meta name="theme-color" content="#f5f6f9" />
     <title>Onda · Radar de oportunidades</title>
     <link rel="icon" href="/onda.svg" type="image/svg+xml" />
-    <link rel="preload" href="/rubros.png" as="image" />
+    <link rel="stylesheet" href="/src/loading.css" />
+    <script type="module" fetchpriority="high" src="/src/main.tsx"></script>
   </head>
   <body style="margin: 0">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div id="onda-initial" class="ol-start ol-load" role="status">
+        <span class="ol-sr">Abriendo Onda</span>
+        <div class="ol-nav" aria-hidden="true">
+          <div>
+            <img src="/onda.svg" width="33" height="33" alt="" />Onda <span class="ol-bar"></span
+            ><span class="ol-bar"></span><span class="ol-bar"></span>
+          </div>
+        </div>
+        <div class="ol-initial" aria-hidden="true">
+          <div class="ol-head">
+            <span class="ol-bar"></span><span class="ol-bar"></span><span class="ol-bar"></span>
+          </div>
+          <div class="ol-layout">
+            <div class="ol-panel ol-list">
+              <div class="ol-tools"><span class="ol-bar"></span><span class="ol-bar"></span></div>
+              <div class="ol-lineset">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+            </div>
+            <div class="ol-panel ol-feature">
+              <div class="ol-visual"></div>
+              <div class="ol-lines">
+                <span class="ol-bar"></span><span class="ol-bar"></span><span class="ol-bar"></span
+                ><span class="ol-bar"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript>Activá JavaScript para abrir Onda.</noscript>
+    </div>
   </body>
 </html>

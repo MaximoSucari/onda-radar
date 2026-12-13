@@ -16,6 +16,7 @@ const input = {
   brief: 'Show a product demo.\nCompare two hooks.',
 }
 const expected = {
+  description: input.brief,
   name: input.name,
   startsAt: input.startsAt,
   endsAt: input.endsAt,
@@ -300,7 +301,7 @@ test('Si se pierde el permiso de lectura luego de revisar no se escribe un borra
 test('El estado ausente se verifica por ID en filtros opuestos, sin repetir escrituras', async (t) => {
   const { preview, save, remote, call } = await fixture(t)
   assert.deepEqual((await call('check', input)).data, {})
-  remote.details = { id, requirements: expected.requirements }
+  remote.details = { id, description: expected.description, requirements: expected.requirements }
   remote.filterMatches = ['draft']
   const r = await save(await preview())
   assert.equal(r.data.verified, true)

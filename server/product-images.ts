@@ -8,6 +8,20 @@ import { lookup } from './supply.ts'
 
 export type ProductImage = { name: string; bytes: Buffer; mime: 'image/png' }
 const assets = () => join(process.cwd(), 'public')
+
+// Hosted demo galleries have two views. Keep zooms out of Shopify's upload
+// list, where the illustrated products have only one original image.
+export async function hostedImages(ideaId: string): Promise<ProductImage[]> {
+  const files = await productImages(ideaId)
+  if (files.length === 1 && marketEntry(ideaId)) {
+    const bytes = await sharp(files[0].bytes)
+      .extract({ left: 200, top: 200, width: 800, height: 800 })
+      .png()
+      .toBuffer()
+    files.push({ name: ideaId + '-concept-detail.png', mime: 'image/png', bytes })
+  }
+  return files
+}
 // The demo's original campaign and category assets are PNG sprite sheets. Decode
 // one tile at source resolution so another listing never goes to the product.
 async function tile(name: string, columns: number, rows: number, index: number) {

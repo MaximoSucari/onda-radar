@@ -1,5 +1,6 @@
 import { marketEntry, toIdea } from './markets.ts'
 import current from '../data/ultimo-informe.json' with { type: 'json' }
+import archive from '../data/archivo-usa.json' with { type: 'json' }
 import checked from '../data/supplier-links.json' with { type: 'json' }
 import { hostedPilots } from './hosted-pilots.ts'
 import { availableOffers, type Vendor, type SupplierLink } from './supply.ts'
@@ -32,7 +33,9 @@ export async function demoRequest(path: string, init?: RequestInit) {
   const item = /^\/api\/supply\/([a-f0-9]{12})(\/idea)?$/.exec(route)
   if (item && (get || (init?.method === 'POST' && !item[2]))) {
     const entry = marketEntry(item[1])
-    const idea = entry ? toIdea(entry) : current.ideas.find((o) => o.id === item[1])
+    const idea = entry
+      ? toIdea(entry)
+      : (current.ideas.find((o) => o.id === item[1]) ?? archive.ideas.find((o) => o.id === item[1]))
     if (!idea) return reply({ error: 'Esta idea no está en el catálogo.' }, 404)
     if (item[2]) return reply(idea)
     const offers = catalog['../data/supply/' + idea.id + '.json'] ?? []

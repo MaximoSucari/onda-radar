@@ -15,8 +15,9 @@
     "smoke:supply": "node scripts/smoke-supply.mjs",
     "smoke:quotes": "node scripts/smoke-quotes.mjs",
     "smoke:store": "node scripts/smoke-store.mjs",
-    "build:hosted": "tsc --noEmit && vite build --mode hosted --outDir dist-web && node scripts/hosted-assets.ts",
+    "build:hosted": "tsc --noEmit && vite build --mode hosted --outDir dist-web && node scripts/hosted-assets.ts && node scripts/build-offline.ts",
     "preview:hosted": "vite preview --outDir dist-web --host 127.0.0.1 --port 4174 --strictPort",
+    "smoke:offline": "node scripts/smoke-offline.mjs",
     "smoke:hosted": "node scripts/smoke-hosted.mjs"
   },
   "type": "module",

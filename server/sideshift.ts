@@ -77,22 +77,23 @@ export function draftPayload(input: unknown) {
   )
     invalid('Indicá de 1 a 100 publicaciones por creador.')
   if (
-    brief !== undefined &&
-    (typeof brief !== 'string' ||
-      !brief.trim() ||
-      brief.length > 8000 ||
-      /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(brief))
+    typeof brief !== 'string' ||
+    !brief.trim() ||
+    brief.length > 8000 ||
+    /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(brief)
   )
     invalid('Escribí un brief de hasta 8000 caracteres.')
   return {
     name,
     status: 'draft' as const,
+    // The Brief tab renders description. Content guidelines alone leave it empty.
+    description: brief.trim(),
     startsAt,
     ...(endsAt && { endsAt }),
     requirements: {
       platforms: [...platforms] as string[],
       ...(minPosts !== undefined && { minPosts }),
-      ...(brief !== undefined && { contentGuidelines: brief.trim() }),
+      contentGuidelines: brief.trim(),
     },
     paymentStructure: { type: 'fixed' as const, analyticsOnly: true as const },
   }
@@ -174,7 +175,7 @@ export async function inspectDraft(auth: Auth, id: string): Promise<Campaign & {
   if (!validId(id)) invalid('El identificador de campaña no es válido.')
   const data = await request(auth, 'campaigns', id)
   if (!record(data) || data.id !== id) malformed()
-  const brief = record(data.requirements) ? text(data.requirements.contentGuidelines) : ''
+  const brief = text(data.description)
   return publicFields(
     { id, name: text(data.name) || id, status: text(data.status) || 'Sin informar', ...(brief && { brief }) },
     auth,

@@ -15,7 +15,8 @@ import {
 import { dashboardPath, dollars, loadShop, totals, type PilotShop, type PilotOrder } from './commerce.ts'
 import type { Opportunity } from './research.ts'
 import { marketPhoto, networks } from './campaign.ts'
-import { Art, Wordmark } from './store-visuals.tsx'
+import { marketEntry } from './markets.ts'
+import { Art, CatalogImage, Wordmark } from './store-visuals.tsx'
 import { hosted } from './hosted.ts'
 import './storefront.css'
 
@@ -55,12 +56,16 @@ export function Storefront({
   const l = p.listing
   const goods = p.minLot > 0
   const stock = c?.available ?? totals(shop).remaining
-  const concept = !!marketPhoto(o.en)
-  const gallery = c ? c.images.length > 1 : o.en === 'Family Handoff Board' || concept
+  const illustrated = !!marketEntry(o.id)
+  const concept = illustrated || !!marketPhoto(o.en)
+  const gallery = illustrated || (c ? c.images.length > 1 : o.en === 'Family Handoff Board' || concept)
   function imageOf(mode = false) {
     return c ? (
-      <img
-        className="pf-art"
+      <CatalogImage
+        placement="store"
+        ideaId={o.id}
+        o={o}
+        detail={mode}
         src={c.images[mode ? 1 : 0]}
         alt={
           l.title +

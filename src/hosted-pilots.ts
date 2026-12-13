@@ -1,4 +1,6 @@
 import report from '../data/ultimo-informe.json' with { type: 'json' }
+import archive from '../data/archivo-usa.json' with { type: 'json' }
+import { catalog as markets } from './markets.ts'
 import { networks } from './campaign.ts'
 import {
   campaignPath,
@@ -14,7 +16,8 @@ import {
 // Static deployments have no account, shared database or HTTP writes. The
 // listing, campaign override and test orders share a single atomic storage key.
 const prefix = 'onda:hosted-pilots:v1:'
-const ideas = new Set(report.ideas.map((idea) => idea.id))
+// Persisted stores can refer to IDs from earlier versions of the public catalog.
+const ideas = new Set([...report.ideas, ...archive.ideas, ...markets].map((idea) => idea.id))
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i
 const campaignFields = ['channel', 'hook', 'creators', 'fee', 'demand']
 const planFields = [

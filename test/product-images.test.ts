@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import sharp from 'sharp'
-import { productImages } from '../server/product-images.ts'
+import { hostedImages, productImages } from '../server/product-images.ts'
+import { catalog } from '../src/markets.ts'
 import { marketPhoto, marketTile } from '../src/campaign.ts'
 import type { ResearchRun } from '../src/research.ts'
 
@@ -47,4 +48,31 @@ test('Cada producto conserva la misma imagen conceptual y el mismo detalle en ra
   assert.equal(cells.size, 9)
   assert.equal(marketPhoto('Family Handoff Board'), undefined)
   assert.equal(marketPhoto('Unrelated product'), undefined)
+})
+
+test('La galería de cada caso internacional muestra el vector y un detalle, sin duplicar la carga a Shopify', async () => {
+  for (const entry of catalog) {
+    const uploaded = await productImages(entry.id)
+    assert.equal(uploaded.length, 1)
+    const [product, detail] = await hostedImages(entry.id)
+    const expected = await sharp('public/concepts/' + entry.slug + '.svg', { density: 180 })
+      .resize(1200, 1200)
+      .png()
+      .toBuffer()
+    assert.ok(product.bytes.equals(expected), entry.slug)
+    const crop = await sharp(expected)
+      .extract({ left: 200, top: 200, width: 800, height: 800 })
+      .png()
+      .toBuffer()
+    assert.ok(detail.bytes.equals(crop), entry.slug)
+  }
+})
+
+test('Las tiendas del informe anterior conservan sus dos vistas al actualizar la web', async () => {
+  const { ideas }: ResearchRun = JSON.parse(await readFile('data/archivo-usa.json', 'utf8'))
+  for (const { id } of ideas) {
+    const imgs = await hostedImages(id)
+    assert.equal(imgs.length, 2)
+    for (const file of imgs) assert.equal((await sharp(file.bytes).metadata()).format, 'png')
+  }
 })

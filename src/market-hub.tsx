@@ -1,3 +1,5 @@
+import { conceptUrl } from './campaign.ts'
+import { Loading } from './loading.tsx'
 import { Discovery } from './discovery.tsx'
 import { Photo as ProductPhotoView } from './launch.tsx'
 import checksAtBuild from '../data/market-checks.json' with { type: 'json' }
@@ -30,7 +32,7 @@ import {
   type Entry,
   type CheckIndex,
 } from './markets.ts'
-import { hosted } from './hosted.ts'
+import { hosted, showMode, demoPath } from './hosted.ts'
 import { api } from './api.ts'
 import { storeCopy } from './store-copy.ts'
 import { ShopExport } from './shop-export.tsx'
@@ -48,7 +50,6 @@ const publicProduct = /^https:\/\/[a-z0-9-]+\.myshopify\.com\/products\/the-hand
 )
   ? urlFromConfig
   : ''
-const privateAgent = 'http://127.0.0.1:4173'
 const money = (n: number) => 'USD ' + n.toLocaleString('es-AR', { maximumFractionDigits: 2 })
 const date = (d: string) =>
   new Date(d.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('es-AR', {
@@ -59,9 +60,7 @@ const date = (d: string) =>
   })
 const external = (url: string) => new URL(url).hostname.replace('www.', '')
 const label = (item: Entry) => (item.kind === 'sales' ? 'compras' : 'apoyos')
-const image = (c: Entry) => '/concepts/' + c.slug + '.svg'
-const shopOrigin = (id: string) => (hosted ? privateAgent + merchantPath(id) + '&from=web' : merchantPath(id))
-const linkProps = hosted ? { target: '_blank', rel: 'noreferrer' } : {}
+const image = (c: Entry) => conceptUrl(c.slug)
 const checkKey = 'onda:markets:' + collected
 function lastChecks(): CheckIndex {
   try {
@@ -92,16 +91,16 @@ function Top({ id }: { id: string }) {
           <a href="/" aria-current={!params.has('sell') ? 'page' : undefined}>
             Oportunidades
           </a>
-          <a href="/?catalog=1">Laboratorio</a>
-          <a href={'/?campaign=' + id}>Campañas</a>
+          {!showMode && <a href="/?catalog=1">Laboratorio</a>}
+          <a href={showMode ? demoPath(id) + '&step=ugc' : '/?campaign=' + id}>Campañas</a>
         </nav>
-        {publicProduct && (
+        {!showMode && publicProduct && (
           <a className="mk-published" href={publicProduct} target="_blank" rel="noreferrer">
             Ver Shopify <ArrowUpRight size={15} />
           </a>
         )}
-        <a className="mk-shop" href={merchantPath(id)}>
-          <ShoppingBag size={17} /> Mi tienda
+        <a className="mk-shop" href={showMode ? demoPath(id) : merchantPath(id)}>
+          <ShoppingBag size={17} /> {showMode ? 'Iniciar demo' : 'Mi tienda'}
         </a>
       </div>
     </div>
@@ -121,8 +120,8 @@ function EvidenceCard({ c, status }: { c: Entry; status?: CheckIndex[string] }) 
         </div>
         <div className="mk-heading">
           <h2>{c.title}</h2>
-          <a className="mk-cta" href={merchantPath(c.id)}>
-            Preparar producto <ArrowRight size={17} />
+          <a className="mk-cta" href={showMode ? demoPath(c.id) : merchantPath(c.id)}>
+            {showMode ? 'Iniciar demo' : 'Preparar producto'} <ArrowRight size={17} />
           </a>
         </div>
         <p>{c.problem}</p>
@@ -145,6 +144,11 @@ function EvidenceCard({ c, status }: { c: Entry; status?: CheckIndex[string] }) 
         </div>
         <h3>Cómo probarlo en {c.destination}</h3>
         <p>{c.transfer}</p>
+        {!showMode && (
+          <a className="mk-secondary" href={'/?campaign=' + c.id}>
+            Preparar campaña UGC <ArrowRight size={15} />
+          </a>
+        )}
 
         <details>
           <summary>Qué falta validar</summary>
@@ -239,9 +243,23 @@ function Radar({ select }: { select: (id: string) => void }) {
             <Globe2 size={16} /> Estados Unidos · {date(collected)}
           </div>
           <h1>Negocios para llevar a EE. UU.</h1>
-          <p>Qué se reservó en otros mercados, a qué precio y en qué ciudad probarlo.</p>
+          <p>
+            {showMode
+              ? 'Elegí un negocio y seguí el recorrido hasta la primera venta simulada.'
+              : 'Qué se reservó en otros mercados, a qué precio y en qué ciudad probarlo.'}
+          </p>
         </div>
         <div className="mk-tools">
+          {hosted &&
+            (showMode ? (
+              <a className="mk-filter" data-live href="/">
+                Salir de demo
+              </a>
+            ) : (
+              <a className="mk-cta" href={'/?show=1&case=' + (c?.id || '')}>
+                Demo sin conexión <ArrowRight size={15} />
+              </a>
+            ))}
           <Discovery />
           <button className="mk-filter" onClick={() => show(true)}>
             Cómo se eligen <ChevronDown size={15} />
@@ -318,10 +336,12 @@ function Radar({ select }: { select: (id: string) => void }) {
           )}
           <div className="mk-foot">
             <span>Ordenado por apoyos a ese precio</span>
-            <button onClick={verify} disabled={checking}>
-              <RefreshCw size={14} />
-              {checking ? 'Comprobando…' : 'Revisar fuentes'}
-            </button>
+            {!showMode && (
+              <button onClick={verify} disabled={checking}>
+                <RefreshCw size={14} />
+                {checking ? 'Comprobando…' : 'Revisar fuentes'}
+              </button>
+            )}
           </div>
           {!!summary.length && (
             <p className="mk-result" role="status">
@@ -382,7 +402,9 @@ function Merchant({ id }: { id: string }) {
   const [supply, vendors] = useState<SupplyState>()
   const [live, connect] = useState<Live>()
   const [err, warn] = useState('')
-  const [loading, wait] = useState(false)
+  const [loading, wait] = useState(true)
+  const [login, ask] = useState(false)
+  const [signing, sign] = useState(false)
   const [review, open] = useState(false)
   const [price, edit] = useState<string | undefined>(() => {
     const offer = params.get('price')
@@ -400,10 +422,10 @@ function Merchant({ id }: { id: string }) {
       if (!r.ok) throw Error()
       return r.json()
     }
-    void Promise.all([load('/idea'), load('')])
+    void Promise.all([entry ? Promise.resolve(toIdea(entry)) : load('/idea'), load('')])
       .then(([o, s]) => {
         if (!abort.signal.aborted && o.id === id) {
-          set(o)
+          if (!entry) set(o)
           vendors(s)
         }
       })
@@ -413,21 +435,28 @@ function Merchant({ id }: { id: string }) {
     return () => abort.abort()
   }, [id])
   useEffect(() => {
-    if (hosted || !idea || idea.kind !== 'Producto') return
+    if (!idea || idea.kind !== 'Producto' || showMode) return
     const controller = new AbortController()
     wait(true)
     warn('')
     connect(undefined)
     async function read() {
-      const res = await fetch('/api/shopify-live/' + id, {
+      const res = await fetch(hosted ? '/api/merchant' : '/api/shopify-live/' + id, {
         method: 'POST',
-        headers: { 'x-onda-store': '1' },
+        headers: { 'x-onda-store': '1', 'Content-Type': 'application/json' },
+        body: hosted ? JSON.stringify({ action: 'live', ideaId: id }) : undefined,
         signal: controller.signal,
         cache: 'no-store',
         redirect: 'error',
       })
       const data = await res.json()
+      if (controller.signal.aborted) return
+      if (hosted && (data.login || res.status === 401)) {
+        ask(true)
+        return
+      }
       if (!res.ok) throw Error(data.error || 'No se pudo conectar a Shopify.')
+      ask(false)
       if (data.productVariants.nodes.length > 1)
         throw Error('Hay varios productos con el mismo SKU. Revisalos en Shopify antes de continuar.')
       connect(data)
@@ -446,6 +475,7 @@ function Merchant({ id }: { id: string }) {
       window.removeEventListener('onda:shopify-saved', reload)
     }
   }, [idea, id, version])
+  if (!idea && !err) return <Loading variant="merchant" />
   if (!idea || idea.kind !== 'Producto')
     return (
       <p className="mk-blank">
@@ -483,13 +513,12 @@ function Merchant({ id }: { id: string }) {
     draft.price > 0 &&
     draft.price <= 999999.99 &&
     Number(draft.price.toFixed(2)) === draft.price
-  const back = params.get('from') === 'web' ? deployed : ''
   const actual = p?.status === 'ACTIVE' ? 'Activo' : p?.status === 'DRAFT' ? 'Borrador' : p?.status
   return (
     <div className="mk-merchant">
       <div className="mk-title">
         <div>
-          <a href={back + (entry ? '/?case=' + id : '/')}>
+          <a href={entry ? '/?case=' + id : '/'}>
             <ArrowLeft size={15} /> Volver a oportunidades
           </a>
           <h1>{p?.title || listing.title}</h1>
@@ -502,7 +531,7 @@ function Merchant({ id }: { id: string }) {
           <select
             aria-label="Producto en Shopify"
             value={id}
-            onChange={(e) => location.assign(merchantPath(e.target.value) + (back ? '&from=web' : ''))}
+            onChange={(e) => location.assign(merchantPath(e.target.value))}
           >
             <optgroup label="Catálogo de Onda">
               <option value="715db72efe9a">Market Tomato Tote</option>
@@ -544,7 +573,9 @@ function Merchant({ id }: { id: string }) {
                 </External>
               </p>
             )}
-            {supply?.offers.length ? (
+            {!supply && !err ? (
+              <Loading variant="card" label="Consultando proveedores…" />
+            ) : supply?.offers.length ? (
               <>
                 <h3>Proveedores de referencia</h3>
                 {supply.offers.slice(0, 3).map((o) => (
@@ -568,12 +599,8 @@ function Merchant({ id }: { id: string }) {
             ) : (
               <p>Sin proveedor confirmado para este diseño. Cotizá una muestra antes de ofrecer stock.</p>
             )}
-            <a
-              className="mk-secondary"
-              href={(hosted && !supply?.offers.length ? privateAgent : '') + '/?suppliers=' + id}
-              {...linkProps}
-            >
-              {supply?.offers.length ? 'Comparar proveedores' : 'Buscar proveedores con el agente privado'}{' '}
+            <a className="mk-secondary" href={'/?suppliers=' + id}>
+              {supply?.offers.length ? 'Comparar proveedores' : 'Ver opciones de abastecimiento'}{' '}
               <ArrowUpRight size={15} />
             </a>
           </div>
@@ -583,41 +610,27 @@ function Merchant({ id }: { id: string }) {
             <Store size={16} /> Shopify · USD
           </div>
           <h2>
-            {hosted
-              ? 'Abrí tu tienda conectada'
-              : live
-                ? live.shop.name
-                : loading
-                  ? 'Consultando Shopify…'
-                  : 'Conexión privada'}
+            {live?.shop.name || (loading ? 'Consultando Shopify…' : login ? 'Conectá tu tienda' : 'Shopify')}
           </h2>
-          {hosted ? (
+          {loading ? (
+            <Loading variant="card" label="Verificando producto y stock en Shopify…" />
+          ) : login ? (
             <>
               <p>
-                Continuá en el equipo donde vinculaste Shopify. Onda va a buscar este SKU en tu tienda antes
-                de ofrecer crear un borrador.
+                Ingresá con la cuenta propietaria para revisar el producto, las imágenes y el precio antes de
+                guardar.
               </p>
+              {params.get('access') === 'failed' && (
+                <p role="alert">No pudimos verificar el acceso. Usá la cuenta propietaria de la tienda.</p>
+              )}
               <a
                 className="mk-cta"
-                href={shopOrigin(id) + (price ? '&price=' + encodeURIComponent(price) : '')}
-                {...linkProps}
+                onClick={() => sign(true)}
+                href={'/api/merchant?login=' + id + (price ? '&price=' + encodeURIComponent(price) : '')}
               >
-                Abrir agente de Shopify <ArrowUpRight size={17} />
+                {signing ? 'Abriendo Shopify…' : 'Ingresar con Shopify'} <ArrowRight size={17} />
               </a>
-              <small>
-                Requiere Onda en ejecución en esta computadora. Las credenciales de Shopify quedan en el
-                equipo.
-              </small>
-              <details>
-                <summary>Cómo iniciar el agente</summary>
-                <p>
-                  Abrí Onda.command en la carpeta del proyecto. Cuando se abra el radar local, volvé a este
-                  enlace.
-                </p>
-                <External href="https://github.com/MaximoSucari/onda-radar#shopify-en-vivo">
-                  Configuración
-                </External>
-              </details>
+              <small>Solo se crean borradores privados con stock cero.</small>
             </>
           ) : (
             <>
@@ -696,6 +709,29 @@ function Merchant({ id }: { id: string }) {
                 <RefreshCw size={14} /> Actualizar desde Shopify
               </button>
             </>
+          )}
+          {hosted && (
+            <a href={demoPath(id)} className="mk-secondary">
+              Simular lanzamiento sin conexión <ArrowRight size={15} />
+            </a>
+          )}
+          <a href={'/?campaign=' + id} className="mk-secondary">
+            Preparar campaña UGC <ArrowRight size={15} />
+          </a>
+          {hosted && live && (
+            <button
+              className="mk-secondary"
+              onClick={async () => {
+                const r = await fetch('/api/merchant', {
+                  method: 'POST',
+                  headers: { 'x-onda-store': '1', 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ action: 'logout' }),
+                })
+                if (r.ok) location.reload()
+              }}
+            >
+              Cerrar sesión de Onda
+            </button>
           )}
           {id === '8bad003c3674' && (
             <External href={deployed + '/products/the-handoff-board'}>Ver ficha de Relay en Onda</External>

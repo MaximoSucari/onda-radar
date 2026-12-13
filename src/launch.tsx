@@ -1,3 +1,4 @@
+import { Loading } from './loading.tsx'
 import { marketEntry } from './markets.ts'
 import { useEffect, useState, type ReactNode } from 'react'
 import {
@@ -31,6 +32,7 @@ import {
   angles,
   asMarkdown,
   campaign,
+  conceptUrl,
   currentBrief,
   day,
   marketBackdrop,
@@ -48,7 +50,7 @@ import { type Opportunity } from './research.ts'
 import { Modal, download, Sector } from './ui.tsx'
 import { showDate } from './engine.ts'
 import { useConnection, shift } from './shift.tsx'
-import { hosted } from './hosted.ts'
+import { hosted, showMode, demoPath } from './hosted.ts'
 import { readBrowserDraft, saveBrowserDraft } from './shift-proof.tsx'
 import './launch.css'
 
@@ -64,6 +66,7 @@ type Receipt = {
   status: string
   verified: boolean
   briefVerified: boolean
+  hasBrief?: boolean
   reused: boolean
 }
 type RecordOfDraft = { fingerprint: string; result: Receipt }
@@ -71,12 +74,20 @@ type RecordOfDraft = { fingerprint: string; result: Receipt }
 const icons = { tiktok: Music2, instagram: Instagram, youtube: Youtube }
 const variants = [Film, Sparkles, SlidersHorizontal]
 const names = ['Apertura', 'Uso', 'Resultado']
-export function Photo({ o, detail = false }: { o: Opportunity; detail?: boolean }) {
+export function Photo({
+  o,
+  detail = false,
+}: {
+  o: Pick<Opportunity, 'id' | 'en' | 'title' | 'sector'>
+  detail?: boolean
+}) {
   const original = marketEntry(o.id)
-  if (original)
+  const [failed, setFailed] = useState('')
+  if (original && failed !== original.id)
     return (
       <img
-        src={'/concepts/' + original.slug + '.svg'}
+        src={conceptUrl(original.slug, detail)}
+        onError={() => setFailed(original.id)}
         alt={original.title + ' · Ilustración conceptual'}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }}
       />
@@ -99,10 +110,11 @@ export function Photo({ o, detail = false }: { o: Opportunity; detail?: boolean 
       />
     )
   }
-  if (o.en === 'Family Handoff Board')
+  if (o.en === 'Family Handoff Board' && failed !== o.id)
     return (
       <img
         src="/relay-life.png"
+        onError={() => setFailed(o.id)}
         alt=""
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       />
@@ -246,7 +258,11 @@ function Result({ receipt: r, review }: { receipt: Receipt; review: () => void }
         )}
       </strong>
       <p>
-        {r.briefVerified ? 'Guion verificado. ' : 'Revisá el guion en SideShift. '}
+        {r.briefVerified
+          ? 'Guion verificado. '
+          : r.hasBrief
+            ? 'El brief guardado tiene otra versión. '
+            : 'Revisá el guion en SideShift. '}
         {r.verified
           ? 'Sin publicar ni invitar creadores.'
           : 'Comprobá el estado en tu cuenta antes de seguir.'}
@@ -345,7 +361,8 @@ export function CampaignStudio({
   const [error, setError] = useState('')
   const [busy, wait] = useState(false)
   const [copied, setCopied] = useState(false)
-  const { connection, connect, error: linkError, loading } = useConnection()
+  const simulation = hosted && (!!flow || showMode)
+  const { connection, connect, disconnect, error: linkError, loading } = useConnection(!simulation)
   const [selected, setSelected] = useState(0)
   const now = day(new Date(), 0)
   const s = saved.startsAt < now ? { ...saved, startsAt: day(new Date(), 1) } : saved
@@ -370,21 +387,29 @@ export function CampaignStudio({
     ? 'Guardado en este navegador · Sin enviar'
     : draft
       ? 'Cambios sin guardar'
-      : 'Guardá el guion, los canales y el presupuesto de prueba en este navegador.'
+      : showMode
+        ? 'Guion listo para revisión · Sin publicar, invitar ni pagar.'
+        : 'Guardá el guion, los canales y el presupuesto de prueba en este navegador.'
   const browserAction = (
     <button
       className={flow ? 'outline' : 'primary wide'}
       onClick={() => (draftReady ? showLocal(true) : saveInBrowser())}
     >
       {draftReady ? <FileText size={16} /> : <LockKeyhole size={16} />}
-      {draftReady ? 'Ver borrador' : draft ? 'Actualizar borrador' : 'Guardar borrador local'}
+      {draftReady
+        ? 'Ver borrador'
+        : draft
+          ? 'Actualizar borrador'
+          : showMode
+            ? 'Simular borrador en SideShift'
+            : 'Guardar borrador local'}
     </button>
   )
   const cuts = [0, Math.round(s.duration * 0.2), Math.round(s.duration * 0.7), s.duration]
   // A receipt on the server is the only link to an existing campaign.
   // Re-opening a demo only reads, even after clearing browser storage.
   useEffect(() => {
-    if (hosted || !connection?.connected) return
+    if (simulation || !connection?.connected) return
     let active = true
     checkingNow(true)
     shift<Partial<Receipt>>('check?idea=' + o.id, JSON.parse(fingerprint))
@@ -442,7 +467,12 @@ export function CampaignStudio({
   }
   const options = Object.keys(networks) as (keyof typeof networks)[]
   const fields = Object.keys(angles) as Angle[]
-  const displayError = error || linkError
+  const displayError =
+    error ||
+    linkError ||
+    (hosted && !connection?.connected && new URLSearchParams(location.search).get('shift') === 'failed'
+      ? 'No pudimos vincular la campaña. Elegí Kora Creators al iniciar sesión.'
+      : '')
   return (
     <div className={flow ? 'launch ugc-studio' : 'launch'}>
       {children}
@@ -462,7 +492,16 @@ export function CampaignStudio({
               Ver brief
             </button>
           ) : (
-            <button className="button" onClick={() => enterStore(o.id, undefined, true, variant)}>
+            <button
+              className="button"
+              onClick={() =>
+                showMode
+                  ? location.assign(demoPath(o.id))
+                  : hosted && o.kind === 'Producto'
+                    ? location.assign('/?sell=' + o.id)
+                    : enterStore(o.id, undefined, true, variant)
+              }
+            >
               <Store size={16} />
               Crear tienda
             </button>
@@ -610,7 +649,7 @@ export function CampaignStudio({
               <p lang="en">{b.audience}</p>
             </div>
           )}
-          {!flow && hosted && (
+          {!flow && simulation && (
             <div className="save-zone">
               <div className="line">
                 <strong>
@@ -627,7 +666,7 @@ export function CampaignStudio({
               )}
             </div>
           )}
-          {!flow && !hosted && (
+          {!flow && !simulation && (
             <div className="save-zone">
               <div className="line">
                 <strong>
@@ -638,6 +677,7 @@ export function CampaignStudio({
                   {connection?.connected ? 'Kora Creators' : loading ? 'Verificando…' : 'Borrador local'}
                 </small>
               </div>
+              {(checking || loading) && <Loading variant="card" label="Comprobando SideShift…" />}
               {current ? (
                 <Result receipt={current} review={() => void preview()} />
               ) : (
@@ -658,6 +698,18 @@ export function CampaignStudio({
                   </button>
                   <small>Se guarda en privado. Sin publicar, invitar ni pagar.</small>
                 </>
+              )}
+              {hosted && !simulation && connection?.connected && (
+                <button
+                  className="outline"
+                  disabled={busy}
+                  onClick={() => {
+                    remember(null)
+                    void disconnect()
+                  }}
+                >
+                  Cerrar sesión de SideShift
+                </button>
               )}
               {displayError && (
                 <div className="warn" role="alert">
@@ -742,11 +794,28 @@ export function CampaignStudio({
             <section className="ugc-review card">
               <div className="ugc-destination">
                 <h2>
-                  <span className="ugc-num">3</span>Borrador de Onda
+                  <span className="ugc-num">3</span>
+                  {showMode ? 'SideShift · Brief simulado' : 'Borrador de Onda'}
                 </h2>
                 <p role="status">{status}</p>
+                {showMode && ['2b2c18e1b4da', '1e58236c11a2', '8bad003c3674'].includes(o.id) && (
+                  <small>
+                    Registro del 13 dic 2026 · SideShift confirmó un borrador con brief para este producto.
+                    Los cambios de la demo se guardan solo acá.
+                  </small>
+                )}
               </div>
-              <div className="ugc-actions">{browserAction}</div>
+              <div className="ugc-actions">
+                {browserAction}
+                {!showMode && (
+                  <a
+                    className="button"
+                    href={'/?campaign=' + o.id + (variant ? '&creative=' + encodeURIComponent(variant) : '')}
+                  >
+                    Abrir en SideShift con Onda <ExternalLink size={14} />
+                  </a>
+                )}
+              </div>
             </section>
           ) : (
             <section
@@ -868,7 +937,7 @@ export function CampaignStudio({
           }}
         />
       )}
-      {!hosted && review && (
+      {!simulation && review && (
         <Modal
           title={current ? 'Borrador de SideShift' : 'Revisar borrador'}
           close={() => {
@@ -888,7 +957,9 @@ export function CampaignStudio({
             <ScriptText content={review.payload.requirements.contentGuidelines} />
             <p>
               {current
-                ? 'Esta es la versión guardada por Onda.'
+                ? current.briefVerified
+                  ? 'Este guion coincide con el brief de SideShift.'
+                  : 'Esta es la propuesta de Onda. Revisá el brief existente en SideShift.'
                 : 'SideShift recibirá este guion, el nombre, las fechas y los requisitos.'}{' '}
               La producción de {s.creators} × USD {s.fee} = USD {total} se simula en Onda. Sin invitaciones ni
               pagos.

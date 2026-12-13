@@ -28,6 +28,8 @@ try {
           ]),
         ),
       })
+    if (u.origin === origin && u.pathname === '/api/merchant' && req.postDataJSON().action === 'live')
+      return r.fulfill({ json: { login: true } })
     errors.push(u.pathname)
     return r.abort()
   })
@@ -57,9 +59,9 @@ try {
     await p.keyboard.press('Escape')
     await p.getByRole('link', { name: 'Preparar producto' }).click()
     await p.getByText('Concert Bag & Photo Insert', { exact: true }).first().waitFor()
-    const link = p.getByRole('link', { name: 'Abrir agente de Shopify' })
+    const link = p.getByRole('link', { name: 'Ingresar con Shopify' })
     await link.waitFor()
-    assert.equal(await link.getAttribute('href'), 'http://127.0.0.1:4173/?sell=2b2c18e1b4da&from=web')
+    assert.equal(await link.getAttribute('href'), '/api/merchant?login=2b2c18e1b4da')
     await fits()
     await p.goto(origin)
     await p.getByRole('button', { name: 'Revisar fuentes' }).click()

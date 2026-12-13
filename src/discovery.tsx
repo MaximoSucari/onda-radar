@@ -1,3 +1,6 @@
+import { showMode } from './hosted.ts'
+import cached from '../data/demo-discover.json' with { type: 'json' }
+import { Loading } from './loading.tsx'
 import { useEffect, useState } from 'react'
 import { Search, ArrowUpRight } from 'lucide-react'
 import { Modal } from './ui.tsx'
@@ -25,7 +28,7 @@ const categories: [RegExp, string][] = [
 ]
 export function Discovery() {
   const [open, show] = useState(false)
-  const [data, receive] = useState<Results>()
+  const [data, receive] = useState<Results | undefined>(showMode ? (cached as Results) : undefined)
   const [error, fail] = useState(false)
   useEffect(() => {
     if (!open || data) return
@@ -69,9 +72,7 @@ export function Discovery() {
             {error ? (
               <p role="alert">La fuente no respondió. Cerrá y volvé a intentar.</p>
             ) : !data ? (
-              <p role="status">
-                Leyendo las campañas de producto en CAMPFIRE y verificando el precio de cada opción…
-              </p>
+              <Loading variant="rows" label="Buscando preventas y revisando precios en CAMPFIRE…" />
             ) : (
               <>
                 <p>

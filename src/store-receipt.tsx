@@ -5,6 +5,7 @@ import { type PilotPlan, type PilotShop, money, shopProduct } from './commerce.t
 import type { StoreProduct } from './shop-export-csv.ts'
 import { Modal } from './ui.tsx'
 import { hosted } from './hosted.ts'
+import { CatalogImage } from './store-visuals.tsx'
 import './store-receipt.css'
 
 type Proof = {
@@ -89,7 +90,7 @@ export function EngineReceipt({ shop: s }: { shop: PilotShop }) {
   return (
     <>
       <button className="receipt-engine" onClick={() => show(true)}>
-        <img src={c.images[0]} alt="" />
+        <CatalogImage placement="badge" ideaId={s.plan.ideaId} src={c.images[0]} alt="" />
         <span>
           <b>{hosted ? 'Tienda privada en este navegador' : 'Vendure · Tienda privada'}</b>
           <small>
@@ -110,7 +111,14 @@ export function EngineReceipt({ shop: s }: { shop: PilotShop }) {
             </h3>
             <div className="receipt-gallery">
               {c.images.map((src, i) => (
-                <img key={src} src={src} alt={c.title + ' · ' + (i + 1)} />
+                <CatalogImage
+                  placement="gallery"
+                  key={src}
+                  ideaId={s.plan.ideaId}
+                  detail={i === 1}
+                  src={src}
+                  alt={c.title + ' · ' + (i + 1)}
+                />
               ))}
             </div>
             <h2>{c.title}</h2>

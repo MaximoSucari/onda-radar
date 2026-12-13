@@ -43,7 +43,7 @@ export async function privateRead<T>(file: string): Promise<T | undefined> {
   }
 }
 
-async function call(path: string, options: RequestInit) {
+export async function call(path: string, options: RequestInit) {
   const res = await fetch(base + path, {
     ...options,
     redirect: 'error',

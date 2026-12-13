@@ -56,7 +56,12 @@ async function fixture(t: TestContext, authorized = true) {
       return Response.json({ data: { id: company, name: mock.company } })
     if (verb === 'GET' && path === 'campaigns/' + id)
       return Response.json({
-        data: { id, status: mock.status, requirements: { contentGuidelines: mock.brief } },
+        data: {
+          id,
+          status: mock.status,
+          description: mock.brief,
+          requirements: { contentGuidelines: mock.brief },
+        },
       })
     if (verb === 'POST' && path === 'campaigns') return Response.json({ data: { id, status: 'draft' } })
     throw Error('Unexpected route')

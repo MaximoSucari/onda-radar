@@ -21,6 +21,7 @@ const input = {
   minPosts: 2,
 }
 const expected = {
+  description: input.brief,
   name: input.name,
   startsAt: input.startsAt,
   endsAt: input.endsAt,
@@ -111,15 +112,15 @@ test('Un borrador produce solo el JSON previsualizado y una clave de idempotenci
   assert.notEqual(keys[1], keys[2])
 })
 
-test('El borrador mínimo utiliza las fechas y no completa campos omitidos con valores externos', () => {
-  const result = draftPayload({ name: 'Test', startsAt: '2028-02-29', platforms: ['youtube'] })
-  assert.deepEqual(result, {
-    name: 'Test',
-    startsAt: '2028-02-29',
-    status: 'draft',
-    requirements: { platforms: ['youtube'] },
-    paymentStructure: { type: 'fixed', analyticsOnly: true },
-  })
+test('Exige un brief visible y no confunde los requisitos con la pestaña Brief', async (t) => {
+  assert.throws(
+    () => draftPayload({ name: 'Test', startsAt: '2028-02-29', platforms: ['youtube'] }),
+    matchError(400),
+  )
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ data: { id: 'demo', status: 'draft', requirements: expected.requirements } }),
+  )
+  assert.equal((await inspectDraft(auth, 'demo')).brief, undefined)
 })
 
 test('No se pueden inyectar estados activos, pagos, mensajes, personas, trabajos ni campos inválidos', async (t) => {

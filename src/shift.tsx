@@ -10,7 +10,21 @@ type Counts = {
   submissions: { count?: number; error?: string }
 }
 export async function shift<T>(path: string, body?: unknown): Promise<T> {
-  if (hosted) throw Error('En esta demo, los borradores se guardan en tu navegador.')
+  if (hosted) {
+    const action = path.split('?')[0]
+    const result = await fetch('/api/creator', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-onda-shift': '1' },
+      redirect: 'error',
+      cache: 'no-store',
+      body: JSON.stringify({ action, input: body, idea: (body as { back?: string })?.back }),
+      signal: AbortSignal.timeout(action === 'draft' ? 45000 : 18000),
+    }).catch(() => null)
+    const data = await result?.json().catch(() => null)
+    if (!result?.ok || !data)
+      throw Error(data?.error || 'No se pudo consultar SideShift. Tu guion sigue disponible.')
+    return data
+  }
   const options: RequestInit =
     body === undefined
       ? {}
@@ -26,7 +40,7 @@ export async function shift<T>(path: string, body?: unknown): Promise<T> {
   if (!res.ok || !data) throw Error(data?.error || 'No se pudo consultar SideShift.')
   return data
 }
-export function useConnection() {
+export function useConnection(enabled = true) {
   const [connection, set] = useState<Connection>()
   const [error, show] = useState('')
   const [loading, setLoading] = useState(false)
@@ -42,7 +56,7 @@ export function useConnection() {
     }
   }
   function check() {
-    if (hosted) return
+    if (!enabled) return
     void run(async () => set(await shift<Connection>('status')))
   }
   useEffect(() => {

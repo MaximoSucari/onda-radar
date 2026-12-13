@@ -15,6 +15,269 @@ type Script = [hook: string, open: string, action: string, reveal: string, cta: 
 type Concept = { audience: string; focus: string } & Record<Angle, Script>
 
 const concepts: Record<string, Concept> = {
+  'Build Your Own Animal Tail': {
+    audience:
+      'US parents and party hosts in Orlando planning a hands-on activity for a dinosaur birthday party.',
+    focus:
+      'Use an adult demonstrator and child-sized props. Show the actual kit contents and identify any extra supplies.',
+    demo: [
+      'This flat piece of cardboard is about to become a dinosaur tail.',
+      'Lay out one guest’s kit at a place setting and line up the cardboard pieces by size.',
+      'Show the folds and joins up close, then add a row of colorful back plates.',
+      'Attach the finished tail to a costume on a hanger and turn it for a full side view.',
+      'Tap to see what comes in each party kit.',
+    ],
+    problem: [
+      'What can guests make at the party and take home afterward?',
+      'Set an empty party favor bag beside one undecorated tail kit.',
+      'Decorate the pieces with two colors and show an adult completing the assembly.',
+      'Replace the favor bag with the finished costume piece at the same place setting.',
+      'Save this activity for the next birthday you host.',
+    ],
+    compare: [
+      'Can two identical kits turn into completely different dinosaurs?',
+      'Put two matching sets of cardboard pieces on opposite sides of a table.',
+      'Give one tail bold stripes and the other a pattern of bright spots.',
+      'Show the assembled tails together and point out how the patterns change along the folds.',
+      'Would your party table pick stripes or spots?',
+    ],
+  },
+  'Leather Starter Kit': {
+    audience: 'US beginners in Austin looking for a weekend craft project they can carry afterward.',
+    focus:
+      'Film the actual pre-cut pieces and the supplied guide. Disclose any extra materials and any steps you skip on camera.',
+    demo: [
+      'This pile of leather pieces turns into a little bag.',
+      'Fan out the pre-cut panels, strap and hardware beside the project guide.',
+      'Follow the guide and film one seam from the first stitch to the finished edge.',
+      'Lift the assembled bag by the strap and turn it so viewers can trace that same seam.',
+      'Tap to see the kit contents before choosing your first project.',
+    ],
+    problem: [
+      'I want to try leatherwork. Which tools do I actually need?',
+      'Clear a work surface and unpack the kit one piece at a time.',
+      'Match the tools to the guide and identify anything you had to supply yourself.',
+      'Show the finished bag beside the tools you used and name the step that took the most practice.',
+      'Save this checklist for your first leather project.',
+    ],
+    compare: [
+      'What would you keep for a second leather project?',
+      'Lay out the full starter kit in an overhead shot.',
+      'Separate the reusable tools from the pieces that become part of the bag.',
+      'Place the finished bag beside the tools and show which materials you would need again.',
+      'Would you want the next project with or without another set of tools?',
+    ],
+  },
+  'Neighborhood Recipe Cards': {
+    audience: 'US home cooks in New Orleans who shop at neighborhood markets and follow local chefs.',
+    focus:
+      'Use an approved original recipe. Get permission for market footage and credit participating cooks as agreed.',
+    demo: [
+      'I’m taking one recipe card from the market to my dinner table.',
+      'Pull a card from the box and frame the dish illustration beside its ingredient list.',
+      'Match three items from the list to their real counterparts at a participating market.',
+      'Cut to the finished dish beside the card and show the local shopping note that helped.',
+      'Tap to explore the recipes in this neighborhood box.',
+    ],
+    problem: [
+      'I bought a beautiful bunch of greens. What am I making tonight?',
+      'Place the greens on a counter and flip through the cards for a matching recipe.',
+      'Lay out the rest of the ingredients, pointing out what was already in the pantry.',
+      'Show the plated meal and any ingredients you still had to buy.',
+      'Which local ingredient should the next card feature?',
+    ],
+    compare: [
+      'One market basket, two dinner ideas. Which one would you cook?',
+      'Select two recipe cards that use at least one ingredient in common.',
+      'Arrange the shared ingredients in the middle and the extras beside each card.',
+      'Compare both shopping lists and choose the dish that fits tonight’s plans.',
+      'Save the idea that matches what you already have at home.',
+    ],
+  },
+  'A Local Food Atlas': {
+    audience: 'US visitors and Queens residents who enjoy discovering neighborhood food shops on foot.',
+    focus:
+      'Use a real sample route and original photography. Confirm shop hours and filming permission before the walk.',
+    demo: [
+      'Can a cookbook plan my Saturday in Queens?',
+      'Open the atlas to one neighborhood route and trace the first stop with a finger.',
+      'Match a point on the printed map to a participating shop and pick up one ingredient.',
+      'Return to the kitchen and set the ingredient beside the recipe it belongs to.',
+      'Tap to preview the route and its shopping list.',
+    ],
+    problem: [
+      'I saved a dozen food spots. Which ones belong on the same walk?',
+      'Place a handful of your own handwritten shop names next to the atlas.',
+      'Locate the stops that appear on one route and mark their order with removable tabs.',
+      'Show a short sequence of the walk and flag any stop you saved for another day.',
+      'Save this planning idea for your next afternoon in Queens.',
+    ],
+    compare: [
+      'Would you pick the neighborhood first or the meal?',
+      'Start at the map and turn to a recipe linked to one shop on that route.',
+      'Start again at a favorite dish and use its notes to find a different stop.',
+      'Show the two open spreads side by side and point out where each trip begins.',
+      'Choose the route you would give a visiting friend.',
+    ],
+  },
+  'Space-Saving Prep Board': {
+    audience: 'US apartment cooks in New York who bake on small counters and store equipment vertically.',
+    focus:
+      'Use the real metal board on a stable counter. Show the storage slot clearly and limit size claims to the sample.',
+    demo: [
+      'My pastry board lives in the same slot as my baking sheets.',
+      'Open the kitchen cabinet and slide the metal board out from beside a sheet pan.',
+      'Show the board on a clear counter as you roll out a small piece of dough.',
+      'Cut to the clean, dry board going back into the same slot, then close the cabinet.',
+      'Tap to check the dimensions against your storage space.',
+    ],
+    problem: [
+      'Where do you put a prep board when the counter doubles as a desk?',
+      'Show the empty work area and set the board down beside a bowl of dough.',
+      'Film the short prep session, then cut to the clean board ready for storage.',
+      'Slide it upright beside the baking sheets and return a notebook to the counter.',
+      'Save this storage idea for a small kitchen.',
+    ],
+    compare: [
+      'Which board fits next to my sheet pans?',
+      'Stand your usual board and the metal sample side by side to show their profiles.',
+      'Measure the available slot and try each board separately in the same cabinet.',
+      'Show whether the door closes in each case and report only what happened in this kitchen.',
+      'Measure your cabinet before choosing a board.',
+    ],
+  },
+  'Pocket Leather Wallet': {
+    audience: 'US shoppers in Miami who carry small handbags and still need a place for cards and change.',
+    focus:
+      'Use blank sample cards and loose coins. Show the actual pocket layout without exposing personal information.',
+    demo: [
+      'Here’s what I can carry in this palm-sized wallet.',
+      'Open the wallet in one hand and show the coin pocket beside the card slots.',
+      'Add blank cards and a few coins, then close the wallet in one continuous take.',
+      'Slip it into a small handbag and show the space left beside it.',
+      'Tap for a closer look at the pocket layout.',
+    ],
+    problem: [
+      'I can hear coins in this bag, but I can never find them.',
+      'Tip the contents of a small handbag onto a clean table.',
+      'Gather the coins into the wallet pocket and return the wallet to the bag.',
+      'Stage a checkout with a friend and show how you reach the change.',
+      'What else do you always carry in a small bag?',
+    ],
+    compare: [
+      'Same cards, same coins, two wallets. Which one fits my evening bag?',
+      'Show the compact wallet and your everyday wallet open beside the same contents.',
+      'Load each one in turn and show the closed profile at table height.',
+      'Try each in the evening bag and show whether its clasp closes.',
+      'Save this fit test for your next bag purchase.',
+    ],
+  },
+  'Trail Coffee Set': {
+    audience: 'US day hikers near Denver who enjoy pour-over coffee at scenic stops.',
+    focus:
+      'Film on a stable picnic table. Distinguish included equipment from the water, coffee and accessories you bring.',
+    demo: [
+      'Here’s what comes out of my pack for a trailside pour-over.',
+      'Unpack the reusable metal filter and cup on a picnic table with the trail in the background.',
+      'Show how the filter sits over the cup and capture the first drops of coffee.',
+      'Lift the filter away and cut to the packed set beside the finished drink.',
+      'Tap to see what is included in the portable set.',
+    ],
+    problem: [
+      'My favorite coffee setup takes up half the picnic table.',
+      'Arrange your usual brewing gear on a table and film it from directly above.',
+      'Clear the table and lay out only what you used for the portable pour-over.',
+      'Show what goes back into the pack, including your container for used grounds.',
+      'Save this packing list for your next morning hike.',
+    ],
+    compare: [
+      'Would you pack a paper filter or a reusable metal one?',
+      'Set the two filter options side by side with the same cup.',
+      'Film a separate brew with each setup, using the same coffee and water amounts.',
+      'Show the cleanup for each and name one tradeoff you noticed along the way.',
+      'Pick the setup you would take on a day hike.',
+    ],
+  },
+  'Pocket Umbrella & Case': {
+    audience:
+      'US transit riders in Seattle who carry a compact umbrella between walks, trains and indoor stops.',
+    focus:
+      'Use the actual folding umbrella and case. Demonstrate storage without making waterproofing or UV protection claims.',
+    demo: [
+      'Watch how this umbrella goes from open to packed at the station.',
+      'Film the open canopy outside, away from other pedestrians.',
+      'Close and fold the umbrella in one continuous shot, then slide it into its case.',
+      'Show the closed case beside a commuter bag and try it in the side pocket.',
+      'Tap to compare the folded size with your bag.',
+    ],
+    problem: [
+      'The rain stopped. Now I have a damp umbrella in one hand and a train to catch.',
+      'Stop under cover and frame the damp canopy beside the open case.',
+      'Fold the umbrella and show how you carry it in the case during the next leg of the trip.',
+      'At your destination, open the case and show the condition of the lining before drying the umbrella.',
+      'Save this routine for your next rainy commute.',
+    ],
+    compare: [
+      'How much room does the umbrella case add?',
+      'Measure the folded umbrella on its own against a ruler.',
+      'Repeat with the case closed and show both measurements together.',
+      'Test both options in the same exterior pocket and show how easy each is to retrieve.',
+      'Would you carry the case on your daily commute?',
+    ],
+  },
+  'Concert Bag & Photo Insert': {
+    audience:
+      'US concertgoers in Los Angeles who collect photo cards and plan a different outfit for each show.',
+    focus:
+      'Use your own photos or illustrations. Keep tickets and personal details out of frame. Bag policies vary by venue.',
+    demo: [
+      'Same clear bag, two shows. Watch the front change.',
+      'Hold the bag against your first outfit and tilt it toward the camera so all four photo cards are visible.',
+      'Film one continuous overhead shot as you slide out the insert, swap the cards and put it back.',
+      'Match the opening pose in a second outfit. Cut between the two looks and end on a close-up of the new cards.',
+      'Tap to see the insert. Check your venue’s bag policy before the show.',
+    ],
+    problem: [
+      'My favorite photo card keeps slipping behind my keys.',
+      'Place a card loose inside the clear bag, add keys and show what happens when you pick it up.',
+      'Move the same card into the front insert and add three original illustrations around it.',
+      'Lift the bag by its handles and show exactly which cards are visible with the keys inside.',
+      'Which four cards would you take to your next show?',
+    ],
+    compare: [
+      'Four matching cards or four different memories?',
+      'Fill the insert with four original photos in one color palette and film it against a plain jacket.',
+      'Swap in four photos from different outings, keeping the bag, jacket and framing the same.',
+      'Show both arrangements side by side, then hold up the one you would wear tonight.',
+      'Save your favorite layout for your next concert outfit.',
+    ],
+  },
+  'Second Life Candle': {
+    audience: 'US gift shoppers in Portland who collect handmade ceramics and keep small plants at home.',
+    focus:
+      'Use an unlit candle and a clean, empty vessel of the same design. Show a removable nursery pot inside the ceramic piece.',
+    demo: [
+      'A candle today. A tiny windowsill garden later.',
+      'Turn the unlit candle in your hands to show the glaze and the shape of the rim.',
+      'Match cut to an empty, clean vessel in the same position and lower a small potted plant inside.',
+      'Place the ceramic planter on a windowsill and lift the inner pot briefly to show how it fits.',
+      'Tap to see the ceramic design and check the opening against your plant pot.',
+    ],
+    problem: [
+      'I keep beautiful candle jars. Here’s a job for this one.',
+      'Show a shelf of clean, empty vessels beside a plant in a plain nursery pot.',
+      'Measure the opening of the ceramic vessel and the widest point of the nursery pot.',
+      'Nest the smaller pot inside and show the finished arrangement on a narrow shelf.',
+      'Save this idea for the next candle vessel you keep.',
+    ],
+    compare: [
+      'Which plant would you pair with this glaze?',
+      'Set a clean, empty candle vessel in daylight and frame it at shelf height.',
+      'Try a trailing plant, then a compact succulent, each in its own removable pot.',
+      'Compare both silhouettes against the same wall and show the ceramic pattern up close.',
+      'Pick the pairing you would give as a housewarming gift.',
+    ],
+  },
   'Sunset Graphic Tee': {
     audience: 'US shoppers who wear relaxed graphic tees and collect national park souvenirs.',
     focus: 'Film the same charcoal tee from both sides in daylight. Keep the mountain graphic in frame.',

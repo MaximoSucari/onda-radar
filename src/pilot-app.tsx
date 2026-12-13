@@ -1,3 +1,4 @@
+import { Loading } from './loading.tsx'
 import { api as ondaRequest } from './api.ts'
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -56,7 +57,7 @@ import {
 } from './commerce.ts'
 import { Storefront } from './storefront.tsx'
 import { ShiftProof, saveBrowserDraft } from './shift-proof.tsx'
-import { hosted } from './hosted.ts'
+import { hosted, showMode } from './hosted.ts'
 import { DemandPlan, DemandResults } from './demand.tsx'
 import { mediumLabel, type DemandScenario } from './demand.ts'
 import '@fontsource-variable/fraunces/index.css'
@@ -68,7 +69,7 @@ const steps = ['Señales', 'Proveedor', 'Tienda', 'UGC', 'Ads', 'Compra', 'Resul
 const forward = [
   'Comparar proveedores',
   'Preparar tienda',
-  hosted ? 'Crear tienda de prueba' : 'Crear tienda privada en Vendure',
+  showMode ? 'Simular tienda Shopify' : hosted ? 'Crear tienda de prueba' : 'Crear tienda privada en Vendure',
   'Simular UGC + Ads',
   'Simular clic en el anuncio',
 ]
@@ -85,7 +86,7 @@ function Frame({ children, step, back }: { children: ReactNode; step?: number; b
           </a>
           <span className="pf-pill">
             <FlaskConical size={14} />
-            {hosted ? 'Demo web' : 'Demo local'}
+            {showMode ? 'Demo sin conexión' : hosted ? 'Demo web' : 'Demo local'}
           </span>
           <a href="/?tiendas=1">
             <Store size={16} />
@@ -333,7 +334,7 @@ function Builder({ o, offers, links }: { o: Opportunity; offers: Vendor[]; links
       })
       saveCreative(s.id)
       rememberShop(s)
-      location.assign(campaignPath(s))
+      location.assign(campaignPath(s) + (showMode ? '&show=1' : ''))
     } catch (e) {
       warn(e instanceof Error ? e.message : 'No se pudo guardar la tienda.')
       setBusy(false)
@@ -443,7 +444,7 @@ function Builder({ o, offers, links }: { o: Opportunity; offers: Vendor[]; links
                 goods ? 'Abastecimiento en USA' : 'Herramientas y costos',
                 'Ficha para USA · USD',
                 'Campaña UGC',
-                hosted ? 'Demanda · UGC + Ads' : 'SideShift · UGC + Ads',
+                hosted && !showMode ? 'Demanda · UGC + Ads' : 'SideShift · UGC + Ads',
               ][step]
             }
           </div>
@@ -545,7 +546,7 @@ function Builder({ o, offers, links }: { o: Opportunity; offers: Vendor[]; links
           )}
           {step === 2 && (
             <>
-              <h1>Prepará tu tienda</h1>
+              <h1>{showMode ? 'Shopify · Ficha de producto' : 'Prepará tu tienda'}</h1>
               <p>
                 Onda carga las imágenes, la descripción, el precio y {goods ? 'el stock' : 'los cupos'}{' '}
                 {hosted
@@ -598,7 +599,14 @@ function Builder({ o, offers, links }: { o: Opportunity; offers: Vendor[]; links
                 {plan.vendor} · {plan.units} {goods ? 'unidades' : 'cupos'} · Margen estimado{' '}
                 {forecast.margin?.toFixed(1)} %
               </p>
-              {goods && valid && <Export saved={proof?.url} plan={plan} />}
+              {showMode && <p className="pf-kicker">Simulación · No se modifica Shopify</p>}
+              {showMode && o.id === '1e58236c11a2' && (
+                <p>Shopify · 13 dic 2026 · Borrador verificado por USD 48,70 con una imagen y stock cero.</p>
+              )}
+              {showMode && o.id === '8bad003c3674' && (
+                <p>Shopify · 13 dic 2026 · Ficha activa por USD 24 con dos imágenes y stock cero.</p>
+              )}
+              {!showMode && goods && valid && <Export saved={proof?.url} plan={plan} />}
             </>
           )}
           {step === 4 && (
@@ -970,9 +978,13 @@ async function resolvePage() {
 }
 function App() {
   const [page, set] = useState<ReactNode>(
-    <Frame>
-      <p>Preparando la tienda…</p>
-    </Frame>,
+    params.has('store') ? (
+      <Loading variant="store" />
+    ) : (
+      <Frame step={params.has('sales') ? 6 : params.has('tiendas') ? undefined : 0}>
+        <Loading variant={params.has('sales') ? 'results' : params.has('tiendas') ? 'rows' : 'builder'} />
+      </Frame>
+    ),
   )
   useEffect(() => {
     document.title = 'Onda · Tiendas de prueba'

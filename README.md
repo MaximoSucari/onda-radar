@@ -11,13 +11,19 @@ La portada compara negocios existentes por evidencia económica en el mercado or
 - **Proveedores** muestra opciones de catálogo cuando existen y distingue los componentes sueltos del producto completo. `node scripts/check-suppliers.ts --missing` comprueba las fichas nuevas. Sin ese argumento vuelve a verificar el índice. La búsqueda de ofertas nuevas usa la instalación privada.
 - **Pruebas**. Ejecutá `npm run build:hosted` y `node scripts/smoke-markets.mjs` para verificar el recorrido y seis anchos de pantalla sin tocar cuentas.
 
+## Demo sin conexión
+
+Abrí [la demo](https://onda-radar.vercel.app/?show=1) una vez con conexión en el navegador del evento. Esperá a ver **Lista sin conexión**. Elegí un negocio y tocá **Iniciar demo**. El recorrido incluye proveedor, ficha, brief, anuncio, compra y ventas con datos precargados. No contacta a las cuentas de producción. Las ventas y la campaña son simulaciones. Los registros de verificación corresponden a la fecha indicada. Los enlaces a sitios de terceros requieren red.
+
 ## Shopify en vivo
 
-En el radar elegí **Preparar producto**. Desde la web, **Abrir agente de Shopify** lleva el identificador a Onda en el equipo vinculado. En la instalación privada se conecta directamente. El servidor consulta por SKU la tienda autorizada, muestra estado, inventario y medios, y ofrece abrir el producto existente o revisar un borrador nuevo. Solo un clic explícito tras revisar la ficha y las imágenes permite crearlo. Las imágenes conceptuales subidas pueden ser accesibles a quien tenga la URL. Onda no publica productos automáticamente.
+Elegí **Preparar producto** e **Ingresar con Shopify**. Vercel verifica la cuenta propietaria mediante OAuth, busca el SKU y muestra la ficha ya existente o permite revisar las imágenes, el precio y el texto. Solo una confirmación permite crear un borrador con stock cero. Las imágenes conceptuales subidas pueden ser accesibles por URL. La tienda se fija en el servidor.
 
-El agente de esta versión requiere Node.js 24, el proyecto en ejecución en `127.0.0.1:4173` y una sesión local de [Shopify CLI](https://shopify.dev/docs/api/shopify-cli/store/store-auth) autorizada por el titular para la tienda en USD. Abrí `Onda.command` o ejecutá `npm run build` y `npm start`. Vercel no recibe las credenciales, los datos privados del administrador ni las solicitudes de escritura. Desde otro equipo sin agente podés consultar fuentes y fichas, pero no operar la cuenta.
+Para producción, la app privada usa el mismo dominio de Onda y la ruta `/api/merchant` como URL de inicio y de retorno. La configuración usa `SHOPIFY_STORE`, `SHOPIFY_SHOP_ID`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET` y `ONDA_SESSION_SECRET` (32 bytes aleatorios en hexadecimal). Definí los secretos en el entorno de producción de Vercel, sin prefijo VITE. Los permisos son `write_products,write_files,write_inventory,read_locations`. Para ejecutar en otra cuenta hay que adaptar el origen en el servidor y el registro de la aplicación.
 
-Para conectar una instalación nueva, instalá Shopify CLI en `.onda/cli`, autenticá el dominio de la tienda con permisos `write_products,write_files,write_inventory,read_locations` y consultá su identificador con `shop { id myshopifyDomain currencyCode }`. Guardá en `.onda/shopify-trial.json` con permisos 0600 los campos `store` (dominio myshopify.com), `shopId` (GID exacto), `expiresAt` (vencimiento en milisegundos) y `allowBasic` con valor `true`. Este perfil limita los borradores a stock cero con inventario rastreado y sin reservas por encima del stock en Trial y Basic. Si la sesión vence, volvé a autenticar y verificá el dominio y el identificador antes de renovar la fecha.
+**Campañas** usa OAuth con PKCE en `/api/creator`, `SIDESHIFT_COMPANY_ID` y `SIDESHIFT_CLIENT_ID`. La cuenta se verifica en SideShift. Antes de crear, Onda muestra el texto completo y busca borradores del mismo nombre. El campo `description` alimenta la pestaña Brief. Onda vuelve a leer el contenido y el estado remoto. No se crean empleos, invitaciones ni pagos.
+
+La instalación local sigue disponible por separado con Shopify CLI y el archivo privado `.onda/shopify-trial.json`. La web de producción funciona sin ese servidor.
 
 La publicación, el procesamiento de pagos, las tarifas de envío y el stock se administran en Shopify. Antes de publicar validá la muestra, el proveedor y las fotos definitivas. Los pedidos del simulador nunca modifican esta tienda.
 

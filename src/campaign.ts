@@ -2,6 +2,29 @@ import { hosted } from './hosted.ts'
 import { suggestBrief, type Angle, type Brief } from './brief.ts'
 import type { Opportunity } from './research.ts'
 
+// Keep these small, trusted illustrations in the versioned client bundle.
+// A deployment changing the public directory must not break a still-open tab.
+const vectors = import.meta.env?.MODE
+  ? import.meta.glob<string>('../public/concepts/*.svg', { query: '?raw', import: 'default', eager: true })
+  : {}
+const vectorUrls = new Map<string, string>()
+export function conceptUrl(slug: string, detail = false): string {
+  const key = slug + (detail ? ':detail' : '')
+  const hit = vectorUrls.get(key)
+  if (hit) return hit
+  const source = vectors['../public/concepts/' + slug + '.svg']
+  if (!source) return '/concepts/' + encodeURIComponent(slug) + '.svg'
+  // Match the center two-thirds crop made by hostedImages.
+  const frame = detail
+    ? source.replace('viewBox="0 0 640 640"', 'viewBox="106.667 106.667 426.666 426.666"')
+    : source
+  const url =
+    'data:image/svg+xml,' +
+    encodeURIComponent(frame).replace(/['()]/g, (c) => '%' + c.charCodeAt(0).toString(16))
+  vectorUrls.set(key, url)
+  return url
+}
+
 export const networks = { tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' }
 export type Network = keyof typeof networks
 export const angles = { demo: 'Demostración', problem: 'Problema', compare: 'Comparación' }

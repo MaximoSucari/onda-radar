@@ -4,6 +4,7 @@ import { CheckCircle2, Download, ShieldCheck, ShoppingBag } from 'lucide-react'
 import { External, Modal, download } from './ui.tsx'
 import { shopDraftCSV, type StoreProduct } from './shop-export-csv.ts'
 import { hosted } from './hosted.ts'
+import { Loading } from './loading.tsx'
 import './shop-export.css'
 
 type Shop = { configured: boolean; store: string; trial?: true; zeroStock?: boolean }
@@ -42,13 +43,19 @@ const validStore = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(value)
 const money = (amount: number) =>
   'USD ' + amount.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const post = (action: 'review' | 'create', payload: unknown) =>
-  ondaRequest(endpoint + '/' + action, {
+function request(action: 'status' | 'review' | 'create', payload: object = {}, signal?: AbortSignal) {
+  const options: RequestInit = { signal, cache: 'no-store', redirect: 'error' }
+  if (action === 'status' && !hosted) return ondaRequest(endpoint, options)
+  const post: RequestInit = {
+    ...options,
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-onda-store': '1' },
-    body: JSON.stringify(payload),
-    redirect: 'error',
-  })
+    body: JSON.stringify(hosted ? { action, ...payload } : payload),
+  }
+  return hosted
+    ? fetch('/api/merchant', { ...post, credentials: 'same-origin' })
+    : ondaRequest(endpoint + '/' + action, post)
+}
 
 function validInventory(data: Inventory | undefined, stock?: Stock) {
   if (!stock) return data === undefined
@@ -74,7 +81,7 @@ function downloadCSV(product: StoreProduct) {
   download('onda-' + product.sku.replace(/[^A-Za-z0-9_-]/g, '-') + '.csv', csv, 'text/csv;charset=utf-8')
 }
 export function ShopExport(props: Options) {
-  return hosted ? <PreviewCSV {...props} /> : <AccountExport {...props} />
+  return hosted && !props.reviewOnOpen ? <PreviewCSV {...props} /> : <AccountExport {...props} />
 }
 function PreviewCSV({ product, close }: Options) {
   const [error, warn] = useState('')
@@ -143,7 +150,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
   const card = review?.product ?? product
   useEffect(() => {
     const controller = new AbortController()
-    ondaRequest(endpoint, { signal: controller.signal, redirect: 'error', cache: 'no-store' })
+    request('status', {}, controller.signal)
       .then(async (r) => {
         if (!r.ok) throw Error()
         const status: Shop = await r.json()
@@ -181,7 +188,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
     showImage([])
     const { title, description, price, sku } = product
     try {
-      const response = await post('review', { title, description, price, sku, inventory: stock })
+      const response = await request('review', { title, description, price, sku, inventory: stock })
       const result = await response.json()
       if (!response.ok) {
         if (result.uncertain) setUncertain(true)
@@ -215,7 +222,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
     setPending('create')
     setError('')
     try {
-      const response = await post('create', {
+      const response = await request('create', {
         token: review.token,
         confirm: true,
         product: review.product,
@@ -288,6 +295,13 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
             No se pudo confirmar el estado. Revisá el SKU {card.sku} en Productos de {shop?.store} antes de
             continuar. Onda no repetirá la operación.
           </p>
+        ) : !shop ||
+          pending === 'review' ||
+          (reviewOnOpen && !started.current && shop.configured && inventory && !saved) ? (
+          <Loading
+            variant="card"
+            label={shop ? 'Verificando el borrador y las imágenes' : 'Consultando Shopify'}
+          />
         ) : review ? (
           <div className="sx-review">
             <h3>
@@ -298,17 +312,20 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
               <div className="sx-test-store">
                 <p>
                   <b>
-                    {review.inventory.trial ? 'Tienda vinculada · Shopify' : 'Tienda de desarrollo'} ·{' '}
-                    {review.inventory.location.name}
+                    {hosted || review.inventory.trial ? 'Tienda vinculada · Shopify' : 'Tienda de desarrollo'}{' '}
+                    · {review.inventory.location.name}
                   </b>
                 </p>
                 <p>Stock inicial · {review.inventory.units} unidades</p>
                 <div className="sx-images">
                   {review.inventory.images.map((image, i) => {
-                    const src = endpoint + '/image/' + review.inventory!.ideaId + '/' + i + '/' + image.hash
+                    const src = hosted
+                      ? '/demo-assets/' + review.inventory!.ideaId + '/' + i + '.png'
+                      : endpoint + '/image/' + review.inventory!.ideaId + '/' + i + '/' + image.hash
                     return (
                       <a href={src} key={i} target="_blank" rel="noreferrer">
                         <img
+                          className={!loaded.includes(i) ? 'ol-image' : undefined}
                           src={src}
                           alt={image.name}
                           onLoad={() => showImage((old) => (old.includes(i) ? old : [...old, i]))}
@@ -388,7 +405,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
                 {inventory ? (
                   <p>
                     Prepará un producto nuevo con imágenes, precio y {inventory.units} unidades.{' '}
-                    {shop.trial
+                    {hosted || shop.trial
                       ? 'Onda verificará la tienda autorizada, el plan y la moneda USD antes de subir archivos.'
                       : 'Onda verificará que sea una tienda de desarrollo en USD antes de subir archivos.'}
                   </p>
@@ -399,7 +416,7 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
                   </p>
                 )}
                 <button className="primary" disabled={!!pending} onClick={() => void preview(inventory)}>
-                  {pending ? 'Verificando tienda…' : 'Revisar borrador'}
+                  Revisar borrador
                 </button>
                 {inventory && !shop.zeroStock && (
                   <button className="sx-basic" disabled={!!pending} onClick={() => void preview()}>
@@ -409,9 +426,8 @@ function AccountExport({ product, close, inventory, saved, reviewOnOpen }: Optio
               </div>
             ) : (
               <p className="sx-state" role="status">
-                {shop
-                  ? 'Sin tienda conectada. Podés descargar la ficha con precio. Para subir fotos y stock, conectá una tienda de prueba autorizada en USD.'
-                  : 'Buscando una tienda conectada…'}
+                Sin tienda conectada. Podés descargar la ficha con precio. Para subir fotos y stock, conectá
+                una tienda autorizada en USD.
               </p>
             )}
             <div className="sx-csv">

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { suggestBrief, type Angle, type Brief } from '../src/brief.ts'
+import { catalog, toIdea } from '../src/markets.ts'
+import { campaign, suggestions } from '../src/campaign.ts'
 import type { Opportunity, ResearchRun } from '../src/research.ts'
 
 const run: ResearchRun = JSON.parse(await readFile('data/ultimo-informe.json', 'utf8'))
@@ -44,6 +46,36 @@ test('Diez conceptos con tres guiones completos y distintos por propuesta', () =
   assert.equal(names.size, 30)
   assert.equal(hooks.size, 30)
   assert.equal(audiences.size, 10)
+})
+
+test('Cada referencia internacional prepara tres guiones originales para el producto local', () => {
+  const hooks = new Set<string>()
+  const shots = new Set<string>()
+  const audiences = new Set<string>()
+  for (const entry of catalog) {
+    const idea = toIdea(entry)
+    for (const angle of angles) {
+      const b = suggestBrief(idea, angle)
+      checkLengths(b)
+      assert.match(b.audience, /^US /)
+      assert.notEqual(b.hook, idea.hook)
+      assert.doesNotMatch(JSON.stringify(b), /https?:|…|guarantee|best ever/i)
+      const draft = campaign(idea, { ...suggestions(), angle })
+      assert.ok(draft.brief.includes(b.hook))
+      assert.ok(!draft.brief.includes(entry.business))
+      hooks.add(b.hook)
+      b.shots.forEach((s) => shots.add(s))
+      audiences.add(b.audience)
+      if (entry.slug === 'fan-bag') {
+        assert.match(b.description, /policies vary by venue/)
+        assert.match(b.shots.join(' '), /insert/)
+      }
+      if (entry.slug === 'candle') assert.match(b.shots.join(' '), /pot/)
+    }
+  }
+  assert.equal(hooks.size, catalog.length * 3)
+  assert.equal(shots.size, catalog.length * 9)
+  assert.equal(audiences.size, catalog.length)
 })
 
 test('La campaña de relevos muestra productos concretos y cada edición queda aislada', () => {

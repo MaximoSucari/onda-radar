@@ -21,7 +21,9 @@ const validHash = (value: string) => /^[a-f0-9]{64}$/.test(value)
 const validId = (value: string) => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,256}$/.test(value)
 const proofFile = (dir: string, company: string, idea: string) =>
   join(dir, 'proof-' + digest(JSON.stringify([company, idea])) + '.json')
-const receiptKey = (company: string, payload: Payload) => digest(JSON.stringify([company, payload]))
+// The visible brief mirrors the existing guidelines. Retain legacy receipt keys.
+const receiptKey = (company: string, { description, ...payload }: Payload) =>
+  digest(JSON.stringify([company, payload]))
 export const receiptPath = (dir: string, company: string, payload: Payload) =>
   join(dir, 'receipt-' + receiptKey(company, payload) + '.json')
 

@@ -1,3 +1,4 @@
+import { Loading } from './loading.tsx'
 import { marketEntry, merchantPath } from './markets.ts'
 import { api as ondaRequest } from './api.ts'
 import { Suppliers, SupplySummary, useSupply } from './suppliers.tsx'
@@ -333,7 +334,7 @@ function Integrations({ state, details }: { state?: ResearchState; details: () =
           <h1>Integraciones</h1>
           <p>
             {hosted
-              ? 'El informe tiene fecha de corte. Shopify usa el agente privado de tu equipo.'
+              ? 'Shopify y SideShift se conectan desde el navegador con acceso privado.'
               : 'Configuración local y cobertura del informe seleccionado.'}
           </p>
         </div>
@@ -345,8 +346,8 @@ function Integrations({ state, details }: { state?: ResearchState; details: () =
             <Clapperboard />
             <h2>SideShift y anuncios</h2>
             <p>
-              Prepará el guion para creadores y simulá cuánto venderías con videos orgánicos y con pauta. La
-              demo no contacta creadores, publica anuncios ni mueve dinero.
+              Guardá un borrador con su brief en SideShift. Podés simular los resultados de UGC y pauta sin
+              enviar invitaciones ni pagar.
             </p>
             <a href="/?demo=campana">Preparar campaña</a>
           </div>
@@ -428,7 +429,7 @@ function Integrations({ state, details }: { state?: ResearchState; details: () =
           <h2>Shopify</h2>
           <p>
             {hosted
-              ? 'Abrí una idea y elegí Ver en Shopify. El agente privado consulta la tienda en vivo y te pide aprobación para cada borrador.'
+              ? 'Elegí un producto e ingresá con Shopify para revisar y crear un borrador con stock cero.'
               : (state?.shopify
                   ? 'Importación de ventas configurada.'
                   : 'Shopify está disponible desde las fichas de producto.') +
@@ -489,10 +490,15 @@ function App() {
     ? choices.find((o) => o.id === campaignId)
     : (choices.find((o) => o.en === 'Family Handoff Board') ?? choices[0])
   const supplierIdea = choices.find((o) => o.id === supplierId)
+  const [resolvedId, resolved] = useState('')
   const missingId =
     supplierId && !supplierIdea ? supplierId : page === 'Campañas' && !campaignIdea ? campaignId : ''
+  const firstLoad = !state && !error
+  const waitingForIdea =
+    firstLoad || (!!state && /^[a-f0-9]{12}$/.test(missingId) && resolvedId !== missingId)
   useEffect(() => {
     if (!state || !/^[a-f0-9]{12}$/.test(missingId)) return
+    resolved('')
     const abort = new AbortController()
     void ondaRequest('/api/supply/' + missingId + '/idea', { signal: abort.signal })
       .then(async (res) => {
@@ -502,6 +508,9 @@ function App() {
           cacheIdeas((old) => [item, ...old.filter((i) => i.id !== item.id)].slice(0, 30))
       })
       .catch(() => {})
+      .finally(() => {
+        if (!abort.signal.aborted) resolved(missingId)
+      })
     return () => abort.abort()
   }, [missingId, !!state])
   const supplyTarget =
@@ -634,9 +643,11 @@ function App() {
                 switchView('Proyectos', next.key)
               }}
             />
+          ) : waitingForIdea ? (
+            <Loading variant="suppliers" />
           ) : (
             <div className="card empty">
-              <h2>{busy ? 'Cargando la idea…' : 'Esta idea no aparece en el informe actual'}</h2>
+              <h2>Esta idea no aparece en el informe actual</h2>
               <button className="button" onClick={() => switchView('Radar')}>
                 Volver al radar
               </button>
@@ -713,7 +724,9 @@ function App() {
                     <button onClick={() => switchView('Integraciones')}>Ver integraciones</button>
                   </div>
                 )}
-                {run || saved.length ? (
+                {firstLoad || (!run && !onlySaved && state?.running && !state.error) ? (
+                  <Loading variant="ranking" label={state?.stage || 'Cargando el informe'} />
+                ) : run || saved.length ? (
                   <div className="grid">
                     <section className="card listing">
                       <div className="tools">
@@ -866,13 +879,7 @@ function App() {
                 ) : (
                   <div className="empty card">
                     <ScanSearch size={30} />
-                    <h2>
-                      {busy
-                        ? 'Buscando el último informe…'
-                        : state?.running
-                          ? 'Reuniendo señales'
-                          : 'Tu primer informe'}
-                    </h2>
+                    <h2>{state?.running ? 'Reuniendo señales' : 'Tu primer informe'}</h2>
                     <p>
                       El agente lee medios de Estados Unidos, formula búsquedas y contrasta las señales para
                       generar diez propuestas.
@@ -892,15 +899,26 @@ function App() {
                   advanced={() => launch(campaignIdea)}
                   back={() => switchView('Radar')}
                 />
+              ) : waitingForIdea ? (
+                <Loading variant="campaign" />
               ) : (
                 <div className="empty">
-                  <h2>{busy ? 'Preparando campaña…' : 'Investigá una idea en el radar para empezar'}</h2>
+                  <h2>
+                    {campaignId
+                      ? 'No pudimos encontrar esta idea'
+                      : 'Investigá una idea en el radar para empezar'}
+                  </h2>
                   <button className="button" onClick={() => switchView('Radar')}>
                     Volver al radar
                   </button>
                 </div>
               ))}
-            {page === 'Integraciones' && <Integrations state={state} details={() => setModal('sources')} />}
+            {page === 'Integraciones' &&
+              (firstLoad ? (
+                <Loading variant="rows" label="Cargando integraciones" />
+              ) : (
+                <Integrations state={state} details={() => setModal('sources')} />
+              ))}
             {page === 'Proyectos' &&
               (project ? (
                 <Workspace

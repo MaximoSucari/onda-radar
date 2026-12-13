@@ -1,0 +1,361 @@
+/* The same geometry is used before JS and while a route is reading its data. */
+.ol-load {
+  --ol-tint: #e9edf4;
+  --ol-ink: #dfe5ee;
+  min-width: 0;
+}
+.ol-load * {
+  box-sizing: border-box;
+}
+.ol-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ol-bar,
+.ol-visual {
+  display: block;
+  background: var(--ol-tint, #e9edf4);
+  border-radius: 7px;
+  height: 11px;
+}
+.ol-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.64fr) minmax(347px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.ol-panel,
+.ol-builder .ol-layout {
+  border-radius: 19px;
+  overflow: hidden;
+  border: 1px solid #dfe4ed;
+  background: #fff;
+}
+.ol-panel,
+.ol-card,
+.ol-layout > .ol-visual {
+  position: relative;
+  overflow: hidden;
+}
+.ol-tools,
+.ol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: 21px;
+  height: 71px;
+}
+.ol-row {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 15% 9%;
+  height: 83px;
+  border-top: 1px solid #edf0f5;
+}
+.ol-row > :first-child {
+  height: 50px;
+  border-radius: 12px;
+}
+.ol-row > :nth-child(2) {
+  display: grid;
+  gap: 9px;
+}
+.ol-lines,
+.ol-head,
+.ol-copy {
+  display: grid;
+  gap: 13px;
+}
+.ol-head {
+  width: min(460px, 90%);
+  margin: 32px 0 25px;
+}
+.ol-head .ol-bar:nth-child(4) {
+  display: none;
+}
+.ol-copy {
+  padding: 28px;
+  gap: 24px;
+}
+.ol-visual {
+  height: 245px;
+  border-radius: 0;
+  background: linear-gradient(124deg, #eff2f7, #e4e9f1);
+}
+.ol-stats {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ol-results > .ol-stats {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 20px;
+}
+.ol-merchant .ol-layout {
+  grid-template-columns: 1.2fr 1fr;
+}
+.ol-merchant .ol-visual {
+  height: min(340px, 90vw);
+}
+.ol-campaign .ol-layout {
+  grid-template-columns: 0.96fr 1.14fr;
+}
+.ol-builder .ol-layout {
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+}
+.ol-builder .ol-panel,
+.ol-store .ol-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ol-builder .ol-copy {
+  padding: clamp(22px, 3.5vw, 50px);
+  gap: 42px;
+}
+.ol-builder .ol-visual {
+  height: 535px;
+}
+.ol-store {
+  min-height: 100dvh;
+  background: #fffdf7;
+  border-top: 35px solid #172b86;
+  padding-top: 40px;
+}
+.ol-store::before {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 28px;
+  margin: 0 auto 58px;
+  background: var(--ol-ink);
+  border-radius: 9px;
+}
+.ol-store .ol-layout {
+  width: min(1150px, 90%);
+  margin: auto;
+  grid-template-columns: 1.1fr 1fr;
+}
+.ol-store .ol-visual {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+.ol-start {
+  min-height: 100dvh;
+  background: #f5f6f9;
+}
+.ol-nav {
+  background: white;
+  border-bottom: 1px solid #e1e5ec;
+}
+.ol-nav > div,
+.ol-initial {
+  width: min(1216px, 93vw);
+  margin: auto;
+}
+.ol-nav > div {
+  display: flex;
+  align-items: center;
+  height: 74px;
+  font:
+    800 25px 'Manrope Variable',
+    Arial,
+    sans-serif;
+  color: #182338;
+  letter-spacing: -1.2px;
+}
+.ol-nav img {
+  margin-right: 8px;
+}
+.ol-nav .ol-bar {
+  width: 106px;
+  margin-left: 42px;
+  height: 13px;
+}
+.ol-nav .ol-bar:last-child {
+  margin-left: auto;
+  height: 36px;
+}
+.ol-start .ol-head {
+  margin: 39px 0 27px;
+  gap: 16px;
+}
+.ol-head > .ol-bar:first-child {
+  width: 38%;
+  height: 14px;
+}
+.ol-head > .ol-bar:nth-child(2) {
+  width: 94%;
+  height: 36px;
+  background: var(--ol-ink);
+}
+.ol-head > .ol-bar:last-child {
+  width: 76%;
+  height: 15px;
+}
+.ol-start .ol-tools .ol-bar {
+  width: 20%;
+  height: 23px;
+}
+.ol-start .ol-tools .ol-bar:last-child {
+  height: 31px;
+  width: 15%;
+}
+.ol-start .ol-lines {
+  padding: 26px;
+}
+.ol-start .ol-lines .ol-bar:first-child {
+  width: 38%;
+}
+.ol-start .ol-lines .ol-bar:nth-child(2) {
+  height: 26px;
+  width: 78%;
+  background: var(--ol-ink);
+}
+.ol-start .ol-lines .ol-bar:last-child {
+  width: 64%;
+}
+.ol-lineset {
+  background: #f7f8fb;
+  padding-top: 32px;
+}
+.ol-lineset > span {
+  height: 81px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 15% 10%;
+  gap: 16px;
+  padding: 0 24px;
+  align-items: center;
+  border-top: 1px solid #edf0f5;
+}
+.ol-lineset > span::before,
+.ol-lineset > span::after {
+  content: '';
+  border-radius: 10px;
+  height: 52px;
+  background: var(--ol-tint);
+}
+.ol-lineset > span::after {
+  grid-column: 2/-1;
+  height: 36px;
+  background:
+    linear-gradient(var(--ol-tint) 0 0) 0 0 / var(--line-w, 44%) 13px,
+    linear-gradient(var(--ol-tint) 0 0) 0 100%/29% 11px,
+    linear-gradient(var(--ol-tint) 0 0) 80% 50%/15% 13px,
+    linear-gradient(var(--ol-tint) 0 0) 100% 50%/8% 13px;
+  background-repeat: no-repeat;
+  border-radius: 3px;
+}
+.ol-lineset > span:nth-child(even) {
+  --line-w: 53%;
+}
+.ol-start:is([data-layout='pilot'], [data-layout='store']) .ol-initial {
+  width: min(1110px, 92vw);
+}
+.ol-start:is([data-layout='pilot'], [data-layout='store']) .ol-head {
+  display: none;
+}
+.ol-start:is([data-layout='pilot'], [data-layout='store']) .ol-layout {
+  margin-top: 67px;
+}
+.ol-start:where([data-layout]:not([data-layout='ranking'])) .ol-layout {
+  grid-template-columns: 1fr 1fr;
+}
+.ol-start:where([data-layout]:not([data-layout='ranking'])) .ol-list {
+  background: var(--ol-tint);
+  height: clamp(250px, 48vw, 535px);
+}
+.ol-start:where([data-layout]:not([data-layout='ranking'])) .ol-list > * {
+  display: none;
+}
+.ol-failed {
+  padding: 15vh 22px;
+  text-align: center;
+}
+.ol-failed p {
+  margin-bottom: 15px;
+}
+@media (max-width: 900px) {
+  .ol-load .ol-layout,
+  .ol-start[data-layout] .ol-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ol-start .ol-feature,
+  .ol-ranking .ol-layout > :last-child {
+    display: none;
+  }
+  .ol-builder .ol-visual {
+    height: 245px;
+  }
+  .ol-results > .ol-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ol-nav .ol-bar:not(:last-child) {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .ol-start .ol-head {
+    margin: 22px 0 24px;
+  }
+  .ol-start .ol-head > .ol-bar:nth-child(2) {
+    height: 29px;
+  }
+  .ol-tools {
+    height: 58px;
+    padding-inline: 14px;
+  }
+  .ol-row,
+  .ol-lineset > span {
+    grid-template-columns: 46px minmax(0, 1fr) 16%;
+    padding-inline: 12px;
+    gap: 11px;
+    height: 75px;
+  }
+  .ol-row > :last-child {
+    display: none;
+  }
+  .ol-lineset {
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shop-export .sx-images img.ol-image {
+    background: linear-gradient(106deg, #e9edf4 28%, #f7f9fc, #e9edf4 72%) 100% 0 / 260% 100%;
+    animation: ol-image-sweep 1.9s ease-in-out infinite;
+  }
+  @keyframes ol-image-sweep {
+    to {
+      background-position: 0 0;
+    }
+  }
+  .ol-panel::after,
+  .ol-card::after,
+  .ol-layout > .ol-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(-100%);
+    background: linear-gradient(106deg, transparent 28%, #ffffff8c, transparent 72%);
+    animation: ol-sweep 1.9s ease-in-out 0.12s infinite;
+  }
+}
+@keyframes ol-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (scripting: none) {
+  .ol-start {
+    display: none;
+  }
+}
