@@ -1,3 +1,4 @@
+import { marketEntry, merchantPath } from './markets.ts'
 import { api } from './api.ts'
 import type { StoreCopy } from './store-copy.ts'
 import type { Network } from './campaign.ts'
@@ -117,6 +118,13 @@ export function shopProduct(p: PilotPlan) {
 }
 export type Selection = { offer: Vendor; inputs: Inputs; quoted?: boolean }
 export function enterStore(ideaId: string, selection?: Selection, project = false, variant?: string | null) {
+  if (marketEntry(ideaId)) {
+    const price = selection?.inputs.price
+    window.location.assign(
+      merchantPath(ideaId) + (price && Number.isFinite(price) ? '&price=' + price.toFixed(2) : ''),
+    )
+    return true
+  }
   const params = new URLSearchParams({ pilot: ideaId, step: 'tienda' })
   if (variant) params.set('creative', variant)
   if (selection) {

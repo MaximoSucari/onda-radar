@@ -1,3 +1,4 @@
+import { marketEntry, merchantPath } from './markets.ts'
 import { api as ondaRequest } from './api.ts'
 import { Suppliers, SupplySummary, useSupply } from './suppliers.tsx'
 import { adopt } from './supply.ts'
@@ -621,7 +622,11 @@ function App() {
               exists={!!existing}
               previous={existing?.comparison}
               locked={existing?.model.validated}
-              back={() => switchView(page, projectId)}
+              back={() =>
+                marketEntry(supplierId)
+                  ? window.location.assign(merchantPath(supplierId))
+                  : switchView(page, projectId)
+              }
               campaign={() => openCampaign(supplierIdea.id)}
               apply={(v, a) => {
                 const next = adopt(supplierIdea, v, a, existing)

@@ -1,3 +1,4 @@
+import { discoverMarkets } from './discover-markets.ts'
 import { checkMarkets } from './market-check.ts'
 import { catalog as marketCases } from '../src/markets.ts'
 import { createServer, type ServerResponse } from 'node:http'
@@ -35,6 +36,7 @@ function cached<T>(task: () => Promise<T>, ms: number) {
   }
 }
 const catalog = cached(prices, 900000)
+const liveDiscovery = cached(() => discoverMarkets(), 3600000)
 const marketChecks = cached(() => checkMarkets(marketCases), 300000)
 const snapshot = cached(async (): Promise<Snapshot> => {
   const [trends, news, quotes] = await Promise.all([signals(), editorial(), catalog()])
@@ -87,6 +89,7 @@ const server = createServer(async (req, res) => {
     return json(res, {}, 403)
   try {
     const url = new URL(req.url || '/', 'http://localhost')
+    if (url.pathname === '/api/discover' && req.method === 'GET') return json(res, await liveDiscovery())
     if (url.pathname === '/api/market-checks' && req.method === 'GET') return json(res, await marketChecks())
     const shopLookup = /^\/api\/shopify-live\/([a-f0-9]{12})$/.exec(url.pathname)
     if (shopLookup) {

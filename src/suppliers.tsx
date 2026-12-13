@@ -1,3 +1,4 @@
+import { marketEntry } from './markets.ts'
 import { api as ondaRequest } from './api.ts'
 import { Quotes } from './quote-panel.tsx'
 import { hosted } from './hosted.ts'
@@ -330,11 +331,15 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
           <ArrowLeft size={16} />
           Volver
         </button>
-        <span>Estados Unidos · USD{hosted && ' · Simulación'}</span>
+        <span>Estados Unidos · USD{hosted && (inbox ? ' · Simulación' : ' · Costos estimados')}</span>
         {!hosted && (
           <button onClick={update} disabled={state.running}>
             <RefreshCw className={state.running ? 'supply-spin' : ''} size={15} />
-            {state.running ? 'Buscando en la web…' : 'Actualizar precios'}
+            {state.running
+              ? 'Buscando en la web…'
+              : marketEntry(o.id) && !rows.length
+                ? 'Buscar proveedores'
+                : 'Actualizar precios'}
           </button>
         )}
         {!inbox && (
@@ -630,7 +635,9 @@ export function Suppliers({ o, state, update, back, campaign, apply, locked, exi
                       onClick={() => setStoreError(!enterStore(o.id, { offer: v, inputs: a }))}
                     >
                       <Store size={17} />
-                      Crear tienda con estos costos
+                      {marketEntry(o.id)
+                        ? 'Preparar en Shopify con este precio'
+                        : 'Crear tienda con estos costos'}
                     </button>
                     {storeError && (
                       <p role="alert">

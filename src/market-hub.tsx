@@ -1,3 +1,4 @@
+import { Discovery } from './discovery.tsx'
 import { Photo as ProductPhotoView } from './launch.tsx'
 import checksAtBuild from '../data/market-checks.json' with { type: 'json' }
 import { useEffect, useState } from 'react'
@@ -41,6 +42,12 @@ import './market-hub.css'
 
 const params = new URLSearchParams(location.search)
 const deployed = 'https://onda-radar.vercel.app'
+const urlFromConfig = import.meta.env.VITE_PUBLIC_RELAY_URL || ''
+const publicProduct = /^https:\/\/[a-z0-9-]+\.myshopify\.com\/products\/the-handoff-board$/.test(
+  urlFromConfig,
+)
+  ? urlFromConfig
+  : ''
 const privateAgent = 'http://127.0.0.1:4173'
 const money = (n: number) => 'USD ' + n.toLocaleString('es-AR', { maximumFractionDigits: 2 })
 const date = (d: string) =>
@@ -88,6 +95,11 @@ function Top({ id }: { id: string }) {
           <a href="/?catalog=1">Laboratorio</a>
           <a href={'/?campaign=' + id}>Campañas</a>
         </nav>
+        {publicProduct && (
+          <a className="mk-published" href={publicProduct} target="_blank" rel="noreferrer">
+            Ver Shopify <ArrowUpRight size={15} />
+          </a>
+        )}
         <a className="mk-shop" href={merchantPath(id)}>
           <ShoppingBag size={17} /> Mi tienda
         </a>
@@ -229,9 +241,12 @@ function Radar({ select }: { select: (id: string) => void }) {
           <h1>Negocios para llevar a EE. UU.</h1>
           <p>Qué se reservó en otros mercados, a qué precio y en qué ciudad probarlo.</p>
         </div>
-        <button className="mk-filter" onClick={() => show(true)}>
-          Cómo se eligen <ChevronDown size={15} />
-        </button>
+        <div className="mk-tools">
+          <Discovery />
+          <button className="mk-filter" onClick={() => show(true)}>
+            Cómo se eligen <ChevronDown size={15} />
+          </button>
+        </div>
       </div>
       <div className="mk-grid">
         <section className="mk-list">
@@ -369,7 +384,10 @@ function Merchant({ id }: { id: string }) {
   const [err, warn] = useState('')
   const [loading, wait] = useState(false)
   const [review, open] = useState(false)
-  const [price, edit] = useState<string>()
+  const [price, edit] = useState<string | undefined>(() => {
+    const offer = params.get('price')
+    return offer && /^\d{1,6}(?:\.\d{1,2})?$/.test(offer) && Number(offer) > 0 ? offer : undefined
+  })
   const [version, refresh] = useState(0)
   useEffect(() => {
     if (!/^[a-f0-9]{12}$/.test(id)) {
@@ -518,6 +536,7 @@ function Merchant({ id }: { id: string }) {
             <small>{entry ? 'Ilustración conceptual' : 'Imagen conceptual'} · Ficha en inglés</small>
             <h2>{p?.title || draft.title}</h2>
             <p>{p?.description || draft.description}</p>
+            {!p && <b>{money(draft.price)} · Precio propuesto</b>}
             {entry && (
               <p>
                 <External href={entry.url}>
@@ -578,7 +597,11 @@ function Merchant({ id }: { id: string }) {
                 Continuá en el equipo donde vinculaste Shopify. Onda va a buscar este SKU en tu tienda antes
                 de ofrecer crear un borrador.
               </p>
-              <a className="mk-cta" href={shopOrigin(id)} {...linkProps}>
+              <a
+                className="mk-cta"
+                href={shopOrigin(id) + (price ? '&price=' + encodeURIComponent(price) : '')}
+                {...linkProps}
+              >
                 Abrir agente de Shopify <ArrowUpRight size={17} />
               </a>
               <small>
